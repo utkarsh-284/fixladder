@@ -1,0 +1,77 @@
+# Semgrep rules for JavaScript and TypeScript source.
+#
+# Same discipline as python-security.yaml: pinned in this repo, narrow enough not to
+# fire on safe code, and each one covered by a fires-and-stays-quiet pair in the eval.
+#
+# The worm paper measured web exploits as its WEAKEST category (34-49%), because
+# inferring an unfamiliar application's shape from HTTP responses is hard. That is an
+# argument for scanning the source, where the shape is not a guess.
+#
+# NOTE ON QUOTING: every pattern is single-quoted. Semgrep patterns contain colons and
+# double quotes, both of which YAML reads as structure. An unquoted pattern gives
+# "mapping values are not allowed here" and the whole ruleset is rejected - which our
+# scanner correctly reports as a FAILED scan rather than a clean one.
+
+rules:
+  - id: xss-innerhtml
+    languages: [javascript, typescript]
+    severity: ERROR
+    metadata:
+      cwe: 'CWE-79: Cross-site Scripting'
+      category: security
+    message: >-
+      Assigning a non-literal to innerHTML renders it as markup. If any part reaches a
+      user, they can inject script. Use textContent, or sanitise first.
+    # pattern-either and pattern-not-either must be nested under `patterns:` to
+    # compose. As siblings at rule level the exclusion is ignored, and a literal
+    # assignment like el.innerHTML = "<b>Loading</b>" is reported as XSS. The Phase 4
+    # eval caught exactly that as a false alarm.
+    patterns:
+      - pattern-either:
+          - pattern: '$EL.innerHTML = $X'
+          - pattern: '$EL.outerHTML = $X'
+          - pattern: '$EL.insertAdjacentHTML($POS, $X)'
+      # Inside `patterns:` each exclusion is its own pattern-not; they are ANDed.
+      # `pattern-not-either` is not valid here and Semgrep rejects the whole ruleset.
+      - pattern-not: '$EL.innerHTML = "..."'
+      - pattern-not: '$EL.outerHTML = "..."'
+      - pattern-not: '$EL.insertAdjacentHTML($POS, "...")'
+
+  - id: dangerous-eval-js
+    languages: [javascript, typescript]
+    severity: ERROR
+    metadata:
+      cwe: 'CWE-95: Eval Injection'
+      category: security
+    message: >-
+      eval or the Function constructor on a non-literal lets the caller choose what runs.
+    patterns:
+      - pattern-either:
+          - pattern: 'eval($X)'
+          - pattern: 'new Function($X)'
+      - pattern-not: 'eval("...")'
+      - pattern-not: 'new Function("...")'
+
+  - id: sqli-dynamic-query-js
+    languages: [javascript, typescript]
+    severity: ERROR
+    metadata:
+      cwe: 'CWE-89: SQL Injection'
+      category: security
+    message: >-
+      SQL built by string concatenation or a template literal. Use a parameterised query.
+    pattern-either:
+      - pattern: '$DB.query("..." + $X, ...)'
+      - pattern: '$DB.execute("..." + $X, ...)'
+
+  - id: child-process-shell-injection
+    languages: [javascript, typescript]
+    severity: ERROR
+    metadata:
+      cwe: 'CWE-78: OS Command Injection'
+      category: security
+    message: >-
+      Shell command built from a dynamic string. Use execFile with an argument array.
+    pattern-either:
+      - pattern: '$CP.exec("..." + $X, ...)'
+      - pattern: '$CP.execSync("..." + $X, ...)'

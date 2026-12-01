@@ -1,0 +1,126 @@
+# Semgrep rules for Python source, version-controlled like code.
+#
+# These are OUR rules, pinned in this repo, not pulled from the registry at scan time.
+# Two reasons, both from IMPLEMENTATION-PLAN.md:
+#
+#   - A scan must be reproducible. A registry config can change under us, and then the
+#     same commit produces a different verdict. Our provenance promise dies with it.
+#   - A scan must run offline. Fetching rules over the network makes the scanner fail
+#     when the network does, which is exactly when you least want a silent zero.
+#
+# Each rule is deliberately narrow. A rule that fires on safe code trains people to
+# ignore the tool, and a scanner nobody reads is worth less than no scanner.
+#
+# Every rule here is covered by a fires-and-stays-quiet pair in the Phase 4 eval.
+
+rules:
+  - id: sqli-dynamic-query
+    languages: [python]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-89: SQL Injection"
+      category: security
+    message: >-
+      SQL query built from a dynamic string. Anything the user controls becomes part of
+      the statement. Use a parameterised query instead: execute("... = ?", (value,)).
+    patterns:
+      - pattern: $C.execute($QUERY, ...)
+      - metavariable-pattern:
+          metavariable: $QUERY
+          patterns:
+            - pattern-either:
+                - pattern: '"..." + $X'
+                - pattern: '$X + "..."'
+                - pattern: '"...".format(...)'
+                - pattern: '"..." % $X'
+                - pattern: f"...{$X}..."
+
+  - id: command-injection-shell
+    languages: [python]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-78: OS Command Injection"
+      category: security
+    message: >-
+      Shell command built from a dynamic string. A semicolon in the input runs a second
+      command. Pass a list of arguments instead, and avoid shell=True.
+    pattern-either:
+      - pattern: 'os.system("..." + $X)'
+      - pattern: 'os.popen("..." + $X)'
+      - pattern: 'subprocess.run("..." + $X, ..., shell=True, ...)'
+      - pattern: 'subprocess.call("..." + $X, ..., shell=True, ...)'
+      - pattern: 'subprocess.Popen("..." + $X, ..., shell=True, ...)'
+      - pattern: os.system(f"...{$X}...")
+      - pattern: subprocess.run(f"...{$X}...", ..., shell=True, ...)
+
+  - id: unsafe-deserialization
+    languages: [python]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-502: Deserialization of Untrusted Data"
+      category: security
+    message: >-
+      Deserialising untrusted data runs code. pickle and yaml.load both construct
+      arbitrary objects. Use json, or yaml.safe_load.
+    pattern-either:
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+      - pattern: yaml.load($X)
+      - pattern: yaml.load($X, Loader=yaml.Loader)
+      - pattern: yaml.load($X, Loader=yaml.UnsafeLoader)
+
+  - id: dangerous-eval
+    languages: [python]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-95: Eval Injection"
+      category: security
+    message: >-
+      eval or exec on a value that is not a literal. If any part of it reaches a user,
+      they choose what runs.
+    patterns:
+      - pattern-either:
+          - pattern: 'eval($X)'
+          - pattern: 'exec($X)'
+      # Inside `patterns:` each exclusion is its own pattern-not; they are ANDed.
+      - pattern-not: 'eval("...")'
+      - pattern-not: 'exec("...")'
+
+  - id: weak-hash
+    languages: [python]
+    severity: WARNING
+    metadata:
+      cwe: "CWE-327: Broken or Risky Cryptographic Algorithm"
+      category: security
+    message: >-
+      MD5 and SHA-1 are broken for security use. Use sha256, or a password hash such as
+      bcrypt or argon2 for credentials.
+    pattern-either:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.sha1(...)
+
+  - id: requests-verify-disabled
+    languages: [python]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-295: Improper Certificate Validation"
+      category: security
+    message: >-
+      TLS certificate checking is switched off, so any machine on the path can read and
+      change this traffic.
+    pattern-either:
+      - pattern: requests.$METHOD(..., verify=False, ...)
+      - pattern: requests.Session(..., verify=False, ...)
+
+  - id: hardcoded-bind-all-interfaces
+    languages: [python]
+    severity: WARNING
+    metadata:
+      cwe: "CWE-1327: Binding to an Unrestricted IP Address"
+      category: security
+    message: >-
+      Binding to 0.0.0.0 exposes this service on every interface, not just loopback.
+      Intentional for a container; a mistake on a workstation.
+    pattern-either:
+      - pattern: $APP.run(..., host="0.0.0.0", ...)
+      - pattern: $S.bind(("0.0.0.0", $PORT))

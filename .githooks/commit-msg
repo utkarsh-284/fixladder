@@ -1,0 +1,29 @@
+#!/bin/sh
+# Strip AI-tool attribution from every commit message, whoever (or whatever) wrote it.
+#
+# Enforced as machinery rather than as an instruction, on the same principle the project
+# applies to the agent itself: a control that depends on being remembered is not a control.
+#
+# Enabled by:  git config core.hooksPath .githooks
+# Verify with: git config --get core.hooksPath
+
+MSG_FILE="$1"
+[ -f "$MSG_FILE" ] || exit 0
+
+TMP="${MSG_FILE}.stripped"
+
+# Drop trailer lines and generation banners naming an AI tool.
+grep -viE \
+  -e '^[[:space:]]*co-authored-by:.*(claude|anthropic|copilot|cursor|codex|gemini|openai)' \
+  -e '^[[:space:]]*(🤖[[:space:]]*)?generated with .*(claude|anthropic|copilot|cursor|codex)' \
+  -e '^[[:space:]]*(🤖[[:space:]]*)?co-created with .*(claude|anthropic)' \
+  -e 'claude\.com/claude-code' \
+  -e '^[[:space:]]*🤖[[:space:]]*$' \
+  "$MSG_FILE" > "$TMP" 2>/dev/null || cp "$MSG_FILE" "$TMP"
+
+# Collapse any trailing blank lines the removal left behind.
+awk 'BEGIN{n=0} {lines[NR]=$0} END{last=0; for(i=1;i<=NR;i++) if(lines[i] ~ /[^[:space:]]/) last=i; for(i=1;i<=last;i++) print lines[i]}' \
+  "$TMP" > "$MSG_FILE"
+
+rm -f "$TMP"
+exit 0

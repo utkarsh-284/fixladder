@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Local environment — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+
+# Pipeline outputs (regenerate with security_pipeline.py)
+security_report.md
+scan_results.json
+out.json
+
+# Scratch
+*.tmp
+*.log
+tmp/
+scratch/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Mutation-check run logs (kept in-repo so they survive a session restart)
+.mutlogs/
+
+# Local runs
+*.db
+*.db-wal
+*.db-shm
+change-requests/
+# Downloaded EPSS / KEV data (fetched at run time, never committed)
+data/
+
+# Private working context of the maintainer. Never commit.
+CLAUDE.md
+CLAUDE.local.md
+.context/
+.claude/
+
+# Build output
+build/
+dist/

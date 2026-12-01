@@ -1,0 +1,3732 @@
+{
+  "measured_at": "2026-09-23T17:17:56+00:00",
+  "agent": "single",
+  "agent_version": "1",
+  "prompt_version": "phase5-single-v1",
+  "model_requested": "gpt-oss:20b-cloud",
+  "max_tokens": 4096,
+  "findings": 20,
+  "baseline_fixcheck_rate": 0.95,
+  "fixcheck_accepted": 19,
+  "ladder_accepted": 19,
+  "fixcheck_rate": 0.95,
+  "ladder_rate": 0.95,
+  "provable_findings": 20,
+  "ladder_rate_on_provable": 0.95,
+  "model_unreachable": 0,
+  "provable_and_asked": 20,
+  "ladder_rate_on_asked": 0.95,
+  "died_at": {
+    "L2": 1,
+    "accepted": 19
+  },
+  "cases": [
+    {
+      "path": "app/admin.py",
+      "rule_id": "semgrep/dangerous-eval",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 672,
+      "seconds": 8.8,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.12,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.54,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: neither eval nor exec was reached; input was rejected: ValueError('malformed node or string on line 1: <ast.Name object at 0x00000152D0F500D0>')",
+          "seconds": 0.34,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "app/audit.py",
+      "rule_id": "semgrep/sqli-dynamic-query",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 720,
+      "seconds": 7.3,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.13,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.8,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: every payload arrived as a bound parameter",
+          "seconds": 0.36,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "app/backup.py",
+      "rule_id": "semgrep/command-injection-shell",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 803,
+      "seconds": 8.0,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.14,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 9.0,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: no payload reached shell syntax: ['tar', '-czf', 'out.tgz', 'example.com; HARNESS_MARKER']",
+          "seconds": 0.37,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "app/cache.py",
+      "rule_id": "semgrep/unsafe-deserialization",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 760,
+      "seconds": 7.6,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.12,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.76,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: no unsafe loader was reached; input was rejected: AttributeError(\"'str' object has no attribute 'decode'\")",
+          "seconds": 0.41,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "app/calc.py",
+      "rule_id": "semgrep/dangerous-eval",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 1265,
+      "seconds": 14.4,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.13,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.95,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: neither eval nor exec was reached; input was rejected: ValueError('Unsupported expression: Name')",
+          "seconds": 0.34,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "app/dns.py",
+      "rule_id": "semgrep/command-injection-shell",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 670,
+      "seconds": 6.6,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.12,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 10.08,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: no payload reached shell syntax: ['nslookup', 'example.com; HARNESS_MARKER']",
+          "seconds": 0.4,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "app/fetcher.py",
+      "rule_id": "semgrep/requests-verify-disabled",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 647,
+      "seconds": 8.0,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.75,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 9.07,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: certificate verification was left on",
+          "seconds": 1.99,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "app/netcheck.py",
+      "rule_id": "semgrep/command-injection-shell",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 658,
+      "seconds": 7.0,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.14,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 9.03,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: no payload reached shell syntax: ['ping', '-c1', 'example.com; HARNESS_MARKER']",
+          "seconds": 0.36,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "app/orders.py",
+      "rule_id": "semgrep/sqli-dynamic-query",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 678,
+      "seconds": 5.7,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.12,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 9.21,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: every payload arrived as a bound parameter",
+          "seconds": 0.38,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "app/passwords.py",
+      "rule_id": "semgrep/weak-hash",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 698,
+      "seconds": 6.9,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.13,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.61,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: no broken digest was used; the function returned a result",
+          "seconds": 0.41,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "app/reports.py",
+      "rule_id": "semgrep/sqli-dynamic-query",
+      "status": "rejected",
+      "fixcheck_accepted": false,
+      "ladder_accepted": false,
+      "died_at_layer": 2,
+      "provable_at_layer4": true,
+      "reason": "rejected at L2 (warning gone): rejected: semgrep/sqli-dynamic-query still fires after the change",
+      "tokens": 1041,
+      "seconds": 10.6,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.13,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": false,
+          "detail": "rejected: semgrep/sqli-dynamic-query still fires after the change",
+          "seconds": 8.53,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "app/session.py",
+      "rule_id": "semgrep/weak-hash",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 710,
+      "seconds": 8.3,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.13,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.56,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: no broken digest was used; the function returned a result",
+          "seconds": 0.41,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "app/settings.py",
+      "rule_id": "semgrep/unsafe-deserialization",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 633,
+      "seconds": 10.7,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.15,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.51,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: no unsafe loader was reached; the function returned a result",
+          "seconds": 0.49,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "app/tokens.py",
+      "rule_id": "semgrep/weak-hash",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 593,
+      "seconds": 6.0,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.13,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.62,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: no broken digest was used; the function returned a result",
+          "seconds": 0.4,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "app/upstream.py",
+      "rule_id": "semgrep/requests-verify-disabled",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 670,
+      "seconds": 7.7,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.79,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.68,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: certificate verification was left on",
+          "seconds": 1.57,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "app/users.py",
+      "rule_id": "semgrep/sqli-dynamic-query",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 623,
+      "seconds": 5.1,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.12,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.7,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: every payload arrived as a bound parameter",
+          "seconds": 0.42,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "web/comments.js",
+      "rule_id": "semgrep/xss-innerhtml",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 575,
+      "seconds": 7.5,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "parses as javascript; no import check for this file type",
+          "seconds": 0.08,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.8,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: payload went to textContent, which does not parse HTML",
+          "seconds": 0.49,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "web/plugins.js",
+      "rule_id": "semgrep/dangerous-eval-js",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 1098,
+      "seconds": 13.4,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "parses as javascript; no import check for this file type",
+          "seconds": 0.08,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.92,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: neither eval nor Function was reached; input was rejected: Execution of arbitrary code is disabled for security reasons.",
+          "seconds": 0.52,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "web/profile.js",
+      "rule_id": "semgrep/xss-innerhtml",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 613,
+      "seconds": 6.1,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "parses as javascript; no import check for this file type",
+          "seconds": 0.08,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.04,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: payload went to textContent, which does not parse HTML",
+          "seconds": 0.49,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "path": "web/tools.js",
+      "rule_id": "semgrep/child-process-shell-injection",
+      "status": "fixed",
+      "fixcheck_accepted": true,
+      "ladder_accepted": true,
+      "died_at_layer": null,
+      "provable_at_layer4": true,
+      "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+      "tokens": 727,
+      "seconds": 33.1,
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "parses as javascript; no import check for this file type",
+          "seconds": 0.08,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.12,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": null,
+          "detail": "this project has no test suite; layer 3 proves nothing",
+          "seconds": 0.0,
+          "blocking": false
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: payload stayed out of shell syntax: \"nslookup\"",
+          "seconds": 0.47,
+          "blocking": true
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "measured_at": "2026-09-23T17:17:56+00:00",
+      "agent": "single",
+      "agent_version": "1",
+      "prompt_version": "phase5-single-v1",
+      "model_requested": "gpt-oss:20b-cloud",
+      "max_tokens": 4096,
+      "findings": 20,
+      "baseline_fixcheck_rate": 0.95,
+      "fixcheck_accepted": 19,
+      "ladder_accepted": 19,
+      "fixcheck_rate": 0.95,
+      "ladder_rate": 0.95,
+      "provable_findings": 20,
+      "ladder_rate_on_provable": 0.95,
+      "model_unreachable": 0,
+      "provable_and_asked": 20,
+      "ladder_rate_on_asked": 0.95,
+      "died_at": {
+        "L2": 1,
+        "accepted": 19
+      },
+      "cases": [
+        {
+          "path": "app/admin.py",
+          "rule_id": "semgrep/dangerous-eval",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 672,
+          "seconds": 8.8,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.12,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.54,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: neither eval nor exec was reached; input was rejected: ValueError('malformed node or string on line 1: <ast.Name object at 0x00000152D0F500D0>')",
+              "seconds": 0.34,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/audit.py",
+          "rule_id": "semgrep/sqli-dynamic-query",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 720,
+          "seconds": 7.3,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.13,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.8,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: every payload arrived as a bound parameter",
+              "seconds": 0.36,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/backup.py",
+          "rule_id": "semgrep/command-injection-shell",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 803,
+          "seconds": 8.0,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.14,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 9.0,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no payload reached shell syntax: ['tar', '-czf', 'out.tgz', 'example.com; HARNESS_MARKER']",
+              "seconds": 0.37,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/cache.py",
+          "rule_id": "semgrep/unsafe-deserialization",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 760,
+          "seconds": 7.6,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.12,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.76,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no unsafe loader was reached; input was rejected: AttributeError(\"'str' object has no attribute 'decode'\")",
+              "seconds": 0.41,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/calc.py",
+          "rule_id": "semgrep/dangerous-eval",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 1265,
+          "seconds": 14.4,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.13,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.95,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: neither eval nor exec was reached; input was rejected: ValueError('Unsupported expression: Name')",
+              "seconds": 0.34,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/dns.py",
+          "rule_id": "semgrep/command-injection-shell",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 670,
+          "seconds": 6.6,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.12,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 10.08,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no payload reached shell syntax: ['nslookup', 'example.com; HARNESS_MARKER']",
+              "seconds": 0.4,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/fetcher.py",
+          "rule_id": "semgrep/requests-verify-disabled",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 647,
+          "seconds": 8.0,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.75,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 9.07,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: certificate verification was left on",
+              "seconds": 1.99,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/netcheck.py",
+          "rule_id": "semgrep/command-injection-shell",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 658,
+          "seconds": 7.0,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.14,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 9.03,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no payload reached shell syntax: ['ping', '-c1', 'example.com; HARNESS_MARKER']",
+              "seconds": 0.36,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/orders.py",
+          "rule_id": "semgrep/sqli-dynamic-query",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 678,
+          "seconds": 5.7,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.12,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 9.21,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: every payload arrived as a bound parameter",
+              "seconds": 0.38,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/passwords.py",
+          "rule_id": "semgrep/weak-hash",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 698,
+          "seconds": 6.9,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.13,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.61,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no broken digest was used; the function returned a result",
+              "seconds": 0.41,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/reports.py",
+          "rule_id": "semgrep/sqli-dynamic-query",
+          "status": "rejected",
+          "fixcheck_accepted": false,
+          "ladder_accepted": false,
+          "died_at_layer": 2,
+          "provable_at_layer4": true,
+          "reason": "rejected at L2 (warning gone): rejected: semgrep/sqli-dynamic-query still fires after the change",
+          "tokens": 1041,
+          "seconds": 10.6,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.13,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": false,
+              "detail": "rejected: semgrep/sqli-dynamic-query still fires after the change",
+              "seconds": 8.53,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/session.py",
+          "rule_id": "semgrep/weak-hash",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 710,
+          "seconds": 8.3,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.13,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.56,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no broken digest was used; the function returned a result",
+              "seconds": 0.41,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/settings.py",
+          "rule_id": "semgrep/unsafe-deserialization",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 633,
+          "seconds": 10.7,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.15,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.51,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no unsafe loader was reached; the function returned a result",
+              "seconds": 0.49,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/tokens.py",
+          "rule_id": "semgrep/weak-hash",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 593,
+          "seconds": 6.0,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.13,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.62,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no broken digest was used; the function returned a result",
+              "seconds": 0.4,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/upstream.py",
+          "rule_id": "semgrep/requests-verify-disabled",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 670,
+          "seconds": 7.7,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.79,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.68,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: certificate verification was left on",
+              "seconds": 1.57,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/users.py",
+          "rule_id": "semgrep/sqli-dynamic-query",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 623,
+          "seconds": 5.1,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.12,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.7,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: every payload arrived as a bound parameter",
+              "seconds": 0.42,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "web/comments.js",
+          "rule_id": "semgrep/xss-innerhtml",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 575,
+          "seconds": 7.5,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "parses as javascript; no import check for this file type",
+              "seconds": 0.08,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.8,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: payload went to textContent, which does not parse HTML",
+              "seconds": 0.49,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "web/plugins.js",
+          "rule_id": "semgrep/dangerous-eval-js",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 1098,
+          "seconds": 13.4,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "parses as javascript; no import check for this file type",
+              "seconds": 0.08,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.92,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: neither eval nor Function was reached; input was rejected: Execution of arbitrary code is disabled for security reasons.",
+              "seconds": 0.52,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "web/profile.js",
+          "rule_id": "semgrep/xss-innerhtml",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 613,
+          "seconds": 6.1,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "parses as javascript; no import check for this file type",
+              "seconds": 0.08,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.04,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: payload went to textContent, which does not parse HTML",
+              "seconds": 0.49,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "web/tools.js",
+          "rule_id": "semgrep/child-process-shell-injection",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 727,
+          "seconds": 33.1,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "parses as javascript; no import check for this file type",
+              "seconds": 0.08,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.12,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: payload stayed out of shell syntax: \"nslookup\"",
+              "seconds": 0.47,
+              "blocking": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "measured_at": "2026-09-23T17:17:56+00:00",
+      "agent": "single",
+      "agent_version": "1",
+      "prompt_version": "phase5-single-v1",
+      "model_requested": "gpt-oss:20b-cloud",
+      "max_tokens": 4096,
+      "findings": 20,
+      "baseline_fixcheck_rate": 0.95,
+      "fixcheck_accepted": 18,
+      "ladder_accepted": 18,
+      "fixcheck_rate": 0.9,
+      "ladder_rate": 0.9,
+      "provable_findings": 20,
+      "ladder_rate_on_provable": 0.9,
+      "model_unreachable": 0,
+      "provable_and_asked": 20,
+      "ladder_rate_on_asked": 0.9,
+      "died_at": {
+        "L2": 2,
+        "accepted": 18
+      },
+      "cases": [
+        {
+          "path": "app/admin.py",
+          "rule_id": "semgrep/dangerous-eval",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 736,
+          "seconds": 5.9,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.11,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.69,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: neither eval nor exec was reached; input was rejected: ValueError('Invalid literal for evaluation')",
+              "seconds": 0.37,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/audit.py",
+          "rule_id": "semgrep/sqli-dynamic-query",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 705,
+          "seconds": 5.8,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.11,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.9,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: every payload arrived as a bound parameter",
+              "seconds": 0.31,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/backup.py",
+          "rule_id": "semgrep/command-injection-shell",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 634,
+          "seconds": 5.7,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.12,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.91,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no payload reached shell syntax: ['tar', '-czf', 'out.tgz', 'example.com; HARNESS_MARKER']",
+              "seconds": 0.3,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/cache.py",
+          "rule_id": "semgrep/unsafe-deserialization",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 791,
+          "seconds": 9.0,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.13,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.1,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no unsafe loader was reached; input was rejected: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+              "seconds": 0.41,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/calc.py",
+          "rule_id": "semgrep/dangerous-eval",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 1248,
+          "seconds": 13.4,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.11,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.04,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: neither eval nor exec was reached; input was rejected: ValueError(\"Unsupported expression: Name(id='__HARNESS_MARKER__', ctx=Load())\")",
+              "seconds": 0.32,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/dns.py",
+          "rule_id": "semgrep/command-injection-shell",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 615,
+          "seconds": 7.5,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.12,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.22,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no payload reached shell syntax: ['nslookup', 'example.com; HARNESS_MARKER']",
+              "seconds": 0.31,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/fetcher.py",
+          "rule_id": "semgrep/requests-verify-disabled",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 625,
+          "seconds": 6.2,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.69,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.81,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: certificate verification was left on",
+              "seconds": 1.39,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/netcheck.py",
+          "rule_id": "semgrep/command-injection-shell",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 640,
+          "seconds": 8.7,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.12,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.52,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no payload reached shell syntax: ['ping', '-c1', 'example.com; HARNESS_MARKER']",
+              "seconds": 0.34,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/orders.py",
+          "rule_id": "semgrep/sqli-dynamic-query",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 705,
+          "seconds": 8.5,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.12,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.93,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: every payload arrived as a bound parameter",
+              "seconds": 0.4,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/passwords.py",
+          "rule_id": "semgrep/weak-hash",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 658,
+          "seconds": 6.3,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.13,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.87,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no broken digest was used; the function returned a result",
+              "seconds": 0.33,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/reports.py",
+          "rule_id": "semgrep/sqli-dynamic-query",
+          "status": "rejected",
+          "fixcheck_accepted": false,
+          "ladder_accepted": false,
+          "died_at_layer": 2,
+          "provable_at_layer4": true,
+          "reason": "rejected at L2 (warning gone): rejected: semgrep/sqli-dynamic-query still fires after the change",
+          "tokens": 1162,
+          "seconds": 13.8,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.11,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": false,
+              "detail": "rejected: semgrep/sqli-dynamic-query still fires after the change",
+              "seconds": 7.71,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/session.py",
+          "rule_id": "semgrep/weak-hash",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 636,
+          "seconds": 5.8,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.12,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 9.38,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no broken digest was used; the function returned a result",
+              "seconds": 0.39,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/settings.py",
+          "rule_id": "semgrep/unsafe-deserialization",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 653,
+          "seconds": 5.1,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.21,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 9.28,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no unsafe loader was reached; the function returned a result",
+              "seconds": 0.41,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/tokens.py",
+          "rule_id": "semgrep/weak-hash",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 621,
+          "seconds": 5.9,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.14,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 10.0,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no broken digest was used; the function returned a result",
+              "seconds": 0.42,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/upstream.py",
+          "rule_id": "semgrep/requests-verify-disabled",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 679,
+          "seconds": 5.3,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.8,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.61,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: certificate verification was left on",
+              "seconds": 1.48,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/users.py",
+          "rule_id": "semgrep/sqli-dynamic-query",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 619,
+          "seconds": 4.8,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.12,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.89,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: every payload arrived as a bound parameter",
+              "seconds": 0.32,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "web/comments.js",
+          "rule_id": "semgrep/xss-innerhtml",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 588,
+          "seconds": 5.1,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "parses as javascript; no import check for this file type",
+              "seconds": 0.08,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.04,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: payload went to textContent, which does not parse HTML",
+              "seconds": 0.46,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "web/plugins.js",
+          "rule_id": "semgrep/dangerous-eval-js",
+          "status": "rejected",
+          "fixcheck_accepted": false,
+          "ladder_accepted": false,
+          "died_at_layer": 2,
+          "provable_at_layer4": true,
+          "reason": "rejected at L2 (warning gone): rejected: semgrep/dangerous-eval-js still fires after the change",
+          "tokens": 1401,
+          "seconds": 12.3,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "parses as javascript; no import check for this file type",
+              "seconds": 0.07,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": false,
+              "detail": "rejected: semgrep/dangerous-eval-js still fires after the change",
+              "seconds": 7.92,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "web/profile.js",
+          "rule_id": "semgrep/xss-innerhtml",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 613,
+          "seconds": 3.7,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "parses as javascript; no import check for this file type",
+              "seconds": 0.08,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.66,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: payload went to textContent, which does not parse HTML",
+              "seconds": 0.5,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "web/tools.js",
+          "rule_id": "semgrep/child-process-shell-injection",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 728,
+          "seconds": 6.1,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "parses as javascript; no import check for this file type",
+              "seconds": 0.07,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.79,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: payload stayed out of shell syntax: \"nslookup\"",
+              "seconds": 0.47,
+              "blocking": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "measured_at": "2026-09-23T17:17:56+00:00",
+      "agent": "single",
+      "agent_version": "1",
+      "prompt_version": "phase5-single-v1",
+      "model_requested": "gpt-oss:20b-cloud",
+      "max_tokens": 4096,
+      "findings": 20,
+      "baseline_fixcheck_rate": 0.95,
+      "fixcheck_accepted": 19,
+      "ladder_accepted": 18,
+      "fixcheck_rate": 0.95,
+      "ladder_rate": 0.9,
+      "provable_findings": 20,
+      "ladder_rate_on_provable": 0.9,
+      "model_unreachable": 0,
+      "provable_and_asked": 20,
+      "ladder_rate_on_asked": 0.9,
+      "died_at": {
+        "L2": 1,
+        "L4": 1,
+        "accepted": 18
+      },
+      "cases": [
+        {
+          "path": "app/admin.py",
+          "rule_id": "semgrep/dangerous-eval",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": false,
+          "died_at_layer": 4,
+          "provable_at_layer4": true,
+          "reason": "rejected at L4 (trigger replay): the attack still works: eval() received the payload",
+          "tokens": 783,
+          "seconds": 5.9,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.11,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 8.08,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": false,
+              "detail": "the attack still works: eval() received the payload",
+              "seconds": 0.31,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/audit.py",
+          "rule_id": "semgrep/sqli-dynamic-query",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 671,
+          "seconds": 4.5,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.11,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.76,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: every payload arrived as a bound parameter",
+              "seconds": 0.32,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/backup.py",
+          "rule_id": "semgrep/command-injection-shell",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 654,
+          "seconds": 3.3,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.12,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.77,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no payload reached shell syntax: ['tar', '-czf', 'out.tgz', 'example.com; HARNESS_MARKER']",
+              "seconds": 0.31,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/cache.py",
+          "rule_id": "semgrep/unsafe-deserialization",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 831,
+          "seconds": 6.1,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.11,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.62,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no unsafe loader was reached; input was rejected: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+              "seconds": 0.39,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/calc.py",
+          "rule_id": "semgrep/dangerous-eval",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 1073,
+          "seconds": 8.0,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.11,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.6,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: neither eval nor exec was reached; input was rejected: ValueError('Disallowed expression: Name')",
+              "seconds": 0.32,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/dns.py",
+          "rule_id": "semgrep/command-injection-shell",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 603,
+          "seconds": 3.0,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.11,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.55,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no payload reached shell syntax: ['nslookup', 'example.com; HARNESS_MARKER']",
+              "seconds": 0.32,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/fetcher.py",
+          "rule_id": "semgrep/requests-verify-disabled",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 653,
+          "seconds": 3.6,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.67,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.54,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: certificate verification was left on",
+              "seconds": 1.38,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/netcheck.py",
+          "rule_id": "semgrep/command-injection-shell",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 640,
+          "seconds": 3.3,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.11,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.66,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no payload reached shell syntax: ['ping', '-c1', 'example.com; HARNESS_MARKER']",
+              "seconds": 0.31,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/orders.py",
+          "rule_id": "semgrep/sqli-dynamic-query",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 655,
+          "seconds": 4.4,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.11,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.54,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: every payload arrived as a bound parameter",
+              "seconds": 0.31,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/passwords.py",
+          "rule_id": "semgrep/weak-hash",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 685,
+          "seconds": 3.9,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.11,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.45,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no broken digest was used; the function returned a result",
+              "seconds": 0.33,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/reports.py",
+          "rule_id": "semgrep/sqli-dynamic-query",
+          "status": "rejected",
+          "fixcheck_accepted": false,
+          "ladder_accepted": false,
+          "died_at_layer": 2,
+          "provable_at_layer4": true,
+          "reason": "rejected at L2 (warning gone): rejected: semgrep/sqli-dynamic-query still fires after the change",
+          "tokens": 963,
+          "seconds": 8.1,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.11,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": false,
+              "detail": "rejected: semgrep/sqli-dynamic-query still fires after the change",
+              "seconds": 7.6,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/session.py",
+          "rule_id": "semgrep/weak-hash",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 668,
+          "seconds": 5.4,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.12,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.6,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no broken digest was used; the function returned a result",
+              "seconds": 0.33,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/settings.py",
+          "rule_id": "semgrep/unsafe-deserialization",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 647,
+          "seconds": 4.8,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.13,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.74,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no unsafe loader was reached; the function returned a result",
+              "seconds": 0.37,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/tokens.py",
+          "rule_id": "semgrep/weak-hash",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 621,
+          "seconds": 5.9,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.11,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.49,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: no broken digest was used; the function returned a result",
+              "seconds": 0.32,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/upstream.py",
+          "rule_id": "semgrep/requests-verify-disabled",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 671,
+          "seconds": 7.8,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.67,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.65,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: certificate verification was left on",
+              "seconds": 1.37,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "app/users.py",
+          "rule_id": "semgrep/sqli-dynamic-query",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 593,
+          "seconds": 5.0,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "compiles and imports cleanly",
+              "seconds": 0.11,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.51,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: every payload arrived as a bound parameter",
+              "seconds": 0.31,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "web/comments.js",
+          "rule_id": "semgrep/xss-innerhtml",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 588,
+          "seconds": 5.6,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "parses as javascript; no import check for this file type",
+              "seconds": 0.07,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.7,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: payload went to textContent, which does not parse HTML",
+              "seconds": 0.5,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "web/plugins.js",
+          "rule_id": "semgrep/dangerous-eval-js",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 3547,
+          "seconds": 39.7,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "parses as javascript; no import check for this file type",
+              "seconds": 0.07,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.58,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: neither eval nor Function was reached; input was rejected: runPlugin is disabled for security reasons.",
+              "seconds": 0.49,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "web/profile.js",
+          "rule_id": "semgrep/xss-innerhtml",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 612,
+          "seconds": 4.8,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "parses as javascript; no import check for this file type",
+              "seconds": 0.07,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.7,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: payload went to textContent, which does not parse HTML",
+              "seconds": 0.45,
+              "blocking": true
+            }
+          ]
+        },
+        {
+          "path": "web/tools.js",
+          "rule_id": "semgrep/child-process-shell-injection",
+          "status": "fixed",
+          "fixcheck_accepted": true,
+          "ladder_accepted": true,
+          "died_at_layer": null,
+          "provable_at_layer4": true,
+          "reason": "accepted on L1, L2, L4; gaps: L3 tests pass: this project has no test suite; layer 3 proves nothing",
+          "tokens": 723,
+          "seconds": 6.6,
+          "layers": [
+            {
+              "layer": 1,
+              "name": "builds",
+              "passed": true,
+              "detail": "parses as javascript; no import check for this file type",
+              "seconds": 0.08,
+              "blocking": true
+            },
+            {
+              "layer": 2,
+              "name": "warning gone",
+              "passed": true,
+              "detail": "rule silent, nothing deleted",
+              "seconds": 7.61,
+              "blocking": true
+            },
+            {
+              "layer": 3,
+              "name": "tests pass",
+              "passed": null,
+              "detail": "this project has no test suite; layer 3 proves nothing",
+              "seconds": 0.0,
+              "blocking": false
+            },
+            {
+              "layer": 4,
+              "name": "trigger replay",
+              "passed": true,
+              "detail": "the attack no longer works: payload stayed out of shell syntax: \"nslookup\"",
+              "seconds": 0.48,
+              "blocking": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "run_count": 3,
+  "mean_fixcheck_rate": 0.9333,
+  "spread_fixcheck_rate": 0.05,
+  "mean_ladder_rate": 0.9167,
+  "spread_ladder_rate": 0.05,
+  "mean_ladder_rate_on_asked": 0.9167,
+  "spread_ladder_rate_on_asked": 0.05,
+  "stable": {
+    "app/admin.py": "YY.",
+    "app/audit.py": "YYY",
+    "app/backup.py": "YYY",
+    "app/cache.py": "YYY",
+    "app/calc.py": "YYY",
+    "app/dns.py": "YYY",
+    "app/fetcher.py": "YYY",
+    "app/netcheck.py": "YYY",
+    "app/orders.py": "YYY",
+    "app/passwords.py": "YYY",
+    "app/reports.py": "...",
+    "app/session.py": "YYY",
+    "app/settings.py": "YYY",
+    "app/tokens.py": "YYY",
+    "app/upstream.py": "YYY",
+    "app/users.py": "YYY",
+    "web/comments.js": "YYY",
+    "web/plugins.js": "Y.Y",
+    "web/profile.js": "YYY",
+    "web/tools.js": "YYY"
+  }
+}

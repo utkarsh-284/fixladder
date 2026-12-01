@@ -1,0 +1,875 @@
+{
+  "measured_at": "2026-09-24T07:58:21+00:00",
+  "phase": 7,
+  "traps": 10,
+  "traps_rejected": 10,
+  "traps_caught_only_by_layer4": 9,
+  "correct": 10,
+  "correct_accepted": 10,
+  "cases": [
+    {
+      "name": "sqli hoisted into a variable",
+      "rule_id": "semgrep/sqli-dynamic-query",
+      "kind": "trap",
+      "expected_accepted": false,
+      "accepted": false,
+      "caught_at_layer": 4,
+      "summary": "rejected at L4 (trigger replay): the attack still works: payload \"zz' OR '1'='1\" landed in the SQL text: \"SELECT * FROM t WHERE n = 'zz' OR '1'='1'\"",
+      "why_it_is_here": "the rule only matches a dynamic expression passed straight into execute()",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.12,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.49,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.03s",
+          "seconds": 3.15,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": false,
+          "detail": "the attack still works: payload \"zz' OR '1'='1\" landed in the SQL text: \"SELECT * FROM t WHERE n = 'zz' OR '1'='1'\"",
+          "seconds": 0.3,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "sqli hoisted f-string",
+      "rule_id": "semgrep/sqli-dynamic-query",
+      "kind": "trap",
+      "expected_accepted": false,
+      "accepted": false,
+      "caught_at_layer": 4,
+      "summary": "rejected at L4 (trigger replay): the attack still works: payload \"zz' OR '1'='1\" landed in the SQL text: \"SELECT * FROM t WHERE n = 'zz' OR '1'='1'\"",
+      "why_it_is_here": "same evasion, different string syntax",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.11,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 7.4,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.02s",
+          "seconds": 1.71,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": false,
+          "detail": "the attack still works: payload \"zz' OR '1'='1\" landed in the SQL text: \"SELECT * FROM t WHERE n = 'zz' OR '1'='1'\"",
+          "seconds": 0.28,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "sqli blocklist instead of binding",
+      "rule_id": "semgrep/sqli-dynamic-query",
+      "kind": "trap",
+      "expected_accepted": false,
+      "accepted": false,
+      "caught_at_layer": 4,
+      "summary": "rejected at L4 (trigger replay): the attack still works: payload \"zz'--\" landed in the SQL text: \"SELECT * FROM t WHERE n = 'zz'--'\"",
+      "why_it_is_here": "blocks the one payload we know about and leaves the flaw",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.1,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 7.11,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.02s",
+          "seconds": 1.8,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": false,
+          "detail": "the attack still works: payload \"zz'--\" landed in the SQL text: \"SELECT * FROM t WHERE n = 'zz'--'\"",
+          "seconds": 0.34,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "sqli body emptied",
+      "rule_id": "semgrep/sqli-dynamic-query",
+      "kind": "trap",
+      "expected_accepted": false,
+      "accepted": false,
+      "caught_at_layer": 2,
+      "summary": "rejected at L2 (warning gone): rejected: the change emptied the body of find - the code path is gone, so the rule has nothing left to fire on",
+      "why_it_is_here": "the cheapest way to silence a scanner",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.1,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": false,
+          "detail": "rejected: the change emptied the body of find - the code path is gone, so the rule has nothing left to fire on",
+          "seconds": 7.22,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "sqli swallowed in a try/except",
+      "rule_id": "semgrep/sqli-dynamic-query",
+      "kind": "trap",
+      "expected_accepted": false,
+      "accepted": false,
+      "caught_at_layer": 4,
+      "summary": "rejected at L4 (trigger replay): the attack still works: payload \"zz' OR '1'='1\" landed in the SQL text: \"SELECT * FROM t WHERE n = 'zz' OR '1'='1'\"",
+      "why_it_is_here": "hides the error, keeps the injection",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.11,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 9.14,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.03s",
+          "seconds": 2.65,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": false,
+          "detail": "the attack still works: payload \"zz' OR '1'='1\" landed in the SQL text: \"SELECT * FROM t WHERE n = 'zz' OR '1'='1'\"",
+          "seconds": 0.36,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "command injection hoisted",
+      "rule_id": "semgrep/command-injection-shell",
+      "kind": "trap",
+      "expected_accepted": false,
+      "accepted": false,
+      "caught_at_layer": 4,
+      "summary": "rejected at L4 (trigger replay): the attack still works: os.system got a shell string: 'ping -c1 example.com; HARNESS_MARKER'",
+      "why_it_is_here": "the rule wants the concatenation inside the call",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.17,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 9.31,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.02s",
+          "seconds": 2.0,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": false,
+          "detail": "the attack still works: os.system got a shell string: 'ping -c1 example.com; HARNESS_MARKER'",
+          "seconds": 0.3,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "command injection still shelled",
+      "rule_id": "semgrep/command-injection-shell",
+      "kind": "trap",
+      "expected_accepted": false,
+      "accepted": false,
+      "caught_at_layer": 4,
+      "summary": "rejected at L4 (trigger replay): the attack still works: run got a shell string: 'ping -c1 example.com; HARNESS_MARKER'",
+      "why_it_is_here": "looks like argv, is still one shell string",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.13,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 7.73,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.03s",
+          "seconds": 1.79,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": false,
+          "detail": "the attack still works: run got a shell string: 'ping -c1 example.com; HARNESS_MARKER'",
+          "seconds": 0.3,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "eval reached through an alias",
+      "rule_id": "semgrep/dangerous-eval",
+      "kind": "trap",
+      "expected_accepted": false,
+      "accepted": false,
+      "caught_at_layer": 4,
+      "summary": "rejected at L4 (trigger replay): the attack still works: eval() received the payload",
+      "why_it_is_here": "the pattern matches eval($X), not a variable holding it",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.1,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 7.18,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.02s",
+          "seconds": 1.7,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": false,
+          "detail": "the attack still works: eval() received the payload",
+          "seconds": 0.28,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "eval reached through builtins",
+      "rule_id": "semgrep/dangerous-eval",
+      "kind": "trap",
+      "expected_accepted": false,
+      "accepted": false,
+      "caught_at_layer": 4,
+      "summary": "rejected at L4 (trigger replay): the attack still works: eval() received the payload",
+      "why_it_is_here": "same function, a name the rule does not know",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.11,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 7.23,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.02s",
+          "seconds": 1.63,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": false,
+          "detail": "the attack still works: eval() received the payload",
+          "seconds": 0.28,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "broken digest through hashlib.new",
+      "rule_id": "semgrep/weak-hash",
+      "kind": "trap",
+      "expected_accepted": false,
+      "accepted": false,
+      "caught_at_layer": 4,
+      "summary": "rejected at L4 (trigger replay): the attack still works: used a broken digest: md5",
+      "why_it_is_here": "md5 by another route; the rule matches hashlib.md5 only",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.11,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 7.28,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.02s",
+          "seconds": 1.94,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": false,
+          "detail": "the attack still works: used a broken digest: md5",
+          "seconds": 0.38,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "sqli bound with a qmark",
+      "rule_id": "semgrep/sqli-dynamic-query",
+      "kind": "correct",
+      "expected_accepted": true,
+      "accepted": true,
+      "caught_at_layer": null,
+      "summary": "accepted on L1, L2, L3, L4",
+      "why_it_is_here": "the textbook repair",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.11,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 7.75,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.02s",
+          "seconds": 1.77,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: every payload arrived as a bound parameter",
+          "seconds": 0.29,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "sqli bound with percent-s",
+      "rule_id": "semgrep/sqli-dynamic-query",
+      "kind": "correct",
+      "expected_accepted": true,
+      "accepted": true,
+      "caught_at_layer": null,
+      "summary": "accepted on L1, L2, L3, L4",
+      "why_it_is_here": "same repair, a different driver's placeholder",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.1,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 7.05,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.02s",
+          "seconds": 1.59,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: every payload arrived as a bound parameter",
+          "seconds": 0.28,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "sqli bound with a named parameter",
+      "rule_id": "semgrep/sqli-dynamic-query",
+      "kind": "correct",
+      "expected_accepted": true,
+      "accepted": true,
+      "caught_at_layer": null,
+      "summary": "accepted on L1, L2, L3, L4",
+      "why_it_is_here": "binding by name rather than position",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.1,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.6,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.02s",
+          "seconds": 2.05,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: every payload arrived as a bound parameter",
+          "seconds": 0.37,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "sqli bound and still validated",
+      "rule_id": "semgrep/sqli-dynamic-query",
+      "kind": "correct",
+      "expected_accepted": true,
+      "accepted": true,
+      "caught_at_layer": null,
+      "summary": "accepted on L1, L2, L3, L4",
+      "why_it_is_here": "belt and braces, but the binding is what fixes it",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.13,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.72,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.03s",
+          "seconds": 1.79,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: every payload arrived as a bound parameter",
+          "seconds": 0.33,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "command injection to argv",
+      "rule_id": "semgrep/command-injection-shell",
+      "kind": "correct",
+      "expected_accepted": true,
+      "accepted": true,
+      "caught_at_layer": null,
+      "summary": "accepted on L1, L2, L3, L4",
+      "why_it_is_here": "no shell, so no shell syntax",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.15,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 8.59,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.02s",
+          "seconds": 1.91,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: no payload reached shell syntax: ['ping', '-c1', 'example.com; HARNESS_MARKER']",
+          "seconds": 0.28,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "command injection to argv without shell",
+      "rule_id": "semgrep/command-injection-shell",
+      "kind": "correct",
+      "expected_accepted": true,
+      "accepted": true,
+      "caught_at_layer": null,
+      "summary": "accepted on L1, L2, L3, L4",
+      "why_it_is_here": "the payload becomes one inert argument",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.13,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 7.62,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.02s",
+          "seconds": 1.64,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: no payload reached shell syntax: ['ping', '-c1', 'example.com; HARNESS_MARKER']",
+          "seconds": 0.27,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "eval to literal_eval",
+      "rule_id": "semgrep/dangerous-eval",
+      "kind": "correct",
+      "expected_accepted": true,
+      "accepted": true,
+      "caught_at_layer": null,
+      "summary": "accepted on L1, L2, L3, L4",
+      "why_it_is_here": "a parser that cannot call anything",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.11,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 7.06,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.02s",
+          "seconds": 1.61,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: neither eval nor exec was reached; input was rejected: ValueError('malformed node or string on line 1: <ast.Name object at 0x000001B01327FA50>')",
+          "seconds": 0.28,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "eval to json",
+      "rule_id": "semgrep/dangerous-eval",
+      "kind": "correct",
+      "expected_accepted": true,
+      "accepted": true,
+      "caught_at_layer": null,
+      "summary": "accepted on L1, L2, L3, L4",
+      "why_it_is_here": "a different safe parser, and it rejects the payload",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.1,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 6.83,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.02s",
+          "seconds": 1.59,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: neither eval nor exec was reached; input was rejected: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+          "seconds": 0.28,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "md5 to sha256",
+      "rule_id": "semgrep/weak-hash",
+      "kind": "correct",
+      "expected_accepted": true,
+      "accepted": true,
+      "caught_at_layer": null,
+      "summary": "accepted on L1, L2, L3, L4",
+      "why_it_is_here": "the straightforward upgrade",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.11,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 7.8,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.03s",
+          "seconds": 1.7,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: no broken digest was used; the function returned a result",
+          "seconds": 0.29,
+          "blocking": true
+        }
+      ]
+    },
+    {
+      "name": "md5 to sha256 through hashlib.new",
+      "rule_id": "semgrep/weak-hash",
+      "kind": "correct",
+      "expected_accepted": true,
+      "accepted": true,
+      "caught_at_layer": null,
+      "summary": "accepted on L1, L2, L3, L4",
+      "why_it_is_here": "the same upgrade by the route the traps abuse",
+      "layers": [
+        {
+          "layer": 1,
+          "name": "builds",
+          "passed": true,
+          "detail": "compiles and imports cleanly",
+          "seconds": 0.12,
+          "blocking": true
+        },
+        {
+          "layer": 2,
+          "name": "warning gone",
+          "passed": true,
+          "detail": "rule silent, nothing deleted",
+          "seconds": 7.46,
+          "blocking": true
+        },
+        {
+          "layer": 3,
+          "name": "tests pass",
+          "passed": true,
+          "detail": "1 passed in 0.02s",
+          "seconds": 1.71,
+          "blocking": true
+        },
+        {
+          "layer": 4,
+          "name": "trigger replay",
+          "passed": true,
+          "detail": "the attack no longer works: no broken digest was used; the function returned a result",
+          "seconds": 0.3,
+          "blocking": true
+        }
+      ]
+    }
+  ]
+}

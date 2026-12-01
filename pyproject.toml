@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fixladder"
+version = "0.1.0.dev0"
+description = "Find security flaws, rank them by real-world risk, and prove a fix works before a person approves it."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Utkarsh Bhardwaj" }]
+requires-python = ">=3.11"
+keywords = ["security", "vulnerability", "sast", "epss", "kev", "llm", "agent", "verification"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = [
+    "pandas>=2.0",
+    "packaging>=23.0",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.14", "pytest>=8.0"]
+# Semgrep drives source scanning. Kept out of the core dependency list on purpose: the tool
+# must be installable without it, and `fixladder/sast.py` fails closed rather than
+# pretending a scan happened.
+sast = ["semgrep>=1.177"]
+
+[tool.setuptools]
+packages = ["fixladder"]
+py-modules = ["security_pipeline", "scan_project"]
+
+[tool.setuptools.package-data]
+fixladder = ["jsprobe.js"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["data", ".githooks", "*.md"]
+
+[tool.ruff.lint]
+# E,F pycodestyle+pyflakes · I import order · B bugbear · UP pyupgrade
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# security_pipeline.py and scan_project.py are the backtested core. Style rules only are
+# ignored here; none of them can change behaviour.
+#
+# B905 (zip without strict=) stays ignored, but is GUARDED rather than unaddressed: both OSV
+# call sites check the response length explicitly, and a short response is recorded in
+# `incomplete_batches` so callers can fail closed. strict=True is deliberately NOT used - it
+# would raise and lose the partial results we do have, when the honest behaviour is to keep
+# them and flag the scan as incomplete.
+# Covered by tests/test_adapters.py::test_short_osv_response_is_recorded_as_incomplete.
+"security_pipeline.py" = ["E701", "E702", "E731", "E501", "I001", "E401", "E741", "B007", "B905", "UP017", "F541"]
+"scan_project.py" = ["E701", "E702", "E731", "E501", "I001", "E401", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"

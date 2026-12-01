@@ -1,0 +1,75 @@
+# fixladder
+
+**Find security flaws, rank them by real-world risk, and prove a fix works before a person approves it.**
+
+> **Status: pre-release (0.1.0.dev0).** It runs from a clone today. A one-command install, a GitHub
+> Action and SARIF output are the next milestone. Expect rough edges.
+
+## The rule
+
+> The model may guess freely inside the loop. Nothing leaves the loop as a finding, or as an
+> accepted fix, until deterministic code has proved it.
+
+A model may propose a fix and may reject one. It may never report a vulnerability and never approve
+a change. That is enforced in code, not asked for in a prompt: the ledger refuses a finding written
+by a model, and only a person can mark a fix done.
+
+## What it does
+
+| Stage | What happens | Model? |
+|---|---|---|
+| **Scan** | Reads package manifests and asks OSV.dev which versions have known flaws. Scans source with pinned Semgrep rules. Checks git hygiene and leaked credentials. Optional live header checks on a site you own. | No |
+| **Rank** | Scores each flaw by EPSS (how likely it is to be attacked) and CISA KEV (confirmed attacked), then turns raw findings into a short list of upgrades. | No |
+| **Fix** *(experimental)* | A model proposes a patch for a source-code flaw. Any OpenAI-compatible endpoint works; local Ollama is the default, so code never has to leave your machine. | Yes |
+| **Prove** | The fix climbs a five-layer ladder: it builds, the warning is gone, your tests pass, **a stored attack no longer works**, and a second opinion finds no problem. Layers 1–4 fail closed. | Only layer 5, which can only reject |
+| **Hand over** | A change request with the diff, the attack, every layer's result, and what changed for ordinary inputs, in plain words. A person approves or rejects it. Nothing is pushed. | No |
+
+## Measured, and how to check it yourself
+
+| Claim | Reproduce with | Limits |
+|---|---|---|
+| **10 of 10** deliberately wrong fixes rejected, **10 of 10** correct fixes accepted. **9 of the 10** wrong fixes were caught only by replaying the attack | `python scripts/eval_phase7.py` | Hand-built trap suite. No model needed |
+| **92% (±5%)** of 20 planted flaws fixed *and proven* by the full ladder | `python scripts/remeasure_single_agent.py` | Mean of 3 runs, `gpt-oss:20b`, small standalone files, Python and JavaScript only |
+| A real project's scan: **236 packages, 162 raw findings, 22 upgrade actions** | `tests/fixtures/pipeline_sample.json` | One project. The site it came from has been removed from the file |
+| **578 tests** pass | `pytest` | Runs in about 5 minutes |
+
+The phase-by-phase gates and every eval are in `IMPLEMENTATION-PLAN.md` and `evals/`.
+
+## Try it from a clone
+
+```bash
+git clone <repo-url> fixladder && cd fixladder
+python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -e ".[dev,sast]"
+
+# Risk data, refreshed daily upstream. Stored in data/, never committed.
+mkdir -p data
+curl -L -o data/epss.csv.gz https://epss.empiricalsecurity.com/epss_scores-current.csv.gz
+curl -L -o data/kev.json https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+
+# Scan and rank a project. Only package names and versions are sent to OSV.dev.
+python security_pipeline.py --project /path/to/your/project --out report.md --json-out scan.json
+
+# Source scanning with the pinned rules
+python -m fixladder.sast --project /path/to/your/project
+```
+
+## Safety
+
+- **The fix-and-prove path runs code.** Layers 3 and 4 run the target project's tests and attack
+  probes. Probes replace dangerous calls with recorders, so no payload really runs, but the
+  project's own tests do. Run `fix` only on code you trust, and inside a container with no network.
+- Live checks are off unless you pass both `--url` and `--i-own-this`. They send a few ordinary
+  requests and never attack anything. Scanning sites you do not own needs written permission.
+- Detected secrets are reported by location and type, never by value.
+
+## What it does not do
+
+- It does not replace a security review or a penetration test.
+- It does not fix dependencies itself. It tells you which upgrade to make and why.
+- Source rules cover Python and JavaScript only, and a fix can be auto-proven only for flaw classes
+  that have a hand-written attack probe.
+
+## Licence
+
+Apache-2.0. See `LICENSE`.
