@@ -61,7 +61,7 @@ from fixladder.wake import AdvisoryLog, finding_from_match  # noqa: E402
 
 Result = tuple[bool, str]
 
-RULES = REPO / "rules"
+RULES = REPO / "fixladder" / "rules"
 
 # A tiny project with one real flaw, in a function a probe can attack.
 VULNERABLE = '''\

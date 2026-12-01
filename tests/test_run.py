@@ -40,7 +40,7 @@ from fixladder.advisory import (
 from fixladder.finding import Finding, Provenance
 from fixladder.ledger import Ledger
 from fixladder.run import Outcome, RunResult, StageResult, can_be_carried, run_once
-from fixladder.sast import SastUnavailable, semgrep_executable
+from fixladder.sast import DEFAULT_RULES_DIR, SastUnavailable, semgrep_executable
 from fixladder.wake import AdvisoryLog, finding_from_match
 
 VULNERABLE = """\
@@ -144,7 +144,7 @@ def go(tmp_path, **kwargs):
     """
     if "root" not in kwargs:
         kwargs["root"] = project(tmp_path)
-    kwargs.setdefault("rules_dir", "rules")
+    kwargs.setdefault("rules_dir", DEFAULT_RULES_DIR)
     kwargs.setdefault("asset_id", "t")
     kwargs.setdefault("ledger", Ledger(tmp_path / "fixladder.db"))
     kwargs.setdefault("out_dir", tmp_path / "out")

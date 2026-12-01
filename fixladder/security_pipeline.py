@@ -2,8 +2,9 @@
 """
 security_pipeline.py — end-to-end security analysis for one project.
 
-    python security_pipeline.py --project PATH
-    python security_pipeline.py --project PATH --url https://app.example.com --i-own-this
+    fixladder pipeline --project PATH
+    fixladder pipeline --project PATH --url https://app.example.com --i-own-this
+    python -m fixladder.security_pipeline --project PATH     (same thing)
 
 Stages
     1  dependency scan      manifests -> OSV.dev -> CVEs
@@ -547,7 +548,7 @@ def write_report(path, project, url, deps, secrets, live, actions):
 
 
 # ════════════════════════════════════════════════════════════════════
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser(description="End-to-end security analysis for one project.")
     ap.add_argument("--project", required=True)
     ap.add_argument("--url", help="live URL (requires --i-own-this)")
@@ -556,7 +557,7 @@ def main():
     ap.add_argument("--data", default="data", help="folder holding epss.csv.gz and kev.json")
     ap.add_argument("--out", default="security_report.md")
     ap.add_argument("--json-out", default=None)
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
 
     root = Path(a.project)
     if not root.exists():

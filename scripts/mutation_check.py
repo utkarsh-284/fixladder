@@ -35,42 +35,42 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 MUTATIONS: dict[str, tuple[str, str, str]] = {
     # -- security_pipeline.py: the backtested prioritisation core --
     "KEV demoted below dev_only": (
-        "security_pipeline.py",
+        "fixladder/security_pipeline.py",
         "        if in_kev:\n",
         "        if in_kev and not dev_only:\n",
     ),
     "upgrade_target: min instead of max across advisories": (
-        "security_pipeline.py",
+        "fixladder/security_pipeline.py",
         '        return str(max(best)) if best else "no fix published"',
         '        return str(min(best)) if best else "no fix published"',
     ),
     "upgrade_target: highest fix instead of lowest sufficient": (
-        "security_pipeline.py",
+        "fixladder/security_pipeline.py",
         "            if cands: best.append(cands[0])",
         "            if cands: best.append(cands[-1])",
     ),
     "EPSS escalation threshold 0.5 -> 0.99": (
-        "security_pipeline.py",
+        "fixladder/security_pipeline.py",
         "elif scores and max(scores) >= 0.5:",
         "elif scores and max(scores) >= 0.99:",
     ),
     "grouping key drops version (over-collapses actions)": (
-        "security_pipeline.py",
+        "fixladder/security_pipeline.py",
         '        k = (f["package"], f["version"], f["ecosystem"], f["dev_only"])',
         '        k = (f["package"], f["ecosystem"], f["dev_only"])',
     ),
     "documented sort order dropped": (
-        "security_pipeline.py",
+        "fixladder/security_pipeline.py",
         '    actions.sort(key=lambda a: (a["rank"], -(a["max_epss"] or 0), -a["n_cves"]))',
         '    actions.sort(key=lambda a: a["package"])',
     ),
     "auth/crypto context no longer escalates": (
-        "security_pipeline.py",
+        "fixladder/security_pipeline.py",
         '        if pkg in AUTH_CRITICAL:  ctx = "authentication / crypto"',
         '        if False:  ctx = "authentication / crypto"',
     ),
     "OSV short-response guard removed": (
-        "security_pipeline.py",
+        "fixladder/security_pipeline.py",
         "        if len(results) != len(batch):",
         "        if False:",
     ),
@@ -783,7 +783,7 @@ FAST_FIRST = [
 # This is the difference between a 68-minute check and a 43-minute one, on the same
 # 64 mutations, with the same guarantee.
 LIKELY_CATCHER = {
-    "security_pipeline.py": "tests/test_build_actions.py",
+    "fixladder/security_pipeline.py": "tests/test_build_actions.py",
     "fixladder/finding.py": "tests/test_finding.py",
     "fixladder/ledger.py": "tests/test_ledger.py",
     "fixladder/hostconfig.py": "tests/test_hostconfig.py",

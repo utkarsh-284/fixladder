@@ -48,7 +48,7 @@ curl -L -o data/epss.csv.gz https://epss.empiricalsecurity.com/epss_scores-curre
 curl -L -o data/kev.json https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
 
 # Scan and rank a project. Only package names and versions are sent to OSV.dev.
-python security_pipeline.py --project /path/to/your/project --out report.md --json-out scan.json
+fixladder pipeline --project /path/to/your/project --out report.md --json-out scan.json
 
 # Source scanning with the pinned rules
 python -m fixladder.sast --project /path/to/your/project

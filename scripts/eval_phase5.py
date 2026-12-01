@@ -80,7 +80,7 @@ from fixladder.model import (  # noqa: E402
 from fixladder.sast import SastUnavailable, scan_source, semgrep_executable  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-RULES = REPO / "rules"
+RULES = REPO / "fixladder" / "rules"
 DEFAULT_OUT = REPO / "evals" / "phase5-baseline.md"
 
 Result = tuple[bool, str]

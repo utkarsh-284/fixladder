@@ -450,16 +450,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     import tempfile
 
     from fixladder.advisory import AdvisoryFeedUnavailable, inventory_from_pipeline
-    from fixladder.sast import SastUnavailable
+    from fixladder.sast import DEFAULT_RULES_DIR, SastUnavailable
 
     ap = argparse.ArgumentParser(description="Advisory to change request, in one command.")
     ap.add_argument("--project", required=True, help="the source tree to scan and fix")
     ap.add_argument("--asset-id", default="", help="defaults to the project directory name")
-    ap.add_argument("--rules", default="rules", help="our pinned Semgrep rules")
+    ap.add_argument(
+        "--rules", default=None, help="Semgrep rules (default: the rules shipped with fixladder)"
+    )
     ap.add_argument("--ledger", default="fixladder.db", help="the append-only history")
     ap.add_argument("--out", default="change-requests", help="where change requests are written")
     ap.add_argument("--feed", default=None, help="a stored advisory feed (OSV records)")
-    ap.add_argument("--inventory", default=None, help="a security_pipeline.py JSON report")
+    ap.add_argument("--inventory", default=None, help="a `fixladder pipeline --json-out` report")
     ap.add_argument("--json-out", default=None, help="also write the run report as JSON")
     ap.add_argument(
         "--i-own-this",
@@ -484,7 +486,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         result = run_once(
             root=project,
-            rules_dir=args.rules,
+            rules_dir=args.rules or DEFAULT_RULES_DIR,
             asset_id=asset_id,
             ledger=ledger,
             out_dir=Path(args.out),

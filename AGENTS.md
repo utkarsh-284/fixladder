@@ -40,7 +40,7 @@ memory, compaction, or the tool list.
 ```
 IMPLEMENTATION-PLAN.md   The build plan. Phases, gates, checks. Read this first
 AGENTS.md / CLAUDE.md    This file
-harness/                 The harness itself. finding.py is the schema EVERYTHING plugs into
+fixladder/               The harness itself. finding.py is the schema EVERYTHING plugs into
                          ledger.py holds the history. Events are canonical; findings is a cache
                          hostconfig.py checks host/container settings. No AI, injected root+modes
                          sast.py wraps Semgrep. FAILS CLOSED - never reports clean if it cannot run
@@ -56,11 +56,12 @@ harness/                 The harness itself. finding.py is the schema EVERYTHING
                          bundle.py builds the change request a human decides from. No model prose
                          behaviour.py runs ORDINARY inputs before and after, so a non-expert can decide
                          plainly.py explains each flaw in plain English. HAND-WRITTEN, never generated
+                         cli.py is the `fixladder` command. It only dispatches to the modules below
+                         security_pipeline.py is the end-to-end scanner (`fixladder pipeline`)
+                         scan_project.py is the smaller dependency-only scanner (`fixladder deps`)
+fixladder/rules/         Our Semgrep rules, shipped as package data. Ids must not contain a dot
 tests/fixtures/          Real upstream data, stored verbatim. Never hand-edit it
-rules/                   Our Semgrep rules, pinned and version-controlled. Ids must not contain a dot
 evals/                   Measured baselines. Produced by scripts/eval_*.py; never edited by hand
-security_pipeline.py     The working end-to-end scanner
-scan_project.py          Smaller dependency-only scanner
 data/                    Downloaded EPSS and KEV data. Fetched at run time, never committed
 docs/                    Harness engineering practices
 diagrams/                Excalidraw source for the worm and Harness One diagrams
@@ -95,9 +96,12 @@ python -m fixladder.sast --project <path>  # scan source with our pinned Semgrep
 python -m fixladder.run --project <path> --i-own-this
 python -m fixladder.run --project <path> --feed osv.json --inventory scan.json --i-own-this
 
-python security_pipeline.py --project <path> --out report.md --json-out out.json
-python security_pipeline.py --project <path> --url https://x --i-own-this   # live checks
-python scan_project.py <project_root> [out.json]                            # deps only
+fixladder --help                                                       # every command
+fixladder sast --project <path>                                        # source scan
+fixladder pipeline --project <path> --out report.md --json-out out.json
+fixladder pipeline --project <path> --url https://x --i-own-this       # live checks
+fixladder deps <project_root> [out.json]                               # deps only
+# `python -m fixladder.<module>` runs the same thing without the installed command.
 ```
 
 `--i-own-this` is a deliberate authorisation guard on live checks. Never default it on.
@@ -113,7 +117,7 @@ one. Use `--smoke` to exercise the plumbing on whatever is at hand.
 runs, and what CI will run. When those drift apart, work starts passing locally and failing review.
 
 Dev tooling: `pip install -e ".[dev]"` (ruff, pytest). `ruff format` covers `tests/` and `scripts/`
-only; `security_pipeline.py` is lint-checked for real defects but never restyled.
+only; `fixladder/security_pipeline.py` is lint-checked for real defects but never restyled.
 
 ---
 
@@ -207,7 +211,7 @@ proven at layer 4 (was 15). Three runs: `fixcheck` alone **93%**, the full ladde
 probes and 2 points of fix quality.
 
 **Probe coverage is a hard limit on what can be auto-fixed**, so it is now asserted rather than
-hoped: `tests/test_triggers.py` fails if any rule in `rules/javascript-security.yaml` has no probe.
+hoped: `tests/test_triggers.py` fails if any rule in `fixladder/rules/javascript-security.yaml` has no probe.
 Add a rule, add a probe.
 
 **Phase 8: DONE.** E8 9/9. Delivered `fixladder/advisory.py` and `fixladder/wake.py`: it wakes on a

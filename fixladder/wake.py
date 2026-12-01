@@ -342,7 +342,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     ap = argparse.ArgumentParser(description="Wake on an advisory feed and match it.")
     ap.add_argument("--feed", required=True, help="stored OSV advisories (json or jsonl)")
-    ap.add_argument("--inventory", required=True, help="a security_pipeline.py json output")
+    ap.add_argument("--inventory", required=True, help="a `fixladder pipeline --json-out` report")
     ap.add_argument("--asset-id", default="localhost")
     ap.add_argument("--log", default="advisory-log.db")
     ap.add_argument("--ledger", default=None, help="findings ledger; omit to match only")

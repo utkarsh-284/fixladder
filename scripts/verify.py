@@ -21,7 +21,7 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 
 CHECKS: list[tuple[str, list[str]]] = [
     ("lint", [sys.executable, "-m", "ruff", "check", "."]),
-    # Format only what we own. security_pipeline.py and the notebooks are lint-checked for
+    # Format only what we own. fixladder/security_pipeline.py and the notebooks are lint-checked for
     # real defects but never restyled — see the per-file-ignores note in pyproject.toml.
     ("format", [sys.executable, "-m", "ruff", "format", "--check", "tests", "scripts"]),
     ("tests", [sys.executable, "-m", "pytest"]),

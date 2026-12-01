@@ -23,7 +23,9 @@ to silently under-report, and now it is recorded and surfaced.
 
 ## Rules live in this repository
 
-`rules/*.yaml` are ours, pinned, and version-controlled like code. We deliberately do
+`fixladder/rules/*.yaml` are ours, pinned, and version-controlled like code. They ship
+inside the package as package data, so `pip install fixladder` can scan source with no
+checkout. `--rules` / `rules_dir=` still overrides them. We deliberately do
 not pull from the Semgrep registry at scan time:
 
   - a registry config can change under us, so the same commit would produce a different
@@ -52,6 +54,11 @@ from fixladder.finding import Finding, Provenance
 
 SCANNER_VERSION = "1"
 DEFAULT_TIMEOUT_S = 600
+
+# The pinned rules, resolved from wherever the package is installed, never from the
+# current directory: a scan run from inside some other project must not pick up a
+# `rules/` folder that happens to sit there.
+DEFAULT_RULES_DIR = Path(__file__).resolve().parent / "rules"
 
 # Semgrep's severities, mapped onto our vocabulary. INFO is deliberately "low" rather
 # than dropped: a rule author chose to write it, and silently discarding findings is
@@ -153,7 +160,7 @@ def normalise_check_id(check_id: str) -> str:
     ones, and the exposure window would be meaningless.
 
     We therefore keep only the final segment, which is the id we wrote in the YAML.
-    This is why **rule ids in rules/*.yaml must not contain a dot**; the Phase 4 eval
+    This is why **rule ids in fixladder/rules/*.yaml must not contain a dot**; the Phase 4 eval
     asserts that, so the constraint cannot be broken quietly.
     """
     return check_id.rsplit(".", 1)[-1] if "." in check_id else check_id
@@ -180,9 +187,7 @@ def scan_source(
     # Resolved, because semgrep runs with cwd=root: a relative rules path would be looked
     # up inside the tree being scanned, and semgrep reports that as a config error rather
     # than as a missing directory. Absolute here means the caller's path always wins.
-    rules = (
-        Path(rules_dir).resolve() if rules_dir else Path(__file__).resolve().parent.parent / "rules"
-    )
+    rules = Path(rules_dir).resolve() if rules_dir else DEFAULT_RULES_DIR
 
     if not rules.is_dir():
         raise SastUnavailable(f"no rules directory at {rules}")
@@ -300,7 +305,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Scan source with our pinned Semgrep rules.")
     ap.add_argument("--project", required=True, help="directory to scan")
     ap.add_argument("--asset-id", default="localhost")
-    ap.add_argument("--rules", default=None, help="rules directory (default: ./rules)")
+    ap.add_argument(
+        "--rules", default=None, help="rules directory (default: the rules shipped with fixladder)"
+    )
     ap.add_argument("--path", action="append", dest="paths", help="limit to this path; repeatable")
     args = ap.parse_args(list(argv) if argv is not None else None)
 

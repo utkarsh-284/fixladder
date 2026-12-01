@@ -31,12 +31,16 @@ dev = ["ruff>=0.14", "pytest>=8.0"]
 # pretending a scan happened.
 sast = ["semgrep>=1.177"]
 
+[project.scripts]
+fixladder = "fixladder.cli:main"
+
 [tool.setuptools]
 packages = ["fixladder"]
-py-modules = ["security_pipeline", "scan_project"]
 
 [tool.setuptools.package-data]
-fixladder = ["jsprobe.js"]
+# The pinned Semgrep rules ship inside the package, so an installed fixladder can scan
+# source code with no checkout of this repository.
+fixladder = ["jsprobe.js", "rules/*.yaml"]
 
 [tool.ruff]
 line-length = 100
@@ -48,7 +52,7 @@ extend-exclude = ["data", ".githooks", "*.md"]
 select = ["E", "F", "I", "B", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
-# security_pipeline.py and scan_project.py are the backtested core. Style rules only are
+# fixladder/security_pipeline.py and fixladder/scan_project.py are the backtested core. Style rules only are
 # ignored here; none of them can change behaviour.
 #
 # B905 (zip without strict=) stays ignored, but is GUARDED rather than unaddressed: both OSV
@@ -57,8 +61,8 @@ select = ["E", "F", "I", "B", "UP"]
 # would raise and lose the partial results we do have, when the honest behaviour is to keep
 # them and flag the scan as incomplete.
 # Covered by tests/test_adapters.py::test_short_osv_response_is_recorded_as_incomplete.
-"security_pipeline.py" = ["E701", "E702", "E731", "E501", "I001", "E401", "E741", "B007", "B905", "UP017", "F541"]
-"scan_project.py" = ["E701", "E702", "E731", "E501", "I001", "E401", "B905"]
+"fixladder/security_pipeline.py" = ["E701", "E702", "E731", "E501", "I001", "E401", "E741", "B007", "B905", "UP017", "F541"]
+"fixladder/scan_project.py" = ["E701", "E702", "E731", "E501", "I001", "E401", "B905"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

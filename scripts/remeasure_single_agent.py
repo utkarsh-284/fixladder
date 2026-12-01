@@ -67,7 +67,7 @@ from fixladder.sast import SastUnavailable, semgrep_executable  # noqa: E402
 from fixladder.triggers import Trigger, has_probe, run_here  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-RULES = REPO / "rules"
+RULES = REPO / "fixladder" / "rules"
 DEFAULT_OUT = REPO / "evals" / "phase5-ladder-verified.md"
 
 # Which function each corpus file's flaw lives in. The corpus itself is imported from

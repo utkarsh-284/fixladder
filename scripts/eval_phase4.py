@@ -43,7 +43,7 @@ from fixladder.sast import (  # noqa: E402
 )
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-RULES = REPO / "rules"
+RULES = REPO / "fixladder" / "rules"
 
 Result = tuple[bool, str]
 

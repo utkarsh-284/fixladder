@@ -28,7 +28,7 @@ from fixladder.sast import (
 )
 
 REPO = Path(__file__).resolve().parent.parent
-RULES = REPO / "rules"
+RULES = REPO / "fixladder" / "rules"
 
 HAS_SEMGREP = semgrep_executable() is not None
 needs_semgrep = pytest.mark.skipif(not HAS_SEMGREP, reason="semgrep not installed")

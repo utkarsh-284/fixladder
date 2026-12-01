@@ -226,7 +226,7 @@ def check_truncation_guard() -> Result:
     if "no tests ran" in (proc.stdout or "").lower():
         return False, "no truncation-guard tests found - the guard is untested"
 
-    import security_pipeline as sp
+    from fixladder import security_pipeline as sp
 
     if "incomplete" not in sp.osv_scan.__code__.co_varnames:
         return False, "osv_scan has no incomplete-batch reporting"

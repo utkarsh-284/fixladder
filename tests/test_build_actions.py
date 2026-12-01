@@ -16,7 +16,7 @@ Sort order is (rank asc, max_epss desc, n_cves desc).
 
 import pytest
 
-from security_pipeline import build_actions
+from fixladder.security_pipeline import build_actions
 
 # ── helpers ──────────────────────────────────────────────────────────────────
 

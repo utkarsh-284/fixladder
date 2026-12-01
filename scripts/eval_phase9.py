@@ -63,7 +63,7 @@ from fixladder.sast import SastUnavailable, scan_source, semgrep_executable  # n
 from fixladder.triggers import Trigger, run_here  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-RULES = REPO / "rules"
+RULES = REPO / "fixladder" / "rules"
 PACK = REPO / "evals" / "phase9-review-pack"
 RESULT = REPO / "evals" / "phase9-review-result.md"
 

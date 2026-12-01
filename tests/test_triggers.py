@@ -746,7 +746,7 @@ def test_every_javascript_rule_we_ship_has_a_probe():
     """
     import re
 
-    rules = (REPO / "rules" / "javascript-security.yaml").read_text(encoding="utf-8")
+    rules = (REPO / "fixladder" / "rules" / "javascript-security.yaml").read_text(encoding="utf-8")
     shipped = set(re.findall(r"^\s*-\s*id:\s*(\S+)", rules, re.M))
     missing = [r for r in shipped if f"semgrep/{r}" not in JS_PROBES]
     assert not missing, f"javascript rules with no probe: {missing}"

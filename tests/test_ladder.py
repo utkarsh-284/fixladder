@@ -36,7 +36,7 @@ from fixladder.sast import semgrep_executable
 from fixladder.triggers import Trigger
 
 REPO = Path(__file__).resolve().parent.parent
-RULES = REPO / "rules"
+RULES = REPO / "fixladder" / "rules"
 
 needs_semgrep = pytest.mark.skipif(semgrep_executable() is None, reason="semgrep not installed")
 

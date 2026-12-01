@@ -26,6 +26,13 @@ from fixladder.finding import Finding, Provenance
 ADAPTER_VERSION = "1"
 
 
+# The scanner names passed below ("security_pipeline.build_actions", ".stage_secrets",
+# ".stage_live") are IDENTIFIERS, not import paths. The module moved into the package
+# (fixladder/security_pipeline.py) in v0.1, and the names were kept exactly as they were on
+# purpose: they are recorded in the ledger, so changing them would make the same producer
+# look like a different one in old and new history. Do not "correct" them to match the path.
+
+
 def _pipeline_provenance(scanner: str, epss_snapshot: str | None = None) -> Provenance:
     return Provenance(
         scanner=scanner,

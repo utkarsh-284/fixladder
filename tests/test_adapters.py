@@ -12,7 +12,7 @@ import pathlib
 
 import pytest
 
-import security_pipeline as sp
+from fixladder import security_pipeline as sp
 from fixladder.adapters import (
     findings_from_pipeline,
     from_dependency_action,
