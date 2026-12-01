@@ -554,7 +554,8 @@ def main(argv=None):
     ap.add_argument("--url", help="live URL (requires --i-own-this)")
     ap.add_argument("--i-own-this", action="store_true",
                     help="assert you own/are authorised to test the URL")
-    ap.add_argument("--data", default="data", help="folder holding epss.csv.gz and kev.json")
+    ap.add_argument("--data", default=None,
+                    help="folder holding epss.csv.gz and kev.json (default: the cache `fixladder fetch` fills)")
     ap.add_argument("--out", default="security_report.md")
     ap.add_argument("--json-out", default=None)
     a = ap.parse_args(argv)
@@ -564,6 +565,21 @@ def main(argv=None):
         sys.exit(f"project not found: {root}")
 
     print(f"\n=== SECURITY PIPELINE — {root.name} ===\n")
+
+    # Checked BEFORE any scanning. Ranking without EPSS and KEV would rank a flaw being
+    # exploited today as routine, so a missing cache stops the run (exit 2: "could not
+    # run"), and it is cheaper to say so now than after minutes of OSV queries.
+    from fixladder.riskdata import STALE_AFTER_DAYS, RiskDataMissing, require
+    try:
+        risk = require(a.data)
+    except RiskDataMissing as exc:
+        print(f"CANNOT RANK: {exc}", file=sys.stderr)
+        return 2
+    print(f"risk data: {risk.describe()}")
+    if risk.stale:
+        print(f"WARNING: risk data is older than {STALE_AFTER_DAYS} days, so rankings may be "
+              f"out of date. Run `fixladder fetch` to refresh.")
+    print()
 
     print("[1/7] dependency scan")
     deps = stage_dependencies(root)
@@ -586,7 +602,7 @@ def main(argv=None):
         print("[3/7] live checks skipped (no --url)")
 
     print("[4/7] loading EPSS + KEV")
-    epss_map, kev_map = load_scoring(Path(a.data))
+    epss_map, kev_map = load_scoring(risk.cache_dir)
     print(f"   {len(epss_map):,} scored CVEs, {len(kev_map):,} confirmed exploited")
 
     print("[5/7] context rules")
@@ -599,7 +615,9 @@ def main(argv=None):
 
     if a.json_out:
         Path(a.json_out).write_text(json.dumps(
-            {"deps": deps, "secrets": secrets, "live": live, "actions": actions},
+            {"deps": deps, "secrets": secrets, "live": live, "actions": actions,
+             "risk_data": {"downloaded_at": risk.downloaded_at, "stale": risk.stale,
+                           "epss": risk.meta.get("epss"), "kev": risk.meta.get("kev")}},
             indent=2, default=str), encoding="utf-8")
         print(f"   written: {a.json_out}")
 
@@ -608,7 +626,8 @@ def main(argv=None):
     for r in sorted({x["rank"] for x in actions}):
         print(f"   {band[r]:22} {sum(1 for x in actions if x['rank']==r)}")
     print()
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

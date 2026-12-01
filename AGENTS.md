@@ -97,6 +97,8 @@ python -m fixladder.run --project <path> --i-own-this
 python -m fixladder.run --project <path> --feed osv.json --inventory scan.json --i-own-this
 
 fixladder --help                                                       # every command
+fixladder fetch                                                        # EPSS + KEV into the cache
+fixladder fetch --status                                               # what the cache holds
 fixladder sast --project <path>                                        # source scan
 fixladder pipeline --project <path> --out report.md --json-out out.json
 fixladder pipeline --project <path> --url https://x --i-own-this       # live checks
@@ -158,6 +160,11 @@ only; `fixladder/security_pipeline.py` is lint-checked for real defects but neve
 - Never add a dependency without asking.
 - **Never add AI-tool attribution to a commit or PR.** No `Co-Authored-By:` naming an AI, no
   "Generated with" banner. The `.githooks/commit-msg` hook strips them, but do not write them.
+- Never pass source text containing backslash escapes (`\n`) or non-ASCII characters (`—`)
+  through a shell heredoc. It has corrupted edits twice. Use the editor, or write the script
+  file first.
+- Never trust a mutation result without first running the tests green on the unmutated code.
+  A test file that does not even import "catches" every mutation.
 
 ---
 

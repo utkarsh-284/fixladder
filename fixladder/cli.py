@@ -1,5 +1,6 @@
 """The `fixladder` command: one entry point in front of the tools that already exist.
 
+    fixladder fetch                      download EPSS and KEV risk data into the cache
     fixladder sast --project PATH        source scan with the pinned Semgrep rules
     fixladder pipeline --project PATH    dependencies, secrets, (opt-in) live checks, ranking
     fixladder deps PATH [OUT.json]       dependency scan only
@@ -39,8 +40,13 @@ def _sast(argv: list[str]) -> int:
 def _pipeline(argv: list[str]) -> int:
     from fixladder.security_pipeline import main
 
-    main(argv)
-    return 0
+    return main(argv)
+
+
+def _fetch(argv: list[str]) -> int:
+    from fixladder.riskdata import main
+
+    return main(argv)
 
 
 def _deps(argv: list[str]) -> int:
@@ -68,6 +74,7 @@ def _run(argv: list[str]) -> int:
 
 
 COMMANDS: dict[str, tuple[Callable[[list[str]], int], str]] = {
+    "fetch": (_fetch, "download EPSS and CISA KEV risk data into the local cache"),
     "sast": (_sast, "scan source code with the pinned Semgrep rules"),
     "pipeline": (_pipeline, "dependencies, secrets and ranking by EPSS and KEV"),
     "deps": (_deps, "dependency scan only (OSV.dev)"),
