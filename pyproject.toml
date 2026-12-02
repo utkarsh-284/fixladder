@@ -25,7 +25,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["ruff>=0.14", "pytest>=8.0"]
+# jsonschema validates our SARIF output against the official schema in tests only.
+dev = ["ruff>=0.14", "pytest>=8.0", "jsonschema>=4.0"]
 # Semgrep drives source scanning. Kept out of the core dependency list on purpose: the tool
 # must be installable without it, and `fixladder/sast.py` fails closed rather than
 # pretending a scan happened.
