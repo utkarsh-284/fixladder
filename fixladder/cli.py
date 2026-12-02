@@ -1,5 +1,6 @@
 """The `fixladder` command: one entry point in front of the tools that already exist.
 
+    fixladder scan PATH                  every check, ranked; report.md, scan.json, scan.sarif
     fixladder fetch                      download EPSS and KEV risk data into the cache
     fixladder sast --project PATH        source scan with the pinned Semgrep rules
     fixladder pipeline --project PATH    dependencies, secrets, (opt-in) live checks, ranking
@@ -43,6 +44,12 @@ def _pipeline(argv: list[str]) -> int:
     return main(argv)
 
 
+def _scan(argv: list[str]) -> int:
+    from fixladder.scan import main
+
+    return main(argv)
+
+
 def _fetch(argv: list[str]) -> int:
     from fixladder.riskdata import main
 
@@ -74,6 +81,7 @@ def _run(argv: list[str]) -> int:
 
 
 COMMANDS: dict[str, tuple[Callable[[list[str]], int], str]] = {
+    "scan": (_scan, "scan a project: dependencies, secrets, source; write report and SARIF"),
     "fetch": (_fetch, "download EPSS and CISA KEV risk data into the local cache"),
     "sast": (_sast, "scan source code with the pinned Semgrep rules"),
     "pipeline": (_pipeline, "dependencies, secrets and ranking by EPSS and KEV"),

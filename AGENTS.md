@@ -98,6 +98,8 @@ python -m fixladder.run --project <path> --i-own-this
 python -m fixladder.run --project <path> --feed osv.json --inventory scan.json --i-own-this
 
 fixladder --help                                                       # every command
+fixladder scan <path>                                                  # THE scan: report.md, scan.json, scan.sarif
+fixladder scan <path> --fail-on high                                   # exit 1 on high or worse; 2 if a check could not run
 fixladder fetch                                                        # EPSS + KEV into the cache
 fixladder fetch --status                                               # what the cache holds
 fixladder sast --project <path>                                        # source scan
