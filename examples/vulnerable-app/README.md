@@ -43,8 +43,8 @@ And old dependencies with published advisories:
 `package-lock.json` is written by hand. It lists versions for the scanner to read, and has never
 been produced by `npm install`. Do not install from it.
 
-## What is not planted
+And one hardcoded credential, found by the secrets check rather than by Semgrep:
 
-No secrets. fixladder's secrets check reads the files git tracks, and only runs when the scanned
-folder is a git repository of its own, so a key planted here would not be checked when this folder
-is scanned from inside the fixladder repository.
+| File | Check | The flaw |
+|---|---|---|
+| `app/settings.py` | secrets | A cloud access key written into the code. It is AWS's published documentation example, which has never been a real key |

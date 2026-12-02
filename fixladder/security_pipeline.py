@@ -171,22 +171,35 @@ def stage_secrets(root: Path):
     out = {"git_repo": False, "env_tracked": None, "env_gitignored": None,
            "secret_hits": [], "files_scanned": 0, "notes": []}
 
-    if not (root / ".git").exists():
-        out["notes"].append("Not a git repository — git hygiene checks skipped.")
-        return out
-    out["git_repo"] = True
-
     def git(*a):
         return subprocess.run(["git", "-C", str(root), *a],
                               capture_output=True, text=True, timeout=60)
 
-    tracked = [l for l in git("ls-files").stdout.splitlines() if l.strip()]
-    env_like = [t for t in tracked if Path(t).name == ".env" or t.endswith("/.env")]
-    out["env_tracked"] = env_like or False
+    # Which files to read. This used to require root/.git, so scanning a SUBFOLDER of a
+    # repository (or any folder that is not a repository) skipped the secrets check
+    # entirely and reported zero hits - an empty result that looked like a clean one.
+    # Now: inside a work tree, read what git tracks under root (paths come back relative
+    # to root); anywhere else, read every file on disk, and say so.
+    try:
+        inside = git("rev-parse", "--is-inside-work-tree").stdout.strip() == "true"
+    except (OSError, subprocess.SubprocessError):
+        inside = False  # git missing or hung: fall back to the files on disk
 
-    gi = root / ".gitignore"
-    out["env_gitignored"] = bool(gi.exists() and re.search(r"^\s*\*?\.?env", gi.read_text(
-        encoding="utf-8", errors="replace"), re.M))
+    if inside:
+        out["git_repo"] = True
+        tracked = [l for l in git("ls-files").stdout.splitlines() if l.strip()]
+        env_like = [t for t in tracked if Path(t).name == ".env" or t.endswith("/.env")]
+        out["env_tracked"] = env_like or False
+        # Ask git itself, so every .gitignore that applies is counted, not only one at root.
+        out["env_gitignored"] = git("check-ignore", "-q", ".env").returncode == 0
+    else:
+        out["notes"].append("Not inside a git repository: checked every file on disk instead "
+                            "of tracked files; git hygiene checks skipped.")
+        tracked = []
+        for p in sorted(root.rglob("*")):
+            rel_parts = p.relative_to(root).parts
+            if p.is_file() and not (SKIP_DIRS & set(rel_parts)):
+                tracked.append(p.relative_to(root).as_posix())
 
     for rel in tracked:
         p = root / rel
