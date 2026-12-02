@@ -136,14 +136,14 @@ def test_many_advisories_on_one_component_is_escalated():
     assert by_pkg["pkg-many"]["n_cves"] == 12
 
 
-# ── grouping: 162 findings into 22 upgrades ──────────────────────────────────
+# ── grouping: 316 advisories into 17 upgrades ──────────────────────────────────
 
 
 def test_advisories_against_one_package_version_collapse_into_one_action():
     """Three advisories on the same package+version produce ONE action, not three.
 
-    This is the behaviour behind "162 findings became 22 upgrades" — the thing that
-    makes the output actionable rather than a list.
+    This is the behaviour behind "316 advisories became 17 upgrades" on the demo app —
+    the thing that makes the output actionable rather than a list.
     """
     findings = [
         finding("requests", cves=["CVE-2000-0001"], fixed_in=["2.1.0"]),

@@ -1,0 +1,5029 @@
+{
+  "deps": {
+    "sources": [
+      {
+        "file": "requirements.txt",
+        "packages": 11
+      },
+      {
+        "file": "package-lock.json",
+        "packages": 7
+      }
+    ],
+    "package_count": 18,
+    "findings": [
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-3g43-6gmg-66jw",
+        "cves": [
+          "CVE-2026-44495"
+        ],
+        "summary": "axios Vulnerable to Credential Theft and Response Hijacking via Prototype Pollution Gadget in Config Merge",
+        "fixed_in": [
+          "0.31.1",
+          "1.15.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-3p68-rc4w-qgx5",
+        "cves": [
+          "CVE-2025-62718"
+        ],
+        "summary": "Axios has a NO_PROXY Hostname Normalization Bypass that Leads to SSRF",
+        "fixed_in": [
+          "0.31.0",
+          "1.15.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-43fc-jf86-j433",
+        "cves": [
+          "CVE-2026-25639"
+        ],
+        "summary": "Axios is Vulnerable to Denial of Service via __proto__ Key in mergeConfig",
+        "fixed_in": [
+          "0.30.3",
+          "1.13.5"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-4w2v-q235-vp99",
+        "cves": [
+          "CVE-2020-28168"
+        ],
+        "summary": "Axios vulnerable to Server-Side Request Forgery",
+        "fixed_in": [
+          "0.21.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-5c9x-8gcm-mpgx",
+        "cves": [
+          "CVE-2026-42034"
+        ],
+        "summary": "Axios' HTTP adapter-streamed uploads bypass maxBodyLength when maxRedirects: 0",
+        "fixed_in": [
+          "0.31.1",
+          "1.15.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-62hf-57xw-28j9",
+        "cves": [
+          "CVE-2026-42039"
+        ],
+        "summary": "Axios: unbounded recursion in toFormData causes DoS via deeply nested request data",
+        "fixed_in": [
+          "0.31.1",
+          "1.15.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-6chq-wfr3-2hj9",
+        "cves": [
+          "CVE-2026-42035"
+        ],
+        "summary": "Axios: Header Injection via Prototype Pollution",
+        "fixed_in": [
+          "0.31.1",
+          "1.15.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-7q8q-rj6j-mhjq",
+        "cves": [
+          "CVE-2026-67319"
+        ],
+        "summary": "Axios: Nested axios option objects can consume polluted prototype values",
+        "fixed_in": [
+          "0.33.0",
+          "1.18.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-898c-q2cr-xwhg",
+        "cves": [
+          "CVE-2026-44490"
+        ],
+        "summary": "axios has DoS & Header Injection via Prototype Pollution Read-Side Gadgets in axios merge functions",
+        "fixed_in": [
+          "0.32.0",
+          "1.16.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-cph5-m8f7-6c5x",
+        "cves": [
+          "CVE-2021-3749"
+        ],
+        "summary": "axios Inefficient Regular Expression Complexity vulnerability",
+        "fixed_in": [
+          "0.21.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-fvcv-3m26-pcqx",
+        "cves": [
+          "CVE-2026-40175"
+        ],
+        "summary": "Axios has Unrestricted Cloud Metadata Exfiltration via Header Injection Chain",
+        "fixed_in": [
+          "0.31.0",
+          "1.15.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-hfxv-24rg-xrqf",
+        "cves": [
+          "CVE-2026-44496"
+        ],
+        "summary": "Axios: Regular Expression Denial of Service (ReDoS) via Cookie Name Injection",
+        "fixed_in": [
+          "0.32.0",
+          "1.16.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-j5f8-grm9-p9fc",
+        "cves": [
+          "CVE-2026-44486"
+        ],
+        "summary": "Axios: Proxy-Authorization header leaks to redirect target when proxy is re-evaluated to direct connection",
+        "fixed_in": [
+          "0.32.0",
+          "1.16.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-jr5f-v2jv-69x6",
+        "cves": [
+          "CVE-2025-27152"
+        ],
+        "summary": "axios Requests Vulnerable To Possible SSRF and Credential Leakage via Absolute URL",
+        "fixed_in": [
+          "0.30.0",
+          "1.8.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-m7pr-hjqh-92cm",
+        "cves": [
+          "CVE-2026-42038"
+        ],
+        "summary": "Axios: no_proxy bypass via IP alias allows SSRF",
+        "fixed_in": [
+          "0.31.1",
+          "1.15.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-mmx7-hfxf-jppx",
+        "cves": [
+          "CVE-2026-67316"
+        ],
+        "summary": "Axios: Prototype pollution gadgets can alter axios request construction",
+        "fixed_in": [
+          "0.33.0",
+          "1.18.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-p92q-9vqr-4j8v",
+        "cves": [
+          "CVE-2026-44487"
+        ],
+        "summary": "Axios: Proxy-Authorization Credential Leak to Origin Server Across HTTP-to-HTTPS Redirect in Axios Node.js HTTP Adapter",
+        "fixed_in": [
+          "0.32.0",
+          "1.16.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-pf86-5x62-jrwf",
+        "cves": [
+          "CVE-2026-42033"
+        ],
+        "summary": "Axios: Prototype Pollution Gadgets - Response Tampering, Data Exfiltration, and Request Hijacking",
+        "fixed_in": [
+          "0.31.1",
+          "1.15.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-pjwm-pj3p-43mv",
+        "cves": [
+          "CVE-2026-44492"
+        ],
+        "summary": "axios's shouldBypassProxy does not recognize IPv4-mapped IPv6 addresses, allowing NO_PROXY bypass (incomplete fix for CVE-2025-62718)",
+        "fixed_in": [
+          "0.32.0",
+          "1.16.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-pmwg-cvhr-8vh7",
+        "cves": [
+          "CVE-2026-42043"
+        ],
+        "summary": "Axios: Incomplete Fix for CVE-2025-62718 \u2014 NO_PROXY Protection Bypassed via RFC 1122 Loopback Subnet (127.0.0.0/8) in Axios 1.15.0",
+        "fixed_in": [
+          "0.31.1",
+          "1.15.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-vf2m-468p-8v99",
+        "cves": [
+          "CVE-2026-42036"
+        ],
+        "summary": "Axios: HTTP adapter streamed responses bypass maxContentLength",
+        "fixed_in": [
+          "0.31.1",
+          "1.15.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-w9j2-pvgh-6h63",
+        "cves": [
+          "CVE-2026-42041"
+        ],
+        "summary": "Axios: Authentication Bypass via Prototype Pollution Gadget in `validateStatus` Merge Strategy",
+        "fixed_in": [
+          "0.31.1",
+          "1.15.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-wf5p-g6vw-rhxx",
+        "cves": [
+          "CVE-2023-45857"
+        ],
+        "summary": "Axios Cross-Site Request Forgery Vulnerability",
+        "fixed_in": [
+          "0.28.0",
+          "1.6.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-xhjh-pmcv-23jw",
+        "cves": [
+          "CVE-2026-42040"
+        ],
+        "summary": "Axios: Null Byte Injection via Reverse-Encoding in AxiosURLSearchParams",
+        "fixed_in": [
+          "0.31.1",
+          "1.15.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "axios",
+        "version": "0.21.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-xx6v-rp6x-q39c",
+        "cves": [
+          "CVE-2026-42042"
+        ],
+        "summary": "Axios: XSRF Token Cross-Origin Leakage via Prototype Pollution Gadget in `withXSRFToken` Boolean Coercion",
+        "fixed_in": [
+          "0.31.1",
+          "1.15.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-3ww4-gg4f-jr7f",
+        "cves": [
+          "CVE-2023-50782"
+        ],
+        "summary": "Python Cryptography package vulnerable to Bleichenbacher timing oracle attack",
+        "fixed_in": [
+          "42.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-537c-gmf6-5ccf",
+        "cves": [],
+        "summary": "Vulnerable OpenSSL included in cryptography wheels",
+        "fixed_in": [
+          "48.0.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-5cpq-8wj7-hf2v",
+        "cves": [],
+        "summary": "Vulnerable OpenSSL included in cryptography wheels",
+        "fixed_in": [
+          "41.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-9v9h-cgj8-h64p",
+        "cves": [
+          "CVE-2024-0727"
+        ],
+        "summary": "Null pointer dereference in PKCS12 parsing",
+        "fixed_in": [
+          "42.0.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-hggm-jpg3-v476",
+        "cves": [
+          "CVE-2020-25659"
+        ],
+        "summary": "RSA decryption vulnerable to Bleichenbacher timing vulnerability",
+        "fixed_in": [
+          "3.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-jm77-qphf-c4w8",
+        "cves": [],
+        "summary": "pyca/cryptography's wheels include vulnerable OpenSSL",
+        "fixed_in": [
+          "41.0.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-m959-cc7f-wv43",
+        "cves": [
+          "CVE-2026-34073"
+        ],
+        "summary": "cryptography has incomplete DNS name constraint enforcement on peer names",
+        "fixed_in": [
+          "46.0.6"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-r6ph-v2qm-q3c2",
+        "cves": [
+          "CVE-2026-26007"
+        ],
+        "summary": "cryptography Vulnerable to a Subgroup Attack Due to Missing Subgroup Validation for SECT Curves",
+        "fixed_in": [
+          "46.0.5"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-w7pp-m8wf-vj6r",
+        "cves": [
+          "CVE-2023-23931"
+        ],
+        "summary": "Cipher.update_into can corrupt memory if passed an immutable python object as the outbuf",
+        "fixed_in": [
+          "39.0.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-x4qr-2fvf-3mr5",
+        "cves": [
+          "CVE-2023-0286"
+        ],
+        "summary": "Vulnerable OpenSSL included in cryptography wheels",
+        "fixed_in": [
+          "111.25.0",
+          "300.0.12",
+          "39.0.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-62",
+        "cves": [
+          "CVE-2020-25659"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "3.2.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2023-11",
+        "cves": [
+          "CVE-2023-23931"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "39.0.1",
+          "94a50a9731f35405f0357fa5f3b177d46a726ab3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2024-225",
+        "cves": [
+          "CVE-2024-26130"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "42.0.4",
+          "97d231672763cdb5959a3b191e692a362f1b9e55"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1283",
+        "cves": [
+          "CVE-2023-50782"
+        ],
+        "summary": "Python Cryptography package vulnerable to Bleichenbacher timing oracle attack",
+        "fixed_in": [
+          "42.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1285",
+        "cves": [
+          "CVE-2024-0727"
+        ],
+        "summary": "Null pointer dereference in PKCS12 parsing",
+        "fixed_in": [
+          "42.0.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-2141",
+        "cves": [
+          "CVE-2026-26007"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "46.0.5"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-35",
+        "cves": [
+          "CVE-2026-34073"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "46.0.6"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-3553",
+        "cves": [
+          "CVE-2026-69249"
+        ],
+        "summary": "python-cryptography: Duplicate self-signed intermediates can cause exponential path-building",
+        "fixed_in": [
+          "49.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-3554",
+        "cves": [
+          "CVE-2026-69248"
+        ],
+        "summary": "python-cryptography verifier accepts wildcard DNS names allowing escape from permittedSubtrees",
+        "fixed_in": [
+          "49.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "cryptography",
+        "version": "2.3",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-800",
+        "cves": [
+          "CVE-2023-0286"
+        ],
+        "summary": "Vulnerable OpenSSL included in cryptography wheels",
+        "fixed_in": [
+          "39.0.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "express",
+        "version": "4.16.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-qw6h-vgh9-j6wx",
+        "cves": [
+          "CVE-2024-43796"
+        ],
+        "summary": "express vulnerable to XSS via response.redirect()",
+        "fixed_in": [
+          "4.20.0",
+          "5.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "express",
+        "version": "4.16.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-rv95-896h-c2vc",
+        "cves": [
+          "CVE-2024-29041"
+        ],
+        "summary": "Express.js Open Redirect in malformed URLs",
+        "fixed_in": [
+          "4.19.2",
+          "5.0.0-beta.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "flask",
+        "version": "0.12.2",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-562c-5r94-xh97",
+        "cves": [
+          "CVE-2018-1000656"
+        ],
+        "summary": "Flask is vulnerable to Denial of Service via incorrect encoding of JSON data",
+        "fixed_in": [
+          "0.12.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "flask",
+        "version": "0.12.2",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-5wv5-4vpf-pj6m",
+        "cves": [
+          "CVE-2019-1010083"
+        ],
+        "summary": "Pallets Project Flask is vulnerable to Denial of Service via Unexpected memory usage",
+        "fixed_in": [
+          "1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "flask",
+        "version": "0.12.2",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-68rp-wp8r-4726",
+        "cves": [
+          "CVE-2026-27205"
+        ],
+        "summary": "Flask session does not add `Vary: Cookie` header when accessed in some ways",
+        "fixed_in": [
+          "3.1.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "flask",
+        "version": "0.12.2",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-m2qf-hxjv-5gpq",
+        "cves": [
+          "CVE-2023-30861"
+        ],
+        "summary": "Flask vulnerable to possible disclosure of permanent session cookie due to missing Vary: Cookie header",
+        "fixed_in": [
+          "2.2.5",
+          "2.3.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "flask",
+        "version": "0.12.2",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2018-66",
+        "cves": [
+          "CVE-2018-1000656"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "0.12.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "flask",
+        "version": "0.12.2",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2019-179",
+        "cves": [
+          "CVE-2019-1010083"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "flask",
+        "version": "0.12.2",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2023-62",
+        "cves": [
+          "CVE-2023-30861"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "2.2.5",
+          "2.3.2",
+          "70f906c51ce49c485f1d355703e9cc3386b1cc2b",
+          "afd63b16170b7c047f5758eb910c416511e9c965"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "flask",
+        "version": "0.12.2",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-2151",
+        "cves": [
+          "CVE-2026-27205"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "3.1.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "jinja2",
+        "version": "2.10",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-462w-v97r-4m45",
+        "cves": [
+          "CVE-2019-10906"
+        ],
+        "summary": "Jinja2 sandbox escape via string formatting",
+        "fixed_in": [
+          "2.10.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "jinja2",
+        "version": "2.10",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-cpwx-vrp4-4pq7",
+        "cves": [
+          "CVE-2025-27516"
+        ],
+        "summary": "Jinja2 vulnerable to sandbox breakout through attr filter selecting format method",
+        "fixed_in": [
+          "3.1.6"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "jinja2",
+        "version": "2.10",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-g3rq-g295-4j3m",
+        "cves": [
+          "CVE-2020-28493"
+        ],
+        "summary": "Regular Expression Denial of Service (ReDoS) in Jinja2",
+        "fixed_in": [
+          "2.11.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "jinja2",
+        "version": "2.10",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-h5c8-rqwp-cp95",
+        "cves": [
+          "CVE-2024-22195"
+        ],
+        "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+        "fixed_in": [
+          "3.1.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "jinja2",
+        "version": "2.10",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-h75v-3vvj-5mfj",
+        "cves": [
+          "CVE-2024-34064"
+        ],
+        "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+        "fixed_in": [
+          "3.1.4"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "jinja2",
+        "version": "2.10",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-q2x7-8rv6-6q7h",
+        "cves": [
+          "CVE-2024-56326"
+        ],
+        "summary": "Jinja has a sandbox breakout through indirect reference to format method",
+        "fixed_in": [
+          "3.1.5"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "jinja2",
+        "version": "2.10",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2019-217",
+        "cves": [
+          "CVE-2019-10906"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "2.10.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "jinja2",
+        "version": "2.10",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-66",
+        "cves": [
+          "CVE-2020-28493"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "2.11.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "jinja2",
+        "version": "2.10",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1471",
+        "cves": [
+          "CVE-2025-27516"
+        ],
+        "summary": "Jinja2 vulnerable to sandbox breakout through attr filter selecting format method",
+        "fixed_in": [
+          "3.1.6"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "jinja2",
+        "version": "2.10",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1473",
+        "cves": [
+          "CVE-2024-22195"
+        ],
+        "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+        "fixed_in": [
+          "3.1.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "jinja2",
+        "version": "2.10",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1474",
+        "cves": [
+          "CVE-2024-34064"
+        ],
+        "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+        "fixed_in": [
+          "3.1.4"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "jinja2",
+        "version": "2.10",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1475",
+        "cves": [
+          "CVE-2024-56326"
+        ],
+        "summary": "Jinja has a sandbox breakout through indirect reference to format method",
+        "fixed_in": [
+          "3.1.5"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "jsonwebtoken",
+        "version": "8.5.1",
+        "ecosystem": "npm",
+        "advisory": "GHSA-8cf7-32gw-wr33",
+        "cves": [
+          "CVE-2022-23539"
+        ],
+        "summary": "jsonwebtoken unrestricted key type could lead to legacy keys usage",
+        "fixed_in": [
+          "9.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "jsonwebtoken",
+        "version": "8.5.1",
+        "ecosystem": "npm",
+        "advisory": "GHSA-hjrf-2m68-5959",
+        "cves": [
+          "CVE-2022-23541"
+        ],
+        "summary": "jsonwebtoken's insecure implementation of key retrieval function could lead to Forgeable Public/Private Tokens from RSA to HMAC",
+        "fixed_in": [
+          "9.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "jsonwebtoken",
+        "version": "8.5.1",
+        "ecosystem": "npm",
+        "advisory": "GHSA-qwph-4952-7xr6",
+        "cves": [
+          "CVE-2022-23540"
+        ],
+        "summary": "jsonwebtoken vulnerable to signature validation bypass due to insecure default algorithm in jwt.verify()",
+        "fixed_in": [
+          "9.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "lodash",
+        "version": "4.17.15",
+        "ecosystem": "npm",
+        "advisory": "GHSA-29mw-wpgm-hmr9",
+        "cves": [
+          "CVE-2020-28500"
+        ],
+        "summary": "Regular Expression Denial of Service (ReDoS) in lodash",
+        "fixed_in": [
+          "4.17.21"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "lodash",
+        "version": "4.17.15",
+        "ecosystem": "npm",
+        "advisory": "GHSA-35jh-r3h4-6jhm",
+        "cves": [
+          "CVE-2021-23337"
+        ],
+        "summary": "Command Injection in lodash",
+        "fixed_in": [
+          "4.17.21"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "lodash",
+        "version": "4.17.15",
+        "ecosystem": "npm",
+        "advisory": "GHSA-p6mc-m468-83gw",
+        "cves": [
+          "CVE-2020-8203"
+        ],
+        "summary": "Prototype Pollution in lodash",
+        "fixed_in": [
+          "4.17.19",
+          "4.17.20"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "lodash",
+        "version": "4.17.15",
+        "ecosystem": "npm",
+        "advisory": "GHSA-r5fr-rjxr-66jc",
+        "cves": [
+          "CVE-2026-4800"
+        ],
+        "summary": "lodash vulnerable to Code Injection via `_.template` imports key names",
+        "fixed_in": [
+          "4.18.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "lodash",
+        "version": "4.17.15",
+        "ecosystem": "npm",
+        "advisory": "GHSA-xxjr-mmjv-4gpg",
+        "cves": [
+          "CVE-2025-13465"
+        ],
+        "summary": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
+        "fixed_in": [
+          "4.17.23",
+          "4.18.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "lxml",
+        "version": "4.6.2",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-55x5-fj6c-h6m8",
+        "cves": [
+          "CVE-2021-43818"
+        ],
+        "summary": "lxml's HTML Cleaner allows crafted and SVG embedded scripts to pass through",
+        "fixed_in": [
+          "4.6.5"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "lxml",
+        "version": "4.6.2",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-jq4v-f5q6-mjqq",
+        "cves": [
+          "CVE-2021-28957"
+        ],
+        "summary": "lxml vulnerable to Cross-Site Scripting",
+        "fixed_in": [
+          "4.6.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "lxml",
+        "version": "4.6.2",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-vfmq-68hx-4jfw",
+        "cves": [
+          "CVE-2026-41066"
+        ],
+        "summary": "lxml: Default configuration of iterparse() and ETCompatXMLParser() allows XXE to local files",
+        "fixed_in": [
+          "6.1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "lxml",
+        "version": "4.6.2",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-wrxv-2j5q-m38w",
+        "cves": [
+          "CVE-2022-2309"
+        ],
+        "summary": "lxml NULL Pointer Dereference allows attackers to cause a denial of service",
+        "fixed_in": [
+          "4.9.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "lxml",
+        "version": "4.6.2",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-19",
+        "cves": [
+          "CVE-2021-28957"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "4.6.3",
+          "a5f9cb52079dc57477c460dbe6ba0f775e14a999"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "lxml",
+        "version": "4.6.2",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-852",
+        "cves": [
+          "CVE-2021-43818"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "12fa9669007180a7bb87d990c375cf91ca5b664a",
+          "4.6.5",
+          "a3eacbc0dcf1de1c822ec29fb7d090a4b1712a9c",
+          "f2330237440df7e8f39c3ad1b1aa8852be3b27c0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "lxml",
+        "version": "4.6.2",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2022-230",
+        "cves": [
+          "CVE-2022-2309"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "4.9.1",
+          "86368e9cf70a0ad23cccd5ee32de847149af0c6f"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "lxml",
+        "version": "4.6.2",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-87",
+        "cves": [
+          "CVE-2026-41066"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "6.1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "marked",
+        "version": "0.3.6",
+        "ecosystem": "npm",
+        "advisory": "GHSA-5v2h-r2cx-5xgj",
+        "cves": [
+          "CVE-2022-21681"
+        ],
+        "summary": "Inefficient Regular Expression Complexity in marked",
+        "fixed_in": [
+          "4.0.10"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "marked",
+        "version": "0.3.6",
+        "ecosystem": "npm",
+        "advisory": "GHSA-7px7-7xjx-hxm8",
+        "cves": [
+          "CVE-2017-1000427"
+        ],
+        "summary": "Marked vulnerable to XSS from data URIs",
+        "fixed_in": [
+          "0.3.7"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "marked",
+        "version": "0.3.6",
+        "ecosystem": "npm",
+        "advisory": "GHSA-p9wx-2529-fp83",
+        "cves": [
+          "CVE-2018-25110"
+        ],
+        "summary": "Marked allows Regular Expression Denial of Service (ReDoS) attacks",
+        "fixed_in": [
+          "0.3.17"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "marked",
+        "version": "0.3.6",
+        "ecosystem": "npm",
+        "advisory": "GHSA-rrrm-qjm4-v8hf",
+        "cves": [
+          "CVE-2022-21680"
+        ],
+        "summary": "Inefficient Regular Expression Complexity in marked",
+        "fixed_in": [
+          "4.0.10"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "marked",
+        "version": "0.3.6",
+        "ecosystem": "npm",
+        "advisory": "GHSA-x5pg-88wf-qq4p",
+        "cves": [
+          "CVE-2017-16114"
+        ],
+        "summary": "Regular Expression Denial of Service in marked",
+        "fixed_in": [
+          "0.3.9"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "minimist",
+        "version": "1.2.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-vh95-rmgr-6w4m",
+        "cves": [
+          "CVE-2020-7598"
+        ],
+        "summary": "Prototype Pollution in minimist",
+        "fixed_in": [
+          "0.2.1",
+          "1.2.3"
+        ],
+        "dev_only": true
+      },
+      {
+        "package": "minimist",
+        "version": "1.2.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-xvch-5gv4-984h",
+        "cves": [
+          "CVE-2021-44906"
+        ],
+        "summary": "Prototype Pollution in minimist",
+        "fixed_in": [
+          "0.2.4",
+          "1.2.6"
+        ],
+        "dev_only": true
+      },
+      {
+        "package": "node-fetch",
+        "version": "2.6.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-r683-j2x4-v87g",
+        "cves": [
+          "CVE-2022-0235"
+        ],
+        "summary": "node-fetch forwards secure headers to untrusted sites",
+        "fixed_in": [
+          "2.6.7",
+          "3.1.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "node-fetch",
+        "version": "2.6.0",
+        "ecosystem": "npm",
+        "advisory": "GHSA-w7rc-rwvf-8q5r",
+        "cves": [
+          "CVE-2020-15168"
+        ],
+        "summary": "The `size` option isn't honored after following a redirect in node-fetch",
+        "fixed_in": [
+          "2.6.1",
+          "3.0.0-beta.9"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-254f-3936-288h",
+        "cves": [
+          "CVE-2026-112391"
+        ],
+        "summary": "Pillow: PdfParser can recurse without limit in get_value() and linearize_page_tree()",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-27h8-gf7j-v5hc",
+        "cves": [
+          "CVE-2026-112392"
+        ],
+        "summary": "Pillow: NULL dereference in ImagingExpand via rank filters on zero-size images",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-332p-7hrc-92wf",
+        "cves": [
+          "CVE-2026-112393"
+        ],
+        "summary": "Pillow: Heap buffer overflow in _tiffWriteProc when saving TIFF to BytesIO",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-3f63-hfp8-52jq",
+        "cves": [
+          "CVE-2023-50447"
+        ],
+        "summary": "Arbitrary Code Execution in Pillow",
+        "fixed_in": [
+          "10.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-3j72-p6qg-6xp7",
+        "cves": [
+          "CVE-2026-96642"
+        ],
+        "summary": "Pillow: TarIO negative size field causes infinite CPU-spin loop",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-3wvg-mj6g-m9cv",
+        "cves": [
+          "CVE-2021-27922"
+        ],
+        "summary": "Pillow Uncontrolled Resource Consumption",
+        "fixed_in": [
+          "8.1.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-3xv8-3j54-hgrp",
+        "cves": [
+          "CVE-2020-10378"
+        ],
+        "summary": "Out-of-bounds read in Pillow",
+        "fixed_in": [
+          "7.1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-43fq-w8qq-v88h",
+        "cves": [
+          "CVE-2020-11538"
+        ],
+        "summary": "Out-of-bounds read in Pillow",
+        "fixed_in": [
+          "7.1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-44wm-f244-xhp3",
+        "cves": [
+          "CVE-2024-28219"
+        ],
+        "summary": "Pillow buffer overflow vulnerability",
+        "fixed_in": [
+          "10.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-4558-3h8r-v8xp",
+        "cves": [
+          "CVE-2026-112394"
+        ],
+        "summary": "Pillow: P;2L and P;4L decoders may read 1 to 3 bytes past the passed buffer size",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-45hq-cxwh-f6vc",
+        "cves": [
+          "CVE-2026-55379"
+        ],
+        "summary": "Pillow `BdfFontFile`: `Image.new()` called without `_decompression_bomb_check()` \u2014 bomb protection bypass via font loading",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-4fx9-vc88-q2xc",
+        "cves": [],
+        "summary": "Infinite loop in Pillow",
+        "fixed_in": [
+          "9.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-4rm8-3hmm-39fg",
+        "cves": [
+          "CVE-2026-96641"
+        ],
+        "summary": "Pillow: Reachable undefined behavior in native integer operations, potentially leading to denial of service or logic integrity compromise",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-4x4j-2g7c-83w6",
+        "cves": [
+          "CVE-2026-55798"
+        ],
+        "summary": "Pillow: WindowsViewer.get_command() OS command injection via unescaped shell path",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-57h3-9rgr-c24m",
+        "cves": [
+          "CVE-2021-25289"
+        ],
+        "summary": "Out of bounds write in Pillow",
+        "fixed_in": [
+          "8.1.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-58r4-6rv3-gfh8",
+        "cves": [
+          "CVE-2026-112397"
+        ],
+        "summary": "Pillow: Out-of-bounds access in _imagingmorph on a zero-width image",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-5gm3-px64-rw72",
+        "cves": [
+          "CVE-2019-19911"
+        ],
+        "summary": "Uncontrolled Resource Consumption in Pillow",
+        "fixed_in": [
+          "6.2.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-5x8w-8jj5-q52h",
+        "cves": [
+          "CVE-2026-112398"
+        ],
+        "summary": "Pillow: Heap buffer overflow in FlashPix (FPX) JPEG decoding leads to code execution",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-5x94-69rx-g8h2",
+        "cves": [
+          "CVE-2026-54060"
+        ],
+        "summary": "Pillow: `FontFile.compile()`: `Image.new()` called without `_decompression_bomb_check()`",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-62p4-gmf7-7g93",
+        "cves": [
+          "CVE-2026-54058"
+        ],
+        "summary": "Pillow: Out-of-bounds read via attacker-controlled row stride on Pillow's mmap path (McIdas AREA files)",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-6r8x-57c9-28j4",
+        "cves": [
+          "CVE-2026-59199"
+        ],
+        "summary": "Pillow: Heap out-of-bounds write `Image.paste()` / `Image.crop()` via signed coordinate overflow",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-74r2-7ff9-mjj2",
+        "cves": [
+          "CVE-2026-112401"
+        ],
+        "summary": "Pillow: Quadratic GIF comment concatenation allows DoS in Image.open()",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-7534-mm45-c74v",
+        "cves": [
+          "CVE-2021-34552"
+        ],
+        "summary": "Buffer Overflow in Pillow",
+        "fixed_in": [
+          "8.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-77gc-v2xv-rvvh",
+        "cves": [
+          "CVE-2021-25287"
+        ],
+        "summary": "Out-of-bounds Read in Pillow",
+        "fixed_in": [
+          "8.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-7mwm-ghpf-9vrm",
+        "cves": [
+          "CVE-2026-112402"
+        ],
+        "summary": "Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-7r7m-5h27-29hp",
+        "cves": [
+          "CVE-2021-28676"
+        ],
+        "summary": "Potential infinite loop in Pillow",
+        "fixed_in": [
+          "8.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-8843-m7mw-mxqm",
+        "cves": [
+          "CVE-2020-10379"
+        ],
+        "summary": "Buffer overflow in Pillow",
+        "fixed_in": [
+          "7.1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-8g5g-8vmr-9782",
+        "cves": [
+          "CVE-2026-112403"
+        ],
+        "summary": "Pillow: Heap buffer overflow in ImagingJpegDecode",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-8ghj-p4vj-mr35",
+        "cves": [
+          "CVE-2023-44271"
+        ],
+        "summary": "Pillow Denial of Service vulnerability",
+        "fixed_in": [
+          "10.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-8v84-f9pq-wr9x",
+        "cves": [
+          "CVE-2026-54059"
+        ],
+        "summary": "Pillow `PcfFontFile._load_bitmaps()`: `Image.frombytes()` called without `_decompression_bomb_check()` \u2014 bomb protection bypass via PCF font loading",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-8vj2-vxx3-667w",
+        "cves": [
+          "CVE-2022-22817"
+        ],
+        "summary": "Arbitrary expression injection in Pillow",
+        "fixed_in": [
+          "9.0.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-8xjq-8fcg-g5hw",
+        "cves": [
+          "CVE-2021-25290"
+        ],
+        "summary": "Out-of-bounds Write in Pillow",
+        "fixed_in": [
+          "8.1.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-95q3-8gr9-gm8w",
+        "cves": [
+          "CVE-2021-27923"
+        ],
+        "summary": "Pillow Denial of Service by Uncontrolled Resource Consumption",
+        "fixed_in": [
+          "8.1.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-98vv-pw6r-q6q4",
+        "cves": [
+          "CVE-2021-23437"
+        ],
+        "summary": "Uncontrolled Resource Consumption in pillow",
+        "fixed_in": [
+          "8.3.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-9hw9-ch79-4vh6",
+        "cves": [
+          "CVE-2026-59205"
+        ],
+        "summary": "Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-9hx2-hgq2-2g4f",
+        "cves": [
+          "CVE-2021-25292"
+        ],
+        "summary": "Regular Expression Denial of Service (ReDoS) in Pillow",
+        "fixed_in": [
+          "8.1.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-9j59-75qj-795w",
+        "cves": [
+          "CVE-2022-24303"
+        ],
+        "summary": "Path traversal in Pillow",
+        "fixed_in": [
+          "9.0.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-9v9v-9qvf-h2hj",
+        "cves": [
+          "CVE-2026-96644"
+        ],
+        "summary": "Pillow: Heap over-read in WMF/EMF rendering via 16-bit dimension truncation (Windows builds)",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-cqhg-xjhh-p8hf",
+        "cves": [
+          "CVE-2020-10177"
+        ],
+        "summary": "Out-of-bounds reads in Pillow",
+        "fixed_in": [
+          "7.1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-f2g6-542v-9j58",
+        "cves": [
+          "CVE-2026-112406"
+        ],
+        "summary": "Pillow: Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-f4w8-cv6p-x6r5",
+        "cves": [
+          "CVE-2021-27921"
+        ],
+        "summary": "Pillow Denial of Service by Uncontrolled Resource Consumption",
+        "fixed_in": [
+          "8.1.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-f5g8-5qq7-938w",
+        "cves": [
+          "CVE-2020-35653"
+        ],
+        "summary": "Pillow Out-of-bounds Read",
+        "fixed_in": [
+          "8.1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-fj7v-r99m-22gq",
+        "cves": [
+          "CVE-2026-59198"
+        ],
+        "summary": "Pillow TGA RLE encoder can serialize up to ~57 KB of adjacent heap data into generated images",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-g6rj-rv7j-xwp4",
+        "cves": [
+          "CVE-2021-28675"
+        ],
+        "summary": "Pillow denial of service",
+        "fixed_in": [
+          "8.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-g842-9rc4-69pw",
+        "cves": [
+          "CVE-2026-96637"
+        ],
+        "summary": "Pillow: Decompression bomb check bypass in SpiderImagePlugin.seek() leads to unbounded allocation DoS",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-gg2r-wvfm-q9rx",
+        "cves": [
+          "CVE-2026-112892"
+        ],
+        "summary": "Pillow: MSP RLE decoder expands a tiny file into unbounded memory",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-hf64-x4gq-p99h",
+        "cves": [
+          "CVE-2020-35655"
+        ],
+        "summary": "Pillow Out-of-bounds Read",
+        "fixed_in": [
+          "8.1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-hj69-c76v-86wr",
+        "cves": [
+          "CVE-2020-5313"
+        ],
+        "summary": "Out-of-bounds Read in Pillow",
+        "fixed_in": [
+          "6.2.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-hjfx-8p6c-g7gx",
+        "cves": [
+          "CVE-2021-28678"
+        ],
+        "summary": "Insufficient Verification of Data Authenticity in Pillow",
+        "fixed_in": [
+          "8.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-j7hp-h8jx-5ppr",
+        "cves": [
+          "CVE-2023-4863",
+          "CVE-2023-5129"
+        ],
+        "summary": "libwebp: OOB write in BuildHuffmanTable",
+        "fixed_in": [
+          "0.0.0-20250406010349-76805d5a8860",
+          "0.1.8",
+          "0.2.6",
+          "0.9.3",
+          "1.1.2-0.20250406010349-76805d5a8860",
+          "1.4.0",
+          "10.0.1",
+          "13.3.0",
+          "2.88.6",
+          "22.3.24",
+          "24.8.3",
+          "25.8.1",
+          "26.2.1",
+          "27.0.0-beta.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-jg86-v3jv-hrpm",
+        "cves": [
+          "CVE-2026-112894"
+        ],
+        "summary": "Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-jjj6-mw9f-p565",
+        "cves": [
+          "CVE-2026-59200"
+        ],
+        "summary": "Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-m2vv-5vj5-2hm7",
+        "cves": [
+          "CVE-2022-45198"
+        ],
+        "summary": "Pillow vulnerable to Data Amplification attack.",
+        "fixed_in": [
+          "9.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-mrfp-p49p-3hf2",
+        "cves": [
+          "CVE-2026-96640"
+        ],
+        "summary": "Pillow PDF append accepts malformed shared page-tree DAG causing resource exhaustion",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-mvg9-xffr-p774",
+        "cves": [
+          "CVE-2021-25291"
+        ],
+        "summary": "Out of bounds read in Pillow",
+        "fixed_in": [
+          "8.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-p43w-g3c5-g5mq",
+        "cves": [
+          "CVE-2021-25293"
+        ],
+        "summary": "Out of bounds read in Pillow",
+        "fixed_in": [
+          "8.1.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-p49h-hjvm-jg3h",
+        "cves": [
+          "CVE-2020-5312"
+        ],
+        "summary": "PCX P mode buffer overflow in Pillow",
+        "fixed_in": [
+          "6.2.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-p4wg-p73j-c528",
+        "cves": [
+          "CVE-2026-112895"
+        ],
+        "summary": "Pillow: Unbounded recursion parsing a PDF page tree or trailer chain (incomplete fix for CVE-2026-42310)",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-p8hx-v2p6-rp84",
+        "cves": [
+          "CVE-2026-96636"
+        ],
+        "summary": "Pillow: Decompression-bomb protection bypass via multi-frame seek() in MPO and DCX (MpoImageFile.seek / DcxImageFile.seek)",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-pchr-8j38-3x4p",
+        "cves": [
+          "CVE-2026-112896"
+        ],
+        "summary": "Pillow: TIFF encoder ColorMap plane-size mismatch causes a heap out-of-bounds read",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-phj9-mv4w-65pm",
+        "cves": [
+          "CVE-2026-55380"
+        ],
+        "summary": "Pillow `GdImageFile._open()`: image dimensions accepted without `_decompression_bomb_check()`",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-pw3c-h7wp-cvhx",
+        "cves": [
+          "CVE-2022-22815"
+        ],
+        "summary": "Improper Initialization in Pillow",
+        "fixed_in": [
+          "9.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-q45j-58j2-45rg",
+        "cves": [
+          "CVE-2026-112897"
+        ],
+        "summary": "Pillow: TiffDecode returns uninitialized memory as pixels for short JPEG strips",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-q5hq-fp76-qmrc",
+        "cves": [
+          "CVE-2021-28677"
+        ],
+        "summary": "Uncontrolled Resource Consumption in Pillow",
+        "fixed_in": [
+          "8.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-r73j-pqj5-w3x7",
+        "cves": [
+          "CVE-2026-42310"
+        ],
+        "summary": "Pillow has a PDF Parsing Trailer Infinite Loop (DoS)",
+        "fixed_in": [
+          "12.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-r7rm-8j6h-r933",
+        "cves": [
+          "CVE-2020-5311"
+        ],
+        "summary": "Buffer Copy without Checking Size of Input in Pillow",
+        "fixed_in": [
+          "6.2.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-rwv7-3v45-hg29",
+        "cves": [
+          "CVE-2021-25288"
+        ],
+        "summary": "Pillow Out-of-bounds Read vulnerability",
+        "fixed_in": [
+          "8.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-vcqg-3p29-xw73",
+        "cves": [
+          "CVE-2020-5310"
+        ],
+        "summary": "Integer overflow in Pillow",
+        "fixed_in": [
+          "6.2.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-vj42-xq3r-hr3r",
+        "cves": [
+          "CVE-2020-10994"
+        ],
+        "summary": "Out-of-bounds reads in Pillow",
+        "fixed_in": [
+          "7.1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-vqcj-wrf2-7v73",
+        "cves": [
+          "CVE-2020-35654"
+        ],
+        "summary": "Pillow Out-of-bounds Write",
+        "fixed_in": [
+          "8.1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-vx6w-vv9f-6gvg",
+        "cves": [
+          "CVE-2026-112899"
+        ],
+        "summary": "Pillow: EPS load(scale) lets Ghostscript render past the decompression bomb limit",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-w889-685w-c8fh",
+        "cves": [
+          "CVE-2026-112900"
+        ],
+        "summary": "Pillow: Argument Injection in Ghostscript call, potentially leading into RCE",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-wjx4-4jcj-g98j",
+        "cves": [
+          "CVE-2026-42308"
+        ],
+        "summary": "Pillow has an integer overflow when processing fonts",
+        "fixed_in": [
+          "12.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-wqgw-9xfh-qf2g",
+        "cves": [
+          "CVE-2026-128066"
+        ],
+        "summary": "Pillow: Memory DoS in TIFF and EXIF IFD parsing via overlapping tag data",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-xcvg-w56q-r89m",
+        "cves": [
+          "CVE-2026-128067"
+        ],
+        "summary": "Pillow: Heap buffer overflow saving TIFF with libtiff when tags override image size",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-xgh8-jp6q-p5x8",
+        "cves": [
+          "CVE-2026-112901"
+        ],
+        "summary": "Pillow: ReDoS in XbmImagePlugin: 512-byte file stalls Image.open() for minutes",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-xj96-63gp-2gmr",
+        "cves": [
+          "CVE-2026-59197"
+        ],
+        "summary": "Pillow: Heap out-of-bounds write in `ImageFilter.RankFilter` via integer overflow in `ImagingExpand`",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-xrcv-f9gm-v42c",
+        "cves": [
+          "CVE-2022-22816"
+        ],
+        "summary": "Out-of-bounds Read in Pillow",
+        "fixed_in": [
+          "9.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-xvh5-g6gv-559v",
+        "cves": [
+          "CVE-2026-112902"
+        ],
+        "summary": "Pillow: Memory disclosure and segfault in libtiff encoder via crafted TIFF tags",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2020-172",
+        "cves": [
+          "CVE-2019-19911"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "6.2.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2020-76",
+        "cves": [
+          "CVE-2020-10177"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "7.1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2020-77",
+        "cves": [
+          "CVE-2020-10378"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "6a83e4324738bb0452fbe8074a995b1c73f08de7",
+          "7.1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2020-78",
+        "cves": [
+          "CVE-2020-10379"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "46f4a349b88915787fea3fb91348bb1665831bbb",
+          "7.1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2020-79",
+        "cves": [
+          "CVE-2020-10994"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "7.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2020-80",
+        "cves": [
+          "CVE-2020-11538"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "7.1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2020-81",
+        "cves": [
+          "CVE-2020-5310"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "4e2def2539ec13e53a82e06c4b3daf00454100c4",
+          "6.2.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2020-82",
+        "cves": [
+          "CVE-2020-5311"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "6.2.2",
+          "a79b65c47c7dc6fe623aadf09aa6192fc54548f3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2020-83",
+        "cves": [
+          "CVE-2020-5312"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "6.2.2",
+          "93b22b846e0269ee9594ff71a72bec02d2bea8fd"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2020-84",
+        "cves": [
+          "CVE-2020-5313"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "6.2.2",
+          "a09acd0decd8a87ccce939d5ff65dab59e7d365b"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-137",
+        "cves": [
+          "CVE-2021-25287"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-138",
+        "cves": [
+          "CVE-2021-25288"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-139",
+        "cves": [
+          "CVE-2021-28675"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-317",
+        "cves": [
+          "CVE-2021-23437"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.3.2",
+          "9e08eb8f78fdfd2f476e1b20b7cf38683754866b"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-331",
+        "cves": [
+          "CVE-2021-34552"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-35",
+        "cves": [
+          "CVE-2021-25289"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.1.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-36",
+        "cves": [
+          "CVE-2021-25290"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.1.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-37",
+        "cves": [
+          "CVE-2021-25291"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.1.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-38",
+        "cves": [
+          "CVE-2021-25292"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.1.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-39",
+        "cves": [
+          "CVE-2021-25293"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.1.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-40",
+        "cves": [
+          "CVE-2021-27921"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.1.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-41",
+        "cves": [
+          "CVE-2021-27922"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.1.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-42",
+        "cves": [
+          "CVE-2021-27923"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.1.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-69",
+        "cves": [
+          "CVE-2020-35653"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-70",
+        "cves": [
+          "CVE-2020-35654"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-71",
+        "cves": [
+          "CVE-2020-35655"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.1.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-92",
+        "cves": [
+          "CVE-2021-28676"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-93",
+        "cves": [
+          "CVE-2021-28677"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-94",
+        "cves": [
+          "CVE-2021-28678"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "8.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2022-10",
+        "cves": [
+          "CVE-2022-22817"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "9.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2022-168",
+        "cves": [
+          "CVE-2022-24303"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "9.0.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2022-42979",
+        "cves": [
+          "CVE-2022-45198"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "11918eac0628ec8ac0812670d9838361ead2d6a4",
+          "9.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2022-42980",
+        "cves": [
+          "CVE-2022-45199"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "2444cddab2f83f28687c7c20871574acbb6dbcf3",
+          "9.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2022-8",
+        "cves": [
+          "CVE-2022-22815"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "9.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2022-9",
+        "cves": [
+          "CVE-2022-22816"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "9.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2023-175",
+        "cves": [],
+        "summary": "",
+        "fixed_in": [
+          "10.0.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2023-227",
+        "cves": [
+          "CVE-2023-44271"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "10.0.0",
+          "1fe1bb49c452b0318cad12ea9d97c3bef188e9a7"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-165",
+        "cves": [
+          "CVE-2026-42308"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "12.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1793",
+        "cves": [
+          "CVE-2024-28219"
+        ],
+        "summary": "Pillow buffer overflow vulnerability",
+        "fixed_in": [
+          "10.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1794",
+        "cves": [
+          "CVE-2023-4863",
+          "CVE-2023-5129"
+        ],
+        "summary": "libwebp: OOB write in BuildHuffmanTable",
+        "fixed_in": [
+          "10.0.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-2253",
+        "cves": [
+          "CVE-2026-54059"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-2254",
+        "cves": [
+          "CVE-2026-54060"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-2255",
+        "cves": [
+          "CVE-2026-55379"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-2256",
+        "cves": [
+          "CVE-2026-55380"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-2257",
+        "cves": [
+          "CVE-2026-55798"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-2874",
+        "cves": [
+          "CVE-2026-42310"
+        ],
+        "summary": "Pillow has a PDF Parsing Trailer Infinite Loop (DoS)",
+        "fixed_in": [
+          "12.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-3451",
+        "cves": [
+          "CVE-2026-59199"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-3453",
+        "cves": [
+          "CVE-2026-59205"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-3454",
+        "cves": [
+          "CVE-2026-59197"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-3493",
+        "cves": [
+          "CVE-2026-54058"
+        ],
+        "summary": "Pillow: Out-of-bounds read via attacker-controlled row stride on Pillow's mmap path (McIdas AREA files)",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-3494",
+        "cves": [
+          "CVE-2026-59198"
+        ],
+        "summary": "Pillow TGA RLE encoder can serialize up to ~57 KB of adjacent heap data into generated images",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-3495",
+        "cves": [
+          "CVE-2026-59200"
+        ],
+        "summary": "Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()",
+        "fixed_in": [
+          "12.3.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-4326",
+        "cves": [
+          "CVE-2026-112392"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-4327",
+        "cves": [
+          "CVE-2026-112394"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-4329",
+        "cves": [
+          "CVE-2026-112397"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-4330",
+        "cves": [
+          "CVE-2026-112398"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-4331",
+        "cves": [
+          "CVE-2026-112402"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-4332",
+        "cves": [
+          "CVE-2026-112403"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-4334",
+        "cves": [
+          "CVE-2026-112896"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-4335",
+        "cves": [
+          "CVE-2026-112901"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-4337",
+        "cves": [
+          "CVE-2026-96636"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-4338",
+        "cves": [
+          "CVE-2026-96637"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-4340",
+        "cves": [
+          "CVE-2026-96641"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-4341",
+        "cves": [
+          "CVE-2026-96642"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-4343",
+        "cves": [
+          "CVE-2026-96644"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-4363",
+        "cves": [
+          "CVE-2026-112902"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "13.0.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pillow",
+        "version": "6.2.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-457",
+        "cves": [
+          "CVE-2023-50447"
+        ],
+        "summary": "Arbitrary Code Execution in Pillow",
+        "fixed_in": [
+          "10.2.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "python-multipart",
+        "version": "0.0.9",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-59g5-xgcq-4qw3",
+        "cves": [
+          "CVE-2024-53981"
+        ],
+        "summary": "Denial of service (DoS) via deformation `multipart/form-data` boundary",
+        "fixed_in": [
+          "0.0.18"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "python-multipart",
+        "version": "0.0.9",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-5rvq-cxj2-64vf",
+        "cves": [
+          "CVE-2026-53539"
+        ],
+        "summary": "python-multipart: Quadratic-time querystring parsing with semicolon separators causes CPU denial of service",
+        "fixed_in": [
+          "0.0.30"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "python-multipart",
+        "version": "0.0.9",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-6jv3-5f52-599m",
+        "cves": [
+          "CVE-2026-53538"
+        ],
+        "summary": "python-multipart: Semicolon treated as querystring field separator enables parameter smuggling",
+        "fixed_in": [
+          "0.0.30"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "python-multipart",
+        "version": "0.0.9",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-mj87-hwqh-73pj",
+        "cves": [
+          "CVE-2026-40347"
+        ],
+        "summary": "python-multipart affected by Denial of Service via large multipart preamble or epilogue data",
+        "fixed_in": [
+          "0.0.26"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "python-multipart",
+        "version": "0.0.9",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-pp6c-gr5w-3c5g",
+        "cves": [
+          "CVE-2026-42561"
+        ],
+        "summary": "python-multipart has Denial of Service via unbounded multipart part headers",
+        "fixed_in": [
+          "0.0.27"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "python-multipart",
+        "version": "0.0.9",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-v9pg-7xvm-68hf",
+        "cves": [
+          "CVE-2026-53540"
+        ],
+        "summary": "python-multipart: Negative Content-Length in parse_form buffers the entire body in memory",
+        "fixed_in": [
+          "0.0.31"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "python-multipart",
+        "version": "0.0.9",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-vffw-93wf-4j4q",
+        "cves": [
+          "CVE-2026-53537"
+        ],
+        "summary": "python-multipart: Content-Disposition parameter smuggling via RFC 2231/5987 extended parameters",
+        "fixed_in": [
+          "0.0.30"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "python-multipart",
+        "version": "0.0.9",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-wp53-j4wj-2cfg",
+        "cves": [
+          "CVE-2026-24486"
+        ],
+        "summary": "Python-Multipart has Arbitrary File Write via Non-Default Configuration",
+        "fixed_in": [
+          "0.0.22"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "python-multipart",
+        "version": "0.0.9",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1851",
+        "cves": [
+          "CVE-2024-53981"
+        ],
+        "summary": "Denial of service (DoS) via deformation `multipart/form-data` boundary",
+        "fixed_in": [
+          "0.0.18"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "python-multipart",
+        "version": "0.0.9",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1852",
+        "cves": [
+          "CVE-2026-24486"
+        ],
+        "summary": "Python-Multipart has Arbitrary File Write via Non-Default Configuration",
+        "fixed_in": [
+          "0.0.22"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "python-multipart",
+        "version": "0.0.9",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-3036",
+        "cves": [
+          "CVE-2026-53539"
+        ],
+        "summary": "python-multipart: Quadratic-time querystring parsing with semicolon separators causes CPU denial of service",
+        "fixed_in": [
+          "0.0.30"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "python-multipart",
+        "version": "0.0.9",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-3037",
+        "cves": [
+          "CVE-2026-53538"
+        ],
+        "summary": "python-multipart: Semicolon treated as querystring field separator enables parameter smuggling",
+        "fixed_in": [
+          "0.0.30"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "python-multipart",
+        "version": "0.0.9",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-3038",
+        "cves": [
+          "CVE-2026-40347"
+        ],
+        "summary": "python-multipart affected by Denial of Service via large multipart preamble or epilogue data",
+        "fixed_in": [
+          "0.0.26"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "python-multipart",
+        "version": "0.0.9",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-3039",
+        "cves": [
+          "CVE-2026-42561"
+        ],
+        "summary": "python-multipart has Denial of Service via unbounded multipart part headers",
+        "fixed_in": [
+          "0.0.27"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "python-multipart",
+        "version": "0.0.9",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-3040",
+        "cves": [
+          "CVE-2026-53540"
+        ],
+        "summary": "python-multipart: Negative Content-Length in parse_form buffers the entire body in memory",
+        "fixed_in": [
+          "0.0.31"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "python-multipart",
+        "version": "0.0.9",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-3041",
+        "cves": [
+          "CVE-2026-53537"
+        ],
+        "summary": "python-multipart: Content-Disposition parameter smuggling via RFC 2231/5987 extended parameters",
+        "fixed_in": [
+          "0.0.30"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pyyaml",
+        "version": "5.3",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-6757-jp84-gxfx",
+        "cves": [
+          "CVE-2020-1747"
+        ],
+        "summary": "Improper Input Validation in PyYAML",
+        "fixed_in": [
+          "5.3.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pyyaml",
+        "version": "5.3",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-8q59-q68h-6hv4",
+        "cves": [
+          "CVE-2020-14343"
+        ],
+        "summary": "Improper Input Validation in PyYAML",
+        "fixed_in": [
+          "5.4"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pyyaml",
+        "version": "5.3",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2020-96",
+        "cves": [
+          "CVE-2020-1747"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "5.3.1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "pyyaml",
+        "version": "5.3",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2021-142",
+        "cves": [
+          "CVE-2020-14343"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "5.4"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "requests",
+        "version": "2.19.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-9hjg-9r4m-mvj7",
+        "cves": [
+          "CVE-2024-47081"
+        ],
+        "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs",
+        "fixed_in": [
+          "2.32.4"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "requests",
+        "version": "2.19.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-9wx4-h78v-vm56",
+        "cves": [
+          "CVE-2024-35195"
+        ],
+        "summary": "Requests `Session` object does not verify requests after making first request with verify=False",
+        "fixed_in": [
+          "2.32.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "requests",
+        "version": "2.19.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-gc5v-m9x4-r6x2",
+        "cves": [
+          "CVE-2026-25645"
+        ],
+        "summary": "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function",
+        "fixed_in": [
+          "2.33.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "requests",
+        "version": "2.19.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-j8r2-6x86-q33q",
+        "cves": [
+          "CVE-2023-32681"
+        ],
+        "summary": "Unintended leak of Proxy-Authorization header in requests",
+        "fixed_in": [
+          "2.31.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "requests",
+        "version": "2.19.0",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-x84v-xcm2-53pg",
+        "cves": [
+          "CVE-2018-18074"
+        ],
+        "summary": "Insufficiently Protected Credentials in Requests",
+        "fixed_in": [
+          "2.20.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "requests",
+        "version": "2.19.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2018-28",
+        "cves": [
+          "CVE-2018-18074"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "2.20.0",
+          "c45d7c49ea75133e52ab22a8e9e13173938e36ff"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "requests",
+        "version": "2.19.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2023-74",
+        "cves": [
+          "CVE-2023-32681"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "2.31.0",
+          "74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "requests",
+        "version": "2.19.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1872",
+        "cves": [
+          "CVE-2024-47081"
+        ],
+        "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs",
+        "fixed_in": [
+          "2.32.4"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "requests",
+        "version": "2.19.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1873",
+        "cves": [
+          "CVE-2024-35195"
+        ],
+        "summary": "Requests `Session` object does not verify requests after making first request with verify=False",
+        "fixed_in": [
+          "2.32.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "requests",
+        "version": "2.19.0",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-2275",
+        "cves": [
+          "CVE-2026-25645"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "2.33.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-2xpw-w6gg-jr37",
+        "cves": [
+          "CVE-2025-66471"
+        ],
+        "summary": "urllib3 streaming API improperly handles highly compressed data",
+        "fixed_in": [
+          "2.6.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-34jh-p97f-mpxf",
+        "cves": [
+          "CVE-2024-37891"
+        ],
+        "summary": "urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects",
+        "fixed_in": [
+          "1.26.19",
+          "2.2.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-38jv-5279-wg99",
+        "cves": [
+          "CVE-2026-21441"
+        ],
+        "summary": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
+        "fixed_in": [
+          "2.6.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-g4mx-q9vg-27p4",
+        "cves": [
+          "CVE-2023-45803"
+        ],
+        "summary": "urllib3's request body not stripped after redirect from 303 status changes request method to GET",
+        "fixed_in": [
+          "1.26.18",
+          "2.0.7"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-gm62-xv2j-4w53",
+        "cves": [
+          "CVE-2025-66418"
+        ],
+        "summary": "urllib3 allows an unbounded number of links in the decompression chain",
+        "fixed_in": [
+          "2.6.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-gwvm-45gx-3cf8",
+        "cves": [
+          "CVE-2018-25091"
+        ],
+        "summary": "Authorization Header forwarded on redirect",
+        "fixed_in": [
+          "1.24.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-mh33-7rrq-662w",
+        "cves": [
+          "CVE-2019-11324"
+        ],
+        "summary": "Improper Certificate Validation in urllib3",
+        "fixed_in": [
+          "1.24.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-pq67-6m6q-mj2v",
+        "cves": [
+          "CVE-2025-50181"
+        ],
+        "summary": "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
+        "fixed_in": [
+          "2.5.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-qccp-gfcp-xxvc",
+        "cves": [
+          "CVE-2026-44431"
+        ],
+        "summary": "urllib3: Sensitive headers forwarded across origins in proxied low-level redirects",
+        "fixed_in": [
+          "2.7.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-r64q-w8jr-g9qp",
+        "cves": [
+          "CVE-2019-11236"
+        ],
+        "summary": "Improper Neutralization of CRLF Sequences in urllib3 library for Python",
+        "fixed_in": [
+          "1.24.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-v845-jxx5-vc9f",
+        "cves": [
+          "CVE-2023-43804"
+        ],
+        "summary": "`Cookie` HTTP header isn't stripped on cross-origin redirects",
+        "fixed_in": [
+          "1.26.17",
+          "2.0.6"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-vxq7-64xx-v4gw",
+        "cves": [
+          "CVE-2026-97689"
+        ],
+        "summary": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+        "fixed_in": [
+          "2.8.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-wqvq-5m8c-6g24",
+        "cves": [
+          "CVE-2020-26137"
+        ],
+        "summary": "CRLF injection in urllib3",
+        "fixed_in": [
+          "1.25.9"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2019-132",
+        "cves": [
+          "CVE-2019-11236"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "1.24.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2019-133",
+        "cves": [
+          "CVE-2019-11324"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "1.24.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2020-148",
+        "cves": [
+          "CVE-2020-26137"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "1.25.9",
+          "1dd69c5c5982fae7c87a620d487c2ebf7a6b436b"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2023-192",
+        "cves": [
+          "CVE-2023-43804"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "01220354d389cd05474713f8c982d05c9b17aafb",
+          "1.26.17",
+          "2.0.6",
+          "644124ecd0b6e417c527191f866daa05a5a2056d"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2023-207",
+        "cves": [
+          "CVE-2018-25091"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "1.24.2",
+          "adb358f8e06865406d1f05e581a16cbea2136fbc"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2023-212",
+        "cves": [
+          "CVE-2023-45803"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "1.26.18",
+          "2.0.7",
+          "4e98d57809dacab1cbe625fddeec1a290c478ea9"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-141",
+        "cves": [
+          "CVE-2026-44431"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "2.7.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1994",
+        "cves": [
+          "CVE-2025-66471"
+        ],
+        "summary": "urllib3 streaming API improperly handles highly compressed data",
+        "fixed_in": [
+          "2.6.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1995",
+        "cves": [
+          "CVE-2024-37891"
+        ],
+        "summary": "urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects",
+        "fixed_in": [
+          "1.26.19",
+          "2.2.2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1996",
+        "cves": [
+          "CVE-2026-21441"
+        ],
+        "summary": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
+        "fixed_in": [
+          "2.6.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1998",
+        "cves": [
+          "CVE-2025-66418"
+        ],
+        "summary": "urllib3 allows an unbounded number of links in the decompression chain",
+        "fixed_in": [
+          "2.6.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1999",
+        "cves": [
+          "CVE-2025-50181"
+        ],
+        "summary": "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
+        "fixed_in": [
+          "2.5.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "urllib3",
+        "version": "1.24.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-4177",
+        "cves": [
+          "CVE-2026-97689"
+        ],
+        "summary": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+        "fixed_in": [
+          "2.8.0"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-29vq-49wr-vm6x",
+        "cves": [
+          "CVE-2026-27199"
+        ],
+        "summary": "Werkzeug safe_join() allows Windows special device names",
+        "fixed_in": [
+          "3.1.6"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-2g68-c3qc-8985",
+        "cves": [
+          "CVE-2024-34069"
+        ],
+        "summary": "Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain",
+        "fixed_in": [
+          "3.0.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-87hc-h4r5-73f7",
+        "cves": [
+          "CVE-2026-21860"
+        ],
+        "summary": "Werkzeug safe_join() allows Windows special device names with compound extensions",
+        "fixed_in": [
+          "3.1.5"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-f9vj-2wh5-fj8j",
+        "cves": [
+          "CVE-2024-49766"
+        ],
+        "summary": "Werkzeug safe_join not safe on Windows",
+        "fixed_in": [
+          "3.0.6"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-g6x2-hccm-hh4m",
+        "cves": [
+          "CVE-2026-102598"
+        ],
+        "summary": "Werkzeug safe_join() allows Windows special device names",
+        "fixed_in": [
+          "3.1.9"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-gq9m-qvpx-68hc",
+        "cves": [
+          "CVE-2019-14806"
+        ],
+        "summary": "Pallets Werkzeug Insufficient Entropy",
+        "fixed_in": [
+          "0.15.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-hgf8-39gv-g3f2",
+        "cves": [
+          "CVE-2025-66221"
+        ],
+        "summary": "Werkzeug safe_join() allows Windows special device names",
+        "fixed_in": [
+          "3.1.4"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-j544-7q9p-6xp8",
+        "cves": [
+          "CVE-2019-14322"
+        ],
+        "summary": "Pallets Werkzeug vulnerable to Path Traversal",
+        "fixed_in": [
+          "0.15.5"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-px8h-6qxv-m22q",
+        "cves": [
+          "CVE-2023-23934"
+        ],
+        "summary": "Incorrect parsing of nameless cookies leads to __Host- cookies bypass",
+        "fixed_in": [
+          "2.2.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "GHSA-xg9f-g7g7-2323",
+        "cves": [
+          "CVE-2023-25577"
+        ],
+        "summary": "High resource usage when parsing multipart form data with many fields",
+        "fixed_in": [
+          "2.2.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2019-140",
+        "cves": [
+          "CVE-2019-14806"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "0.15.3",
+          "00bc43b1672e662e5e3b8cecd79e67fc968fa246"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2022-203",
+        "cves": [
+          "CVE-2022-29361"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "2.1.1",
+          "9a3a981d70d2e9ec3344b5192f86fcaf3210cd85"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2023-221",
+        "cves": [
+          "CVE-2023-46136"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "2.3.8",
+          "3.0.1",
+          "f2300208d5e2a5076cbbb4c2aad71096fd040ef9",
+          "f3c803b3ade485a45f12b6d6617595350c0f03e2"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2023-57",
+        "cves": [
+          "CVE-2023-23934"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "2.2.3",
+          "cf275f42acad1b5950c50ffe8ef58fe62cdce028"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2023-58",
+        "cves": [
+          "CVE-2023-25577"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "2.2.3",
+          "517cac5a804e8c4dc4ed038bb20dacd038e7a9f1"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-1065",
+        "cves": [
+          "CVE-2019-14322"
+        ],
+        "summary": "Pallets Werkzeug vulnerable to Path Traversal",
+        "fixed_in": [
+          "0.15.5"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-2043",
+        "cves": [
+          "CVE-2024-34069"
+        ],
+        "summary": "Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain",
+        "fixed_in": [
+          "3.0.3"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-2044",
+        "cves": [
+          "CVE-2026-21860"
+        ],
+        "summary": "Werkzeug safe_join() allows Windows special device names with compound extensions",
+        "fixed_in": [
+          "3.1.5"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-2045",
+        "cves": [
+          "CVE-2024-49766"
+        ],
+        "summary": "Werkzeug safe_join not safe on Windows",
+        "fixed_in": [
+          "3.0.6"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-2046",
+        "cves": [
+          "CVE-2025-66221"
+        ],
+        "summary": "Werkzeug safe_join() allows Windows special device names",
+        "fixed_in": [
+          "3.1.4"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-2320",
+        "cves": [
+          "CVE-2026-27199"
+        ],
+        "summary": "",
+        "fixed_in": [
+          "3.1.6"
+        ],
+        "dev_only": false
+      },
+      {
+        "package": "werkzeug",
+        "version": "0.14.1",
+        "ecosystem": "PyPI",
+        "advisory": "PYSEC-2026-4312",
+        "cves": [
+          "CVE-2026-102598"
+        ],
+        "summary": "Werkzeug safe_join() allows Windows special device names",
+        "fixed_in": [
+          "3.1.9"
+        ],
+        "dev_only": false
+      }
+    ],
+    "incomplete_batches": []
+  },
+  "secrets": {
+    "git_repo": false,
+    "env_tracked": null,
+    "env_gitignored": null,
+    "secret_hits": [],
+    "files_scanned": 0,
+    "notes": [
+      "Not a git repository \u2014 git hygiene checks skipped."
+    ]
+  },
+  "live": null,
+  "actions": [
+    {
+      "package": "pillow",
+      "version": "6.2.0",
+      "ecosystem": "PyPI",
+      "dev_only": false,
+      "advisories": 146,
+      "cves": [
+        "CVE-2019-19911",
+        "CVE-2020-10177",
+        "CVE-2020-10378",
+        "CVE-2020-10379",
+        "CVE-2020-10994",
+        "CVE-2020-11538",
+        "CVE-2020-35653",
+        "CVE-2020-35654",
+        "CVE-2020-35655",
+        "CVE-2020-5310",
+        "CVE-2020-5311",
+        "CVE-2020-5312",
+        "CVE-2020-5313",
+        "CVE-2021-23437",
+        "CVE-2021-25287",
+        "CVE-2021-25288",
+        "CVE-2021-25289",
+        "CVE-2021-25290",
+        "CVE-2021-25291",
+        "CVE-2021-25292",
+        "CVE-2021-25293",
+        "CVE-2021-27921",
+        "CVE-2021-27922",
+        "CVE-2021-27923",
+        "CVE-2021-28675",
+        "CVE-2021-28676",
+        "CVE-2021-28677",
+        "CVE-2021-28678",
+        "CVE-2021-34552",
+        "CVE-2022-22815",
+        "CVE-2022-22816",
+        "CVE-2022-22817",
+        "CVE-2022-24303",
+        "CVE-2022-45198",
+        "CVE-2022-45199",
+        "CVE-2023-44271",
+        "CVE-2023-4863",
+        "CVE-2023-50447",
+        "CVE-2023-5129",
+        "CVE-2024-28219",
+        "CVE-2026-112391",
+        "CVE-2026-112392",
+        "CVE-2026-112393",
+        "CVE-2026-112394",
+        "CVE-2026-112397",
+        "CVE-2026-112398",
+        "CVE-2026-112401",
+        "CVE-2026-112402",
+        "CVE-2026-112403",
+        "CVE-2026-112406",
+        "CVE-2026-112892",
+        "CVE-2026-112894",
+        "CVE-2026-112895",
+        "CVE-2026-112896",
+        "CVE-2026-112897",
+        "CVE-2026-112899",
+        "CVE-2026-112900",
+        "CVE-2026-112901",
+        "CVE-2026-112902",
+        "CVE-2026-128066",
+        "CVE-2026-128067",
+        "CVE-2026-42308",
+        "CVE-2026-42310",
+        "CVE-2026-54058",
+        "CVE-2026-54059",
+        "CVE-2026-54060",
+        "CVE-2026-55379",
+        "CVE-2026-55380",
+        "CVE-2026-55798",
+        "CVE-2026-59197",
+        "CVE-2026-59198",
+        "CVE-2026-59199",
+        "CVE-2026-59200",
+        "CVE-2026-59205",
+        "CVE-2026-96636",
+        "CVE-2026-96637",
+        "CVE-2026-96640",
+        "CVE-2026-96641",
+        "CVE-2026-96642",
+        "CVE-2026-96644"
+      ],
+      "n_cves": 80,
+      "upgrade_to": "13.0.0",
+      "max_epss": 0.52837,
+      "in_kev": [
+        "CVE-2023-4863"
+      ],
+      "context": "attacker-controlled input",
+      "rank": 0,
+      "why": "CONFIRMED exploited in the wild (CVE-2023-4863)",
+      "amplifiers": []
+    },
+    {
+      "package": "werkzeug",
+      "version": "0.14.1",
+      "ecosystem": "PyPI",
+      "dev_only": false,
+      "advisories": 22,
+      "cves": [
+        "CVE-2019-14322",
+        "CVE-2019-14806",
+        "CVE-2022-29361",
+        "CVE-2023-23934",
+        "CVE-2023-25577",
+        "CVE-2023-46136",
+        "CVE-2024-34069",
+        "CVE-2024-49766",
+        "CVE-2025-66221",
+        "CVE-2026-102598",
+        "CVE-2026-21860",
+        "CVE-2026-27199"
+      ],
+      "n_cves": 12,
+      "upgrade_to": "3.1.9",
+      "max_epss": 0.55803,
+      "in_kev": [],
+      "context": "",
+      "rank": 1,
+      "why": "high exploit probability (EPSS 0.56)",
+      "amplifiers": []
+    },
+    {
+      "package": "axios",
+      "version": "0.21.0",
+      "ecosystem": "npm",
+      "dev_only": false,
+      "advisories": 25,
+      "cves": [
+        "CVE-2020-28168",
+        "CVE-2021-3749",
+        "CVE-2023-45857",
+        "CVE-2025-27152",
+        "CVE-2025-62718",
+        "CVE-2026-25639",
+        "CVE-2026-40175",
+        "CVE-2026-42033",
+        "CVE-2026-42034",
+        "CVE-2026-42035",
+        "CVE-2026-42036",
+        "CVE-2026-42038",
+        "CVE-2026-42039",
+        "CVE-2026-42040",
+        "CVE-2026-42041",
+        "CVE-2026-42042",
+        "CVE-2026-42043",
+        "CVE-2026-44486",
+        "CVE-2026-44487",
+        "CVE-2026-44490",
+        "CVE-2026-44492",
+        "CVE-2026-44495",
+        "CVE-2026-44496",
+        "CVE-2026-67316",
+        "CVE-2026-67319"
+      ],
+      "n_cves": 25,
+      "upgrade_to": "0.33.0",
+      "max_epss": 0.08515,
+      "in_kev": [],
+      "context": "attacker-controlled input",
+      "rank": 1,
+      "why": "processes input supplied by anonymous users",
+      "amplifiers": []
+    },
+    {
+      "package": "requests",
+      "version": "2.19.0",
+      "ecosystem": "PyPI",
+      "dev_only": false,
+      "advisories": 10,
+      "cves": [
+        "CVE-2018-18074",
+        "CVE-2023-32681",
+        "CVE-2024-35195",
+        "CVE-2024-47081",
+        "CVE-2026-25645"
+      ],
+      "n_cves": 5,
+      "upgrade_to": "2.33.0",
+      "max_epss": 0.06925,
+      "in_kev": [],
+      "context": "attacker-controlled input",
+      "rank": 1,
+      "why": "processes input supplied by anonymous users",
+      "amplifiers": []
+    },
+    {
+      "package": "pyyaml",
+      "version": "5.3",
+      "ecosystem": "PyPI",
+      "dev_only": false,
+      "advisories": 4,
+      "cves": [
+        "CVE-2020-14343",
+        "CVE-2020-1747"
+      ],
+      "n_cves": 2,
+      "upgrade_to": "5.4",
+      "max_epss": 0.0624,
+      "in_kev": [],
+      "context": "attacker-controlled input",
+      "rank": 1,
+      "why": "processes input supplied by anonymous users",
+      "amplifiers": []
+    },
+    {
+      "package": "cryptography",
+      "version": "2.3",
+      "ecosystem": "PyPI",
+      "dev_only": false,
+      "advisories": 20,
+      "cves": [
+        "CVE-2020-25659",
+        "CVE-2023-0286",
+        "CVE-2023-23931",
+        "CVE-2023-50782",
+        "CVE-2024-0727",
+        "CVE-2024-26130",
+        "CVE-2026-26007",
+        "CVE-2026-34073",
+        "CVE-2026-69248",
+        "CVE-2026-69249"
+      ],
+      "n_cves": 10,
+      "upgrade_to": "49.0.0",
+      "max_epss": 0.05217,
+      "in_kev": [],
+      "context": "authentication / crypto",
+      "rank": 1,
+      "why": "guards authentication; compromise here defeats every other control",
+      "amplifiers": []
+    },
+    {
+      "package": "lxml",
+      "version": "4.6.2",
+      "ecosystem": "PyPI",
+      "dev_only": false,
+      "advisories": 8,
+      "cves": [
+        "CVE-2021-28957",
+        "CVE-2021-43818",
+        "CVE-2022-2309",
+        "CVE-2026-41066"
+      ],
+      "n_cves": 4,
+      "upgrade_to": "6.1.0",
+      "max_epss": 0.04035,
+      "in_kev": [],
+      "context": "attacker-controlled input",
+      "rank": 1,
+      "why": "processes input supplied by anonymous users",
+      "amplifiers": []
+    },
+    {
+      "package": "python-multipart",
+      "version": "0.0.9",
+      "ecosystem": "PyPI",
+      "dev_only": false,
+      "advisories": 16,
+      "cves": [
+        "CVE-2024-53981",
+        "CVE-2026-24486",
+        "CVE-2026-40347",
+        "CVE-2026-42561",
+        "CVE-2026-53537",
+        "CVE-2026-53538",
+        "CVE-2026-53539",
+        "CVE-2026-53540"
+      ],
+      "n_cves": 8,
+      "upgrade_to": "0.0.31",
+      "max_epss": 0.0221,
+      "in_kev": [],
+      "context": "attacker-controlled input",
+      "rank": 1,
+      "why": "processes input supplied by anonymous users",
+      "amplifiers": []
+    },
+    {
+      "package": "jsonwebtoken",
+      "version": "8.5.1",
+      "ecosystem": "npm",
+      "dev_only": false,
+      "advisories": 3,
+      "cves": [
+        "CVE-2022-23539",
+        "CVE-2022-23540",
+        "CVE-2022-23541"
+      ],
+      "n_cves": 3,
+      "upgrade_to": "9.0.0",
+      "max_epss": 0.00802,
+      "in_kev": [],
+      "context": "authentication / crypto",
+      "rank": 1,
+      "why": "guards authentication; compromise here defeats every other control",
+      "amplifiers": []
+    },
+    {
+      "package": "urllib3",
+      "version": "1.24.1",
+      "ecosystem": "PyPI",
+      "dev_only": false,
+      "advisories": 26,
+      "cves": [
+        "CVE-2018-25091",
+        "CVE-2019-11236",
+        "CVE-2019-11324",
+        "CVE-2020-26137",
+        "CVE-2023-43804",
+        "CVE-2023-45803",
+        "CVE-2024-37891",
+        "CVE-2025-50181",
+        "CVE-2025-66418",
+        "CVE-2025-66471",
+        "CVE-2026-21441",
+        "CVE-2026-44431",
+        "CVE-2026-97689"
+      ],
+      "n_cves": 13,
+      "upgrade_to": "2.8.0",
+      "max_epss": 0.03904,
+      "in_kev": [],
+      "context": "",
+      "rank": 2,
+      "why": "13 open advisories against one component",
+      "amplifiers": []
+    },
+    {
+      "package": "lodash",
+      "version": "4.17.15",
+      "ecosystem": "npm",
+      "dev_only": false,
+      "advisories": 5,
+      "cves": [
+        "CVE-2020-28500",
+        "CVE-2020-8203",
+        "CVE-2021-23337",
+        "CVE-2025-13465",
+        "CVE-2026-4800"
+      ],
+      "n_cves": 5,
+      "upgrade_to": "4.18.0",
+      "max_epss": 0.20608,
+      "in_kev": [],
+      "context": "",
+      "rank": 3,
+      "why": "routine dependency hygiene",
+      "amplifiers": []
+    },
+    {
+      "package": "flask",
+      "version": "0.12.2",
+      "ecosystem": "PyPI",
+      "dev_only": false,
+      "advisories": 8,
+      "cves": [
+        "CVE-2018-1000656",
+        "CVE-2019-1010083",
+        "CVE-2023-30861",
+        "CVE-2026-27205"
+      ],
+      "n_cves": 4,
+      "upgrade_to": "3.1.3",
+      "max_epss": 0.03855,
+      "in_kev": [],
+      "context": "",
+      "rank": 3,
+      "why": "routine dependency hygiene",
+      "amplifiers": []
+    },
+    {
+      "package": "jinja2",
+      "version": "2.10",
+      "ecosystem": "PyPI",
+      "dev_only": false,
+      "advisories": 12,
+      "cves": [
+        "CVE-2019-10906",
+        "CVE-2020-28493",
+        "CVE-2024-22195",
+        "CVE-2024-34064",
+        "CVE-2024-56326",
+        "CVE-2025-27516"
+      ],
+      "n_cves": 6,
+      "upgrade_to": "3.1.6",
+      "max_epss": 0.03633,
+      "in_kev": [],
+      "context": "",
+      "rank": 3,
+      "why": "routine dependency hygiene",
+      "amplifiers": []
+    },
+    {
+      "package": "marked",
+      "version": "0.3.6",
+      "ecosystem": "npm",
+      "dev_only": false,
+      "advisories": 5,
+      "cves": [
+        "CVE-2017-1000427",
+        "CVE-2017-16114",
+        "CVE-2018-25110",
+        "CVE-2022-21680",
+        "CVE-2022-21681"
+      ],
+      "n_cves": 5,
+      "upgrade_to": "4.0.10",
+      "max_epss": 0.02336,
+      "in_kev": [],
+      "context": "",
+      "rank": 3,
+      "why": "routine dependency hygiene",
+      "amplifiers": []
+    },
+    {
+      "package": "node-fetch",
+      "version": "2.6.0",
+      "ecosystem": "npm",
+      "dev_only": false,
+      "advisories": 2,
+      "cves": [
+        "CVE-2020-15168",
+        "CVE-2022-0235"
+      ],
+      "n_cves": 2,
+      "upgrade_to": "2.6.7",
+      "max_epss": 0.01692,
+      "in_kev": [],
+      "context": "",
+      "rank": 3,
+      "why": "routine dependency hygiene",
+      "amplifiers": []
+    },
+    {
+      "package": "express",
+      "version": "4.16.0",
+      "ecosystem": "npm",
+      "dev_only": false,
+      "advisories": 2,
+      "cves": [
+        "CVE-2024-29041",
+        "CVE-2024-43796"
+      ],
+      "n_cves": 2,
+      "upgrade_to": "4.20.0",
+      "max_epss": 0.00921,
+      "in_kev": [],
+      "context": "",
+      "rank": 3,
+      "why": "routine dependency hygiene",
+      "amplifiers": []
+    },
+    {
+      "package": "minimist",
+      "version": "1.2.0",
+      "ecosystem": "npm",
+      "dev_only": true,
+      "advisories": 2,
+      "cves": [
+        "CVE-2020-7598",
+        "CVE-2021-44906"
+      ],
+      "n_cves": 2,
+      "upgrade_to": "1.2.6",
+      "max_epss": 0.04581,
+      "in_kev": [],
+      "context": "",
+      "rank": 4,
+      "why": "build tooling only \u2014 never reaches production",
+      "amplifiers": []
+    }
+  ],
+  "risk_data": {
+    "downloaded_at": "2026-12-01 13:05:16+00:00",
+    "stale": false,
+    "epss": {
+      "url": "https://epss.empiricalsecurity.com/epss_scores-current.csv.gz",
+      "model_version": "v2026.06.15",
+      "score_date": "2026-11-30T12:00:22Z",
+      "rows": 414463
+    },
+    "kev": {
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "catalog_version": "2026.11.30",
+      "date_released": "2026-11-30T19:44:39.2733Z",
+      "rows": 1810
+    }
+  }
+}

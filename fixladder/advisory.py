@@ -441,8 +441,8 @@ def load_advisories(path: Path | str) -> list[Advisory]:
 def inventory_from_pipeline(doc: dict[str, Any], *, asset_id: str) -> list[InventoryItem]:
     """Build an inventory from a stored `security_pipeline.py` run.
 
-    That file is a real frozen snapshot of what a project shipped on a given day, which
-    is exactly what the Phase 8 eval needs and what a client would hand us.
+    That file is a frozen snapshot of what a project shipped on a given day, which is
+    exactly what the Phase 8 eval needs and what a client would hand us.
 
     The pipeline records one row per package-advisory pair, so the same package appears
     many times; we want the distinct things shipped, which is what gets de-duplicated

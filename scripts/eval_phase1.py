@@ -8,9 +8,9 @@ Pass mark: 100% schema conformance and 100% id stability.
 
 Exit 0 = pass. Exit 1 = fail, and the output says which check and why.
 
-Run against the recorded sample scan in tests/fixtures/pipeline_sample.json - real output from
-a real project, not a fixture we invented. Where a check needs a shape the recording does
-not contain, it says so rather than quietly passing on nothing.
+Run against the recorded sample scan in tests/fixtures/pipeline_sample.json - the scanner's
+real output for examples/vulnerable-app, not a document typed by hand. Where a check needs a
+shape the recording does not contain, it says so rather than quietly passing on nothing.
 """
 
 from __future__ import annotations

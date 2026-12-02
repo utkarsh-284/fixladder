@@ -461,7 +461,7 @@ needs_snapshot = pytest.mark.skipif(
 
 @needs_snapshot
 def test_the_real_frozen_snapshot_parses_into_an_inventory():
-    """data/ is real measurement evidence, and this is the shape a client hands us."""
+    """The scanner's real output for the demo app: the shape a client would hand us."""
     doc = json.loads(REAL_SNAPSHOT.read_text(encoding="utf-8"))
     inventory = inventory_from_pipeline(doc, asset_id="sample-app")
     assert len(inventory) > 10
@@ -471,7 +471,7 @@ def test_the_real_frozen_snapshot_parses_into_an_inventory():
 
 @needs_snapshot
 def test_a_real_advisory_matches_the_real_snapshot():
-    """The end-to-end claim of this phase, on data neither side was written for."""
+    """The end-to-end claim of this phase: a real advisory against a real scan."""
     doc = json.loads(REAL_SNAPSHOT.read_text(encoding="utf-8"))
     inventory = inventory_from_pipeline(doc, asset_id="sample-app")
     advisory = parse_osv(

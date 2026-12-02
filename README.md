@@ -30,7 +30,7 @@ by a model, and only a person can mark a fix done.
 |---|---|---|
 | **10 of 10** deliberately wrong fixes rejected, **10 of 10** correct fixes accepted. **9 of the 10** wrong fixes were caught only by replaying the attack | `python scripts/eval_phase7.py` | Hand-built trap suite. No model needed |
 | **92% (±5%)** of 20 planted flaws fixed *and proven* by the full ladder | `python scripts/remeasure_single_agent.py` | Mean of 3 runs, `gpt-oss:20b`, small standalone files, Python and JavaScript only |
-| A real project's scan: **236 packages, 162 raw findings, 22 upgrade actions** | `tests/fixtures/pipeline_sample.json` | One project. The site it came from has been removed from the file |
+| The demo app's scan: **18 packages, 316 raw advisories, 17 upgrade actions** | `fixladder pipeline --project examples/vulnerable-app` (recorded in `tests/fixtures/pipeline_sample.json`) | A made-up project with old versions pinned on purpose. The counts move as OSV publishes new advisories; the recording is from 2 December 2026 |
 | **578 tests** pass | `pytest` | Runs in about 5 minutes |
 
 The phase-by-phase gates and every eval are in `IMPLEMENTATION-PLAN.md` and `evals/`.

@@ -21,8 +21,9 @@ memory, compaction, or the tool list.
 
 ## Four facts that are easy to get wrong
 
-1. **`tests/fixtures/pipeline_sample.json` is a real scan with the site it came from removed.**
-   Use it as evidence of the shape real data takes, never as a description of any named project.
+1. **`tests/fixtures/pipeline_sample.json` is the scanner's real output for `examples/vulnerable-app`,
+   a project we made up.** The scan and the OSV data in it are real; the package list is ours, chosen
+   to have advisories. Nothing in this repository comes from a real project, and nothing may.
 2. **Detection is still entirely deterministic.** The model added in Phase 5 only *proposes* fixes;
    `fixladder/fixcheck.py` decides whether one worked, and it contains no model call. Nothing in this
    repo lets an LLM report a vulnerability. Do not describe detection as agentic.
@@ -172,7 +173,7 @@ only; `fixladder/security_pipeline.py` is lint-checked for real defects but neve
 
 **Built:** the deterministic pipeline (packages → OSV → secrets → live checks → EPSS/KEV scoring →
 ranked actions). Backtested over 28 monthly snapshots: top-1% focus is ~10× better than working
-blindly. On a real project, 162 raw findings collapsed to 22 upgrades.
+blindly. On the demo app, 316 raw advisories collapse to 17 upgrades (`tests/fixtures/`).
 
 **Phase 0: DONE.** E0 6/6. Delivered this file, `pyproject.toml`, one `verify` command, 24
 behaviour-contract tests on `build_actions`, a mutation check proving those tests bite (7/7),

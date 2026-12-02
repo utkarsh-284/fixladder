@@ -11,17 +11,18 @@ Phase 8's gate, from IMPLEMENTATION-PLAN.md §6b:
 
 Exit 0 = pass. Exit 1 = fail, and the output says which check and why.
 
-## The data is real, and that is the point
+## Which data is real, and which we chose
 
-The snapshot is `tests/fixtures/pipeline_sample.json` - an actual scan of an actual project,
-already in this repository as measurement evidence. The advisories are real OSV records
-stored in `tests/fixtures/`. Neither was written to make this eval pass: the snapshot
-predates this phase by months, and the advisories come from the upstream database
-verbatim.
+The advisories are real OSV records, stored verbatim in `tests/fixtures/`. We did not write
+them, and that side is the point: the thing being measured is whether we can read what the
+world actually publishes, so inventing it would defeat the eval.
 
-Every other eval in this project builds its own corpus, which is right when the corpus is
-the thing being measured. Here the thing being measured is whether we can read what the
-world actually publishes, so inventing the input would defeat it.
+The snapshot is `tests/fixtures/pipeline_sample.json`: the scanner's real output for
+`examples/vulnerable-app`. The scan is real, but the project is one we made up, and its
+package list was chosen knowing this eval needs `python-multipart` 0.0.9 in it. Until
+December 2026 the snapshot came from a real project; it was replaced so that nothing in the
+repository comes from one. What it lost is independence on the inventory side, so the claim
+here is about reading real advisories, not about meeting an unplanned project.
 
 ## What "unattended" has to mean
 
@@ -74,7 +75,7 @@ EXPECTED_RECORDS = 16
 
 
 def check_inputs_are_real(state: dict) -> Result:
-    """Both sides of this eval must be data we did not invent."""
+    """The advisories must be upstream data we did not write; the snapshot a real scan."""
     if not SNAPSHOT.is_file():
         return False, f"the frozen snapshot is missing at {SNAPSHOT}"
     if not FEED.is_file():
@@ -90,7 +91,7 @@ def check_inputs_are_real(state: dict) -> Result:
         return False, f"the feed has {len(advisories)} records, expected {EXPECTED_RECORDS}"
     ecosystems = {i.ecosystem for i in inventory}
     return True, (
-        f"{len(inventory)} packages across {sorted(ecosystems)} from a real scan, "
+        f"{len(inventory)} packages across {sorted(ecosystems)} from a real scan of the demo app, "
         f"{len(advisories)} real OSV records"
     )
 
@@ -257,7 +258,7 @@ def check_live_feed(state: dict) -> Result:
 
 
 CHECKS = [
-    ("both inputs are real, unwritten-for data", check_inputs_are_real),
+    ("real advisories, and a real scan of the demo app", check_inputs_are_real),
     ("the match is correct, not merely present", check_the_match_is_correct),
     ("one flaw produces one finding", check_one_flaw_is_one_finding),
     ("it finishes unattended, under the hour", check_it_finishes_unattended),
@@ -277,7 +278,7 @@ def main(argv: list[str] | None = None) -> int:
     print("=" * 72)
     print("EVAL E8 - does it work unattended?")
     print("=" * 72)
-    print("(a REAL frozen scan, REAL OSV records; neither was written for this eval)")
+    print("(REAL OSV records we did not write; a real scan of the demo app we did)")
 
     work = pathlib.Path(tempfile.mkdtemp(prefix="e8-"))
     state: dict = {"work": work, "live": args.live}

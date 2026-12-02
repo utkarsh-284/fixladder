@@ -163,7 +163,7 @@ def test_missing_header_is_reachable_and_low():
 
 @pytest.mark.skipif(not REAL_PIPELINE.exists(), reason="no recorded pipeline output")
 def test_real_pipeline_output_translates_completely():
-    """Run against the recorded sample scan, not a fixture we invented."""
+    """Run against the scanner's recorded output for the demo app, not a hand-typed document."""
     doc = json.loads(REAL_PIPELINE.read_text(encoding="utf-8"))
     findings = findings_from_pipeline(doc, asset_id="sample-app")
 
