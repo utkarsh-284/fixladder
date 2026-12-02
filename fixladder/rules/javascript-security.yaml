@@ -60,9 +60,23 @@ rules:
       category: security
     message: >-
       SQL built by string concatenation or a template literal. Use a parameterised query.
-    pattern-either:
-      - pattern: '$DB.query("..." + $X, ...)'
-      - pattern: '$DB.execute("..." + $X, ...)'
+    # The query argument is matched as a whole, then searched inside, the same way the
+    # Python rule does it. The first version matched `"..." + $X` directly, which only
+    # fires when the variable comes LAST: "... = '" + t + "'" parses as ("..." + t) + "'"
+    # and slipped through. The demo app in examples/ found that gap.
+    patterns:
+      - pattern-either:
+          - pattern: '$DB.query($QUERY, ...)'
+          - pattern: '$DB.execute($QUERY, ...)'
+      - metavariable-pattern:
+          metavariable: $QUERY
+          patterns:
+            - pattern-either:
+                - pattern: '"..." + $X'
+                - pattern: '$X + "..."'
+                - pattern: '`...${$X}...`'
+            # Two literals joined together are a constant, not user input.
+            - pattern-not: '"..." + "..."'
 
   - id: child-process-shell-injection
     languages: [javascript, typescript]
@@ -72,6 +86,17 @@ rules:
       category: security
     message: >-
       Shell command built from a dynamic string. Use execFile with an argument array.
-    pattern-either:
-      - pattern: '$CP.exec("..." + $X, ...)'
-      - pattern: '$CP.execSync("..." + $X, ...)'
+    # Matched as a whole and searched inside, for the same reason as sqli-dynamic-query-js:
+    # "convert " + f + " out.png" has a literal after the variable and used to be missed.
+    patterns:
+      - pattern-either:
+          - pattern: '$CP.exec($CMD, ...)'
+          - pattern: '$CP.execSync($CMD, ...)'
+      - metavariable-pattern:
+          metavariable: $CMD
+          patterns:
+            - pattern-either:
+                - pattern: '"..." + $X'
+                - pattern: '$X + "..."'
+                - pattern: '`...${$X}...`'
+            - pattern-not: '"..." + "..."'

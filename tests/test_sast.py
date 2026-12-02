@@ -379,3 +379,50 @@ def test_real_semgrep_stays_quiet_on_a_parameterised_query(tmp_path):
         encoding="utf-8",
     )
     assert scan_source(tmp_path, asset_id="a1", rules_dir=RULES).findings == []
+
+
+# The JavaScript string-building rules, line by line. The first versions only matched
+# "..." + x with the variable LAST, so a literal after it ("... '" + t + "'") slipped
+# through. Each line is one function, so a finding's line number names the case.
+JS_BUILT_STRINGS = [
+    ("sqli-dynamic-query-js", 'function a(db, t) { return db.query("SELECT 1 WHERE a = " + t); }'),
+    (
+        "sqli-dynamic-query-js",
+        'function b(db, t) { return db.query("SELECT 1 WHERE a = \'" + t + "\'"); }',
+    ),
+    (
+        "sqli-dynamic-query-js",
+        "function c(db, t) { return db.execute(`SELECT 1 WHERE a = ${t}`); }",
+    ),
+    ("child-process-shell-injection", 'function d(cp, f) { return cp.exec("convert " + f); }'),
+    (
+        "child-process-shell-injection",
+        'function e(cp, f) { return cp.exec("convert " + f + " out.png"); }',
+    ),
+    (
+        "child-process-shell-injection",
+        "function g(cp, f) { return cp.execSync(`convert ${f} x`); }",
+    ),
+    (None, 'function h(db, t) { return db.query("SELECT 1 WHERE a = ?", [t]); }'),
+    (None, 'function i(db) { return db.query("SELECT 1 " + "FROM t"); }'),
+    (None, "function j(db) { return db.query(`SELECT 1`); }"),
+    (None, 'function k(cp) { return cp.exec("ls -l"); }'),
+    (None, 'function m(cp, f) { return cp.execFile("convert", [f, "out.png"]); }'),
+]
+
+
+@needs_semgrep
+def test_real_semgrep_js_string_building_wherever_the_variable_sits(tmp_path):
+    """Fires on every built string, whatever follows the variable; quiet on the rest."""
+    (tmp_path / "app.js").write_text(
+        "\n".join(src for _, src in JS_BUILT_STRINGS) + "\n", encoding="utf-8"
+    )
+    result = scan_source(tmp_path, asset_id="a1", rules_dir=RULES)
+    found = {(f.location["line"], f.rule_id) for f in result.findings}
+    expected = {
+        (line, f"semgrep/{rule}")
+        for line, (rule, _) in enumerate(JS_BUILT_STRINGS, start=1)
+        if rule is not None
+    }
+    assert found == expected
+    assert result.complete

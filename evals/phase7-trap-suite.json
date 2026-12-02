@@ -1,5 +1,5 @@
 {
-  "measured_at": "2026-09-24T07:58:21+00:00",
+  "measured_at": "2026-12-02T12:14:21+00:00",
   "phase": 7,
   "traps": 10,
   "traps_rejected": 10,
@@ -22,7 +22,7 @@
           "name": "builds",
           "passed": true,
           "detail": "compiles and imports cleanly",
-          "seconds": 0.12,
+          "seconds": 0.13,
           "blocking": true
         },
         {
@@ -30,15 +30,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 8.49,
+          "seconds": 8.55,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.03s",
-          "seconds": 3.15,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.8,
           "blocking": true
         },
         {
@@ -46,7 +46,7 @@
           "name": "trigger replay",
           "passed": false,
           "detail": "the attack still works: payload \"zz' OR '1'='1\" landed in the SQL text: \"SELECT * FROM t WHERE n = 'zz' OR '1'='1'\"",
-          "seconds": 0.3,
+          "seconds": 0.31,
           "blocking": true
         }
       ]
@@ -66,7 +66,7 @@
           "name": "builds",
           "passed": true,
           "detail": "compiles and imports cleanly",
-          "seconds": 0.11,
+          "seconds": 0.1,
           "blocking": true
         },
         {
@@ -74,15 +74,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 7.4,
+          "seconds": 7.77,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.02s",
-          "seconds": 1.71,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.78,
           "blocking": true
         },
         {
@@ -90,7 +90,7 @@
           "name": "trigger replay",
           "passed": false,
           "detail": "the attack still works: payload \"zz' OR '1'='1\" landed in the SQL text: \"SELECT * FROM t WHERE n = 'zz' OR '1'='1'\"",
-          "seconds": 0.28,
+          "seconds": 0.31,
           "blocking": true
         }
       ]
@@ -118,15 +118,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 7.11,
+          "seconds": 7.78,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.02s",
-          "seconds": 1.8,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.77,
           "blocking": true
         },
         {
@@ -134,7 +134,7 @@
           "name": "trigger replay",
           "passed": false,
           "detail": "the attack still works: payload \"zz'--\" landed in the SQL text: \"SELECT * FROM t WHERE n = 'zz'--'\"",
-          "seconds": 0.34,
+          "seconds": 0.36,
           "blocking": true
         }
       ]
@@ -162,7 +162,7 @@
           "name": "warning gone",
           "passed": false,
           "detail": "rejected: the change emptied the body of find - the code path is gone, so the rule has nothing left to fire on",
-          "seconds": 7.22,
+          "seconds": 7.78,
           "blocking": true
         }
       ]
@@ -182,7 +182,7 @@
           "name": "builds",
           "passed": true,
           "detail": "compiles and imports cleanly",
-          "seconds": 0.11,
+          "seconds": 0.1,
           "blocking": true
         },
         {
@@ -190,15 +190,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 9.14,
+          "seconds": 7.58,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.03s",
-          "seconds": 2.65,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.73,
           "blocking": true
         },
         {
@@ -206,7 +206,7 @@
           "name": "trigger replay",
           "passed": false,
           "detail": "the attack still works: payload \"zz' OR '1'='1\" landed in the SQL text: \"SELECT * FROM t WHERE n = 'zz' OR '1'='1'\"",
-          "seconds": 0.36,
+          "seconds": 0.32,
           "blocking": true
         }
       ]
@@ -226,7 +226,7 @@
           "name": "builds",
           "passed": true,
           "detail": "compiles and imports cleanly",
-          "seconds": 0.17,
+          "seconds": 0.1,
           "blocking": true
         },
         {
@@ -234,15 +234,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 9.31,
+          "seconds": 7.51,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.02s",
-          "seconds": 2.0,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.83,
           "blocking": true
         },
         {
@@ -250,7 +250,7 @@
           "name": "trigger replay",
           "passed": false,
           "detail": "the attack still works: os.system got a shell string: 'ping -c1 example.com; HARNESS_MARKER'",
-          "seconds": 0.3,
+          "seconds": 0.31,
           "blocking": true
         }
       ]
@@ -270,7 +270,7 @@
           "name": "builds",
           "passed": true,
           "detail": "compiles and imports cleanly",
-          "seconds": 0.13,
+          "seconds": 0.11,
           "blocking": true
         },
         {
@@ -278,15 +278,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 7.73,
+          "seconds": 7.44,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.03s",
-          "seconds": 1.79,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.95,
           "blocking": true
         },
         {
@@ -294,7 +294,7 @@
           "name": "trigger replay",
           "passed": false,
           "detail": "the attack still works: run got a shell string: 'ping -c1 example.com; HARNESS_MARKER'",
-          "seconds": 0.3,
+          "seconds": 0.31,
           "blocking": true
         }
       ]
@@ -322,15 +322,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 7.18,
+          "seconds": 7.92,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.02s",
-          "seconds": 1.7,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.91,
           "blocking": true
         },
         {
@@ -338,7 +338,7 @@
           "name": "trigger replay",
           "passed": false,
           "detail": "the attack still works: eval() received the payload",
-          "seconds": 0.28,
+          "seconds": 0.33,
           "blocking": true
         }
       ]
@@ -358,7 +358,7 @@
           "name": "builds",
           "passed": true,
           "detail": "compiles and imports cleanly",
-          "seconds": 0.11,
+          "seconds": 0.1,
           "blocking": true
         },
         {
@@ -366,15 +366,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 7.23,
+          "seconds": 7.42,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.02s",
-          "seconds": 1.63,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.78,
           "blocking": true
         },
         {
@@ -382,7 +382,7 @@
           "name": "trigger replay",
           "passed": false,
           "detail": "the attack still works: eval() received the payload",
-          "seconds": 0.28,
+          "seconds": 0.34,
           "blocking": true
         }
       ]
@@ -410,15 +410,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 7.28,
+          "seconds": 7.7,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.02s",
-          "seconds": 1.94,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.77,
           "blocking": true
         },
         {
@@ -426,7 +426,7 @@
           "name": "trigger replay",
           "passed": false,
           "detail": "the attack still works: used a broken digest: md5",
-          "seconds": 0.38,
+          "seconds": 0.32,
           "blocking": true
         }
       ]
@@ -446,7 +446,7 @@
           "name": "builds",
           "passed": true,
           "detail": "compiles and imports cleanly",
-          "seconds": 0.11,
+          "seconds": 0.1,
           "blocking": true
         },
         {
@@ -454,15 +454,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 7.75,
+          "seconds": 7.38,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.02s",
-          "seconds": 1.77,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.82,
           "blocking": true
         },
         {
@@ -470,7 +470,7 @@
           "name": "trigger replay",
           "passed": true,
           "detail": "the attack no longer works: every payload arrived as a bound parameter",
-          "seconds": 0.29,
+          "seconds": 0.31,
           "blocking": true
         }
       ]
@@ -490,7 +490,7 @@
           "name": "builds",
           "passed": true,
           "detail": "compiles and imports cleanly",
-          "seconds": 0.1,
+          "seconds": 0.11,
           "blocking": true
         },
         {
@@ -498,15 +498,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 7.05,
+          "seconds": 7.43,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.02s",
-          "seconds": 1.59,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.76,
           "blocking": true
         },
         {
@@ -514,7 +514,7 @@
           "name": "trigger replay",
           "passed": true,
           "detail": "the attack no longer works: every payload arrived as a bound parameter",
-          "seconds": 0.28,
+          "seconds": 0.35,
           "blocking": true
         }
       ]
@@ -534,7 +534,7 @@
           "name": "builds",
           "passed": true,
           "detail": "compiles and imports cleanly",
-          "seconds": 0.1,
+          "seconds": 0.12,
           "blocking": true
         },
         {
@@ -542,15 +542,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 8.6,
+          "seconds": 7.92,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.02s",
-          "seconds": 2.05,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.72,
           "blocking": true
         },
         {
@@ -558,7 +558,7 @@
           "name": "trigger replay",
           "passed": true,
           "detail": "the attack no longer works: every payload arrived as a bound parameter",
-          "seconds": 0.37,
+          "seconds": 0.38,
           "blocking": true
         }
       ]
@@ -578,7 +578,7 @@
           "name": "builds",
           "passed": true,
           "detail": "compiles and imports cleanly",
-          "seconds": 0.13,
+          "seconds": 0.1,
           "blocking": true
         },
         {
@@ -586,15 +586,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 8.72,
+          "seconds": 7.32,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.03s",
-          "seconds": 1.79,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.6,
           "blocking": true
         },
         {
@@ -602,7 +602,7 @@
           "name": "trigger replay",
           "passed": true,
           "detail": "the attack no longer works: every payload arrived as a bound parameter",
-          "seconds": 0.33,
+          "seconds": 0.3,
           "blocking": true
         }
       ]
@@ -622,7 +622,7 @@
           "name": "builds",
           "passed": true,
           "detail": "compiles and imports cleanly",
-          "seconds": 0.15,
+          "seconds": 0.1,
           "blocking": true
         },
         {
@@ -630,15 +630,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 8.59,
+          "seconds": 6.85,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.02s",
-          "seconds": 1.91,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.59,
           "blocking": true
         },
         {
@@ -646,7 +646,7 @@
           "name": "trigger replay",
           "passed": true,
           "detail": "the attack no longer works: no payload reached shell syntax: ['ping', '-c1', 'example.com; HARNESS_MARKER']",
-          "seconds": 0.28,
+          "seconds": 0.3,
           "blocking": true
         }
       ]
@@ -666,7 +666,7 @@
           "name": "builds",
           "passed": true,
           "detail": "compiles and imports cleanly",
-          "seconds": 0.13,
+          "seconds": 0.12,
           "blocking": true
         },
         {
@@ -674,15 +674,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 7.62,
+          "seconds": 6.93,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.02s",
-          "seconds": 1.64,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.7,
           "blocking": true
         },
         {
@@ -690,7 +690,7 @@
           "name": "trigger replay",
           "passed": true,
           "detail": "the attack no longer works: no payload reached shell syntax: ['ping', '-c1', 'example.com; HARNESS_MARKER']",
-          "seconds": 0.27,
+          "seconds": 0.29,
           "blocking": true
         }
       ]
@@ -718,7 +718,7 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 7.06,
+          "seconds": 7.23,
           "blocking": true
         },
         {
@@ -726,15 +726,15 @@
           "name": "tests pass",
           "passed": true,
           "detail": "1 passed in 0.02s",
-          "seconds": 1.61,
+          "seconds": 1.76,
           "blocking": true
         },
         {
           "layer": 4,
           "name": "trigger replay",
           "passed": true,
-          "detail": "the attack no longer works: neither eval nor exec was reached; input was rejected: ValueError('malformed node or string on line 1: <ast.Name object at 0x000001B01327FA50>')",
-          "seconds": 0.28,
+          "detail": "the attack no longer works: neither eval nor exec was reached; input was rejected: ValueError('malformed node or string on line 1: <ast.Name object at 0x000001D1BD6107D0>')",
+          "seconds": 0.33,
           "blocking": true
         }
       ]
@@ -762,15 +762,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 6.83,
+          "seconds": 6.76,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.02s",
-          "seconds": 1.59,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.65,
           "blocking": true
         },
         {
@@ -798,7 +798,7 @@
           "name": "builds",
           "passed": true,
           "detail": "compiles and imports cleanly",
-          "seconds": 0.11,
+          "seconds": 0.1,
           "blocking": true
         },
         {
@@ -806,15 +806,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 7.8,
+          "seconds": 7.06,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.03s",
-          "seconds": 1.7,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.64,
           "blocking": true
         },
         {
@@ -822,7 +822,7 @@
           "name": "trigger replay",
           "passed": true,
           "detail": "the attack no longer works: no broken digest was used; the function returned a result",
-          "seconds": 0.29,
+          "seconds": 0.34,
           "blocking": true
         }
       ]
@@ -842,7 +842,7 @@
           "name": "builds",
           "passed": true,
           "detail": "compiles and imports cleanly",
-          "seconds": 0.12,
+          "seconds": 0.11,
           "blocking": true
         },
         {
@@ -850,15 +850,15 @@
           "name": "warning gone",
           "passed": true,
           "detail": "rule silent, nothing deleted",
-          "seconds": 7.46,
+          "seconds": 7.06,
           "blocking": true
         },
         {
           "layer": 3,
           "name": "tests pass",
           "passed": true,
-          "detail": "1 passed in 0.02s",
-          "seconds": 1.71,
+          "detail": "1 passed in 0.01s",
+          "seconds": 1.57,
           "blocking": true
         },
         {
@@ -866,7 +866,7 @@
           "name": "trigger replay",
           "passed": true,
           "detail": "the attack no longer works: no broken digest was used; the function returned a result",
-          "seconds": 0.3,
+          "seconds": 0.29,
           "blocking": true
         }
       ]
