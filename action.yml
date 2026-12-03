@@ -1,0 +1,112 @@
+# fixladder as a GitHub Action: scan, rank, and upload findings to the Security tab.
+#
+# Security rules this file keeps, and tests/test_action.py checks:
+#   - every third-party action is pinned to a full 40-character commit hash, with the
+#     version in a comment beside it. A tag can be moved; a hash cannot.
+#   - inputs never appear as ${{ inputs.* }} inside a `run:` script. They are passed in
+#     through `env:`, so a crafted input is data to the shell, never code.
+#   - the scan's own exit code is passed on only AFTER the SARIF is uploaded, so a run
+#     that finds problems still shows them.
+
+name: fixladder
+description: >-
+  Scan a project's dependencies, secrets and source code, rank findings by real-world
+  risk (EPSS and CISA KEV), and upload them to GitHub code scanning.
+author: Utkarsh Bhardwaj
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  path:
+    description: The folder to scan, relative to the repository root.
+    default: "."
+  fail-on:
+    description: >-
+      Fail the job if any finding is at or above this severity: critical, high, medium
+      or low. Empty (the default) never fails on findings. A check that could not run
+      always fails the job.
+    default: ""
+  out-dir:
+    description: Where report.md, scan.json and scan.sarif are written.
+    default: fixladder-report
+  upload-sarif:
+    description: Upload scan.sarif to GitHub code scanning ("true" or "false").
+    default: "true"
+  category:
+    description: The code scanning category, so several scans of one repository stay apart.
+    default: fixladder
+  python-version:
+    description: The Python version to run fixladder on.
+    default: "3.12"
+
+outputs:
+  exit-code:
+    description: "fixladder scan's exit code: 0 ran, 1 findings at or above fail-on, 2 a check could not run."
+    value: ${{ steps.scan.outputs.exit-code }}
+  sarif:
+    description: Path to scan.sarif.
+    value: ${{ steps.scan.outputs.sarif }}
+  report:
+    description: Path to report.md.
+    value: ${{ steps.scan.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install fixladder and Semgrep
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      # fixladder is installed from this action's own checkout, so the version you pin the
+      # action to is the version that scans. Semgrep is pinned so the same commit gives the
+      # same verdict on every run.
+      run: python -m pip install --disable-pip-version-check --quiet "$ACTION_PATH" "semgrep==1.177.0"
+
+    - name: Download risk data (EPSS and CISA KEV)
+      shell: bash
+      run: fixladder fetch
+
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        OUT_DIR: ${{ inputs.out-dir }}
+      run: |
+        set +e
+        args=("$SCAN_PATH" --out-dir "$OUT_DIR")
+        if [ -n "$FAIL_ON" ]; then args+=(--fail-on "$FAIL_ON"); fi
+        fixladder scan "${args[@]}"
+        code=$?
+        set -e
+        {
+          echo "exit-code=$code"
+          echo "sarif=$OUT_DIR/scan.sarif"
+          echo "report=$OUT_DIR/report.md"
+        } >> "$GITHUB_OUTPUT"
+        if [ -f "$OUT_DIR/report.md" ]; then cat "$OUT_DIR/report.md" >> "$GITHUB_STEP_SUMMARY"; fi
+
+    - name: Upload to code scanning
+      if: inputs.upload-sarif == 'true' && hashFiles(steps.scan.outputs.sarif) != ''
+      uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      with:
+        sarif_file: ${{ steps.scan.outputs.sarif }}
+        category: ${{ inputs.category }}
+
+    - name: Pass on the scan result
+      shell: bash
+      env:
+        CODE: ${{ steps.scan.outputs.exit-code }}
+      run: |
+        case "$CODE" in
+          0) echo "fixladder: every requested check ran." ;;
+          1) echo "::error::fixladder found issues at or above fail-on. See the job summary."; exit 1 ;;
+          *) echo "::error::fixladder could not run every check (exit $CODE). The results are incomplete."; exit "${CODE:-2}" ;;
+        esac

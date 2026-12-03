@@ -1,0 +1,82 @@
+# Runs this repository's own action against the deliberately insecure demo app.
+#
+# Two jobs, because the action has two promises:
+#   scan     every planted flaw is reported, and the SARIF reaches the Security tab.
+#   fail-on  with fail-on set, the job fails on what it finds (exit 1), as decision D3 says.
+#
+# The demo app's alerts in the Security tab are expected: they are the proof that upload
+# works. They are all under examples/vulnerable-app/.
+
+name: self-test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # upload SARIF to code scanning
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run fixladder on the demo app
+        id: fixladder
+        uses: ./
+        with:
+          path: examples/vulnerable-app
+          category: fixladder-selftest
+          # A pull request from a fork gets a read-only token and cannot upload.
+          upload-sarif: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+
+      - name: Every planted flaw is in the report
+        shell: bash
+        env:
+          CODE: ${{ steps.fixladder.outputs.exit-code }}
+          REPORT: ${{ steps.fixladder.outputs.report }}
+          SARIF: ${{ steps.fixladder.outputs.sarif }}
+        run: |
+          test "$CODE" = "0" || { echo "expected exit 0, got $CODE"; exit 1; }
+          missing=0
+          for want in \
+            sqli-dynamic-query weak-hash unsafe-deserialization command-injection-shell \
+            dangerous-eval requests-verify-disabled sqli-dynamic-query-js \
+            child-process-shell-injection xss-innerhtml dangerous-eval-js \
+            "app/settings.py:9" "PyPI/pillow" "PyPI/python-multipart" "npm/lodash"; do
+            grep -q -- "$want" "$REPORT" || { echo "MISSING from report: $want"; missing=1; }
+          done
+          python3 -c "import json,sys; r=json.load(open(sys.argv[1]))['runs'][0]['results']; print(len(r), 'SARIF results'); sys.exit(len(r) < 28)" "$SARIF"
+          exit $missing
+
+  fail-on:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run fixladder with fail-on critical
+        id: fixladder
+        uses: ./
+        continue-on-error: true # the failure is the thing being tested
+        with:
+          path: examples/vulnerable-app
+          fail-on: critical
+          upload-sarif: "false"
+
+      - name: It failed for the right reason
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.fixladder.outcome }}
+          CODE: ${{ steps.fixladder.outputs.exit-code }}
+        run: |
+          test "$OUTCOME" = "failure" || { echo "expected the step to fail, got $OUTCOME"; exit 1; }
+          test "$CODE" = "1" || { echo "expected exit 1 (findings), got $CODE"; exit 1; }
+          echo "fail-on critical failed the job with exit 1, as it should."

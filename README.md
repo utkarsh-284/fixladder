@@ -42,17 +42,43 @@ git clone <repo-url> fixladder && cd fixladder
 python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -e ".[dev,sast]"
 
-# Risk data, refreshed daily upstream. Stored in data/, never committed.
-mkdir -p data
-curl -L -o data/epss.csv.gz https://epss.empiricalsecurity.com/epss_scores-current.csv.gz
-curl -L -o data/kev.json https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+# Risk data (EPSS and CISA KEV), into a per-user cache. Refreshed daily upstream.
+fixladder fetch
 
-# Scan and rank a project. Only package names and versions are sent to OSV.dev.
-fixladder pipeline --project /path/to/your/project --out report.md --json-out scan.json
+# Scan and rank a project: writes fixladder-report/report.md, scan.json and scan.sarif.
+# Only package names and versions are sent to OSV.dev.
+fixladder scan /path/to/your/project
 
-# Source scanning with the pinned rules
-python -m fixladder.sast --project /path/to/your/project
+# Or try it on the deliberately insecure demo app
+fixladder scan examples/vulnerable-app
 ```
+
+## Use it in GitHub Actions
+
+Findings appear in the repository's **Security** tab. Pin the action to a full commit hash, not
+a tag:
+
+```yaml
+name: fixladder
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write   # to upload the results
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: OWNER/fixladder@FULL_COMMIT_HASH # v0.1.0  (placeholder until the first release)
+        with:
+          fail-on: high   # optional: fail the job on high or critical findings
+```
+
+Inputs: `path` (default `.`), `fail-on` (`critical`, `high`, `medium` or `low`; empty never fails
+on findings), `out-dir`, `upload-sarif` (default `true`), `category` and `python-version`. The job
+always fails if a check could not run, because an incomplete scan must not look like a clean one.
 
 ## Safety
 
