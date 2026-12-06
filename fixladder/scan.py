@@ -470,7 +470,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
     if result.risk.stale:
         print(f"  WARNING: risk data is older than {STALE_AFTER_DAYS} days. Run `fixladder fetch`.")
-    written = write_outputs(result, Path(args.out_dir), fail_on=args.fail_on)
+    try:
+        written = write_outputs(result, Path(args.out_dir), fail_on=args.fail_on)
+    except OSError as exc:
+        # The scan ran, but nobody can read a result that was never written: exit 2, in a line.
+        print(f"CANNOT WRITE THE REPORT to {args.out_dir}: {exc.strerror or exc}", file=sys.stderr)
+        print("Choose a folder you can write to with --out-dir.", file=sys.stderr)
+        return EXIT_COULD_NOT_RUN
     for path in written:
         print(f"  wrote {path}")
 

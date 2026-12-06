@@ -198,6 +198,23 @@ def test_main_exits_2_without_risk_data(project: Path, tmp_path: Path) -> None:
     assert code == EXIT_COULD_NOT_RUN
 
 
+def test_main_exits_2_in_one_line_when_the_report_cannot_be_written(
+    project: Path,
+    cache: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """A result nobody can read is not a result: exit 2 and say why, not a traceback."""
+    offline = run(project, cache)  # computed before run_scan is replaced
+    monkeypatch.setattr(scan, "run_scan", lambda root, **_kw: offline)
+    blocked = tmp_path / "a-file-not-a-folder"
+    blocked.write_text("x", encoding="utf-8")
+    code = scan.main([str(project), "--out-dir", str(blocked)])
+    assert code == EXIT_COULD_NOT_RUN
+    assert "CANNOT WRITE THE REPORT" in capsys.readouterr().err
+
+
 # ── live checks stay opt-in ──────────────────────────────────────────────────
 
 
