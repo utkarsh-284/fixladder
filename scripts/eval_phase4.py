@@ -476,7 +476,7 @@ def main() -> int:
     print("=" * 72)
 
     print("\nWhat this does NOT prove:")
-    print("  - that our seven Python and five JavaScript rules are ENOUGH. They cover the")
+    print("  - that our seven Python and four JavaScript rules are ENOUGH. They cover the")
     print("    flaw classes the worm paper measured, not the OWASP Top Ten in full.")
     print("  - a real false-positive rate. That needs a large real codebase and a human")
     print("    labelling every finding. This corpus is small and written by us, so the")

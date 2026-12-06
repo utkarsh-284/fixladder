@@ -49,10 +49,11 @@ jobs:
             sqli-dynamic-query weak-hash unsafe-deserialization command-injection-shell \
             dangerous-eval requests-verify-disabled sqli-dynamic-query-js \
             child-process-shell-injection xss-innerhtml dangerous-eval-js \
+            hardcoded-bind-all-interfaces \
             "app/settings.py:9" "PyPI/pillow" "PyPI/python-multipart" "npm/lodash"; do
             grep -q -- "$want" "$REPORT" || { echo "MISSING from report: $want"; missing=1; }
           done
-          python3 -c "import json,sys; r=json.load(open(sys.argv[1]))['runs'][0]['results']; print(len(r), 'SARIF results'); sys.exit(len(r) < 28)" "$SARIF"
+          python3 -c "import json,sys; r=json.load(open(sys.argv[1]))['runs'][0]['results']; print(len(r), 'SARIF results'); sys.exit(len(r) < 29)" "$SARIF"
           exit $missing
 
   fail-on:

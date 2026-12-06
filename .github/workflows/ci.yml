@@ -105,7 +105,7 @@ jobs:
           doc = json.load(open("out/scan.json"))
           results = json.load(open("out/scan.sarif"))["runs"][0]["results"]
           assert doc["complete"], doc["stages"]
-          assert len(doc["findings"]) >= 28, len(doc["findings"])
-          assert len(results) >= 28, len(results)
+          assert len(doc["findings"]) >= 29, len(doc["findings"])
+          assert len(results) >= 29, len(results)
           print(f"{len(doc['findings'])} findings, {len(results)} SARIF results, every check ran")
           PY

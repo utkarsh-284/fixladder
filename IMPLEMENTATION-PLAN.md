@@ -1007,7 +1007,8 @@ the pattern we expected.
 ## 12. Reference
 
 **Diagrams** (in `diagrams/`, open at excalidraw.com):
-`01-ai-worm-attack.excalidraw` · `02-harness-one.excalidraw`
+`01-ai-worm-attack.excalidraw`. The Harness One diagram was removed in December 2026: it showed
+the plan as it stood in September (no layer 4, five AI workers) and no longer matched the code.
 
 **Harness engineering practices:** `docs/HARNESS-PRACTICES.md` — memory lifecycle, compaction,
 prompt-cache rules, tool-surface limits, storage reliability. Drawn from a shipping harness

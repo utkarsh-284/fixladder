@@ -65,7 +65,7 @@ tests/fixtures/          Real upstream data, stored verbatim. Never hand-edit it
 evals/                   Measured baselines. Produced by scripts/eval_*.py; never edited by hand
 data/                    Downloaded EPSS and KEV data. Fetched at run time, never committed
 docs/                    Harness engineering practices
-diagrams/                Excalidraw source for the worm and Harness One diagrams
+diagrams/                Excalidraw source and images for the AI-worm diagram
 ```
 
 ## Commands

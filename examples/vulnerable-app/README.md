@@ -11,13 +11,12 @@ real project.
 
 ```
 fixladder fetch
-fixladder sast --project examples/vulnerable-app
-fixladder pipeline --project examples/vulnerable-app --out report.md --json-out scan.json
+fixladder scan examples/vulnerable-app
 ```
 
 ## What is planted
 
-One flaw for each of fixladder's ten pinned source rules:
+One flaw for each of fixladder's eleven pinned source rules:
 
 | File | Rule | The flaw |
 |---|---|---|
@@ -27,6 +26,7 @@ One flaw for each of fixladder's ten pinned source rules:
 | `app/admin.py` | `command-injection-shell` | A health check that pastes a host name into a shell command |
 | `app/admin.py` | `dangerous-eval` | A "calculator" that runs `eval` on what the user typed |
 | `app/sync.py` | `requests-verify-disabled` | Backups uploaded with certificate checking switched off |
+| `app/server.py` | `hardcoded-bind-all-interfaces` | The service listens on every network, not just this machine |
 | `server.js` | `sqli-dynamic-query-js` | The same search, in the Node server |
 | `server.js` | `child-process-shell-injection` | A thumbnail command built from a file name |
 | `web/notes.js` | `xss-innerhtml` | A note's text inserted as HTML |

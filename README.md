@@ -1,62 +1,68 @@
 # fixladder
 
-**Find security flaws, rank them by real-world risk, and prove a fix works before a person approves it.**
+**Find the security flaws in a project, and rank them by how likely they are to be attacked.**
 
-> **Status: pre-release (0.1.0.dev0).** It runs from a clone today. A one-command install, a GitHub
-> Action and SARIF output are the next milestone. Expect rough edges.
+Most scanners hand you a long list. fixladder hands you a short one, in order: what attackers are
+exploiting today first, then what they are likely to exploit next, then routine upkeep. On the demo
+app in this repository, 316 published advisories become 17 upgrades, and the first one on the list
+is the one CISA has confirmed is being exploited.
 
-## The rule
+> **Status: 0.1.0.** Scan and rank. No AI model is involved in anything this version reports.
 
-> The model may guess freely inside the loop. Nothing leaves the loop as a finding, or as an
-> accepted fix, until deterministic code has proved it.
-
-A model may propose a fix and may reject one. It may never report a vulnerability and never approve
-a change. That is enforced in code, not asked for in a prompt: the ledger refuses a finding written
-by a model, and only a person can mark a fix done.
-
-## What it does
-
-| Stage | What happens | Model? |
-|---|---|---|
-| **Scan** | Reads package manifests and asks OSV.dev which versions have known flaws. Scans source with pinned Semgrep rules. Checks git hygiene and leaked credentials. Optional live header checks on a site you own. | No |
-| **Rank** | Scores each flaw by EPSS (how likely it is to be attacked) and CISA KEV (confirmed attacked), then turns raw findings into a short list of upgrades. | No |
-| **Fix** *(experimental)* | A model proposes a patch for a source-code flaw. Any OpenAI-compatible endpoint works; local Ollama is the default, so code never has to leave your machine. | Yes |
-| **Prove** | The fix climbs a five-layer ladder: it builds, the warning is gone, your tests pass, **a stored attack no longer works**, and a second opinion finds no problem. Layers 1–4 fail closed. | Only layer 5, which can only reject |
-| **Hand over** | A change request with the diff, the attack, every layer's result, and what changed for ordinary inputs, in plain words. A person approves or rejects it. Nothing is pushed. | No |
-
-## Measured, and how to check it yourself
-
-| Claim | Reproduce with | Limits |
-|---|---|---|
-| **10 of 10** deliberately wrong fixes rejected, **10 of 10** correct fixes accepted. **9 of the 10** wrong fixes were caught only by replaying the attack | `python scripts/eval_phase7.py` | Hand-built trap suite. No model needed |
-| **92% (±5%)** of 20 planted flaws fixed *and proven* by the full ladder | `python scripts/remeasure_single_agent.py` | Mean of 3 runs, `gpt-oss:20b`, small standalone files, Python and JavaScript only |
-| The demo app's scan: **18 packages, 316 raw advisories, 17 upgrade actions** | `fixladder pipeline --project examples/vulnerable-app` (recorded in `tests/fixtures/pipeline_sample.json`) | A made-up project with old versions pinned on purpose. The counts move as OSV publishes new advisories; the recording is from 2 December 2026 |
-| **578 tests** pass | `pytest` | Runs in about 5 minutes |
-
-The phase-by-phase gates and every eval are in `IMPLEMENTATION-PLAN.md` and `evals/`.
-
-## Try it from a clone
+## Quickstart
 
 ```bash
-git clone <repo-url> fixladder && cd fixladder
-python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -e ".[dev,sast]"
+pip install "fixladder[sast]"     # [sast] adds Semgrep, for scanning source code
+fixladder fetch                   # download the risk data (EPSS and CISA KEV)
+fixladder scan .                  # scan the project in this folder
+```
 
-# Risk data (EPSS and CISA KEV), into a per-user cache. Refreshed daily upstream.
-fixladder fetch
+The report is in `fixladder-report/`:
 
-# Scan and rank a project: writes fixladder-report/report.md, scan.json and scan.sarif.
-# Only package names and versions are sent to OSV.dev.
-fixladder scan /path/to/your/project
+| File | For |
+|---|---|
+| `report.md` | People. What ran, what it found, ranked, with a plain-English line for each flaw |
+| `scan.json` | Machines. Every finding with its rule, file and line, and the data it was ranked with |
+| `scan.sarif` | GitHub's Security tab, or any tool that reads SARIF 2.1.0 |
 
-# Or try it on the deliberately insecure demo app
+To see it work before pointing it at your own code, clone this repository and scan the demo app,
+which is insecure on purpose:
+
+```bash
+git clone https://github.com/OWNER/fixladder && cd fixladder
 fixladder scan examples/vulnerable-app
 ```
 
+## What it checks
+
+| Check | How | Needs |
+|---|---|---|
+| **Dependencies** | Reads `requirements*.txt` and `package-lock.json`, asks [OSV.dev](https://osv.dev) which versions have known flaws | Network |
+| **Ranking** | Scores each flaw by [EPSS](https://www.first.org/epss/) (the chance it is attacked in the next 30 days) and [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) (confirmed attacked), then groups them into one upgrade per package | `fixladder fetch` |
+| **Source code** | Eleven pinned [Semgrep](https://semgrep.dev) rules for Python and JavaScript: SQL and command injection, `eval`, unsafe deserialisation, weak hashing, disabled TLS checks, cross-site scripting, a service open to every network | Semgrep |
+| **Secrets** | Keys and passwords written into files git tracks. Reported by file, line and type, never by value | git |
+| **Live site** *(opt-in)* | Security headers of a site you own. Only with both `--url` and `--i-own-this` | Network |
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | Every check you asked for ran |
+| `1` | Only with `--fail-on`: a finding at or above that severity exists |
+| `2` | A check could not run, or ran only in part. The report says which, at the top |
+
+```bash
+fixladder scan . --fail-on high   # exit 1 if anything high or critical is found
+```
+
+A check that could not run is never shown as clean. If Semgrep is missing, or OSV.dev answered only
+in part, the run exits 2 and the report opens with **INCOMPLETE**. An empty result and an
+impossible one must never look the same.
+
 ## Use it in GitHub Actions
 
-Findings appear in the repository's **Security** tab. Pin the action to a full commit hash, not
-a tag:
+Findings appear in the repository's **Security** tab. Pin the action to a full commit hash, not a
+tag:
 
 ```yaml
 name: fixladder
@@ -71,45 +77,89 @@ jobs:
       security-events: write   # to upload the results
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: OWNER/fixladder@FULL_COMMIT_HASH # v0.1.0  (placeholder until the first release)
+      - uses: OWNER/fixladder@FULL_COMMIT_HASH # v0.1.0
         with:
           fail-on: high   # optional: fail the job on high or critical findings
 ```
 
-Inputs: `path` (default `.`), `fail-on` (`critical`, `high`, `medium` or `low`; empty never fails
-on findings), `out-dir`, `upload-sarif` (default `true`), `category` and `python-version`. The job
+Inputs: `path` (default `.`), `fail-on` (`critical`, `high`, `medium` or `low`; empty never fails on
+findings), `out-dir`, `upload-sarif` (default `true`), `category` and `python-version`. The job
 always fails if a check could not run, because an incomplete scan must not look like a clean one.
 
 ## Run it in Docker
 
-Nothing to install but Docker. From a clone:
+Nothing to install but Docker. From a clone of this repository:
 
 ```bash
 docker build -t fixladder .
-docker run --rm -v "$PWD:/src" fixladder scan /src
+docker run --rm -v "$PWD:/src" fixladder scan /src       # Linux, macOS
 ```
 
-The report lands in `./fixladder-report`. The image downloads the risk data on each run; to keep
-it between runs, add `-v fixladder-cache:/tmp/fixladder-cache`. On Linux, add
-`--user "$(id -u):$(id -g)"` so the files it writes belong to you. The container runs as a
-non-root user, and the image is about 1.2 GB, most of it Semgrep.
+```powershell
+docker run --rm -v "${PWD}:/src" fixladder scan /src     # Windows PowerShell
+```
 
-## Safety
+In Git Bash on Windows, `$PWD` is a path Docker does not recognise, and it mounts an empty folder
+instead of your project; use PowerShell. The report lands in `./fixladder-report`. The image downloads the risk data on each run; to keep it
+between runs, add `-v fixladder-cache:/tmp/fixladder-cache`. On Linux, add
+`--user "$(id -u):$(id -g)"` so the files it writes belong to you. The container runs as a non-root
+user. The image is about 1.2 GB, most of it Semgrep.
 
-- **The fix-and-prove path runs code.** Layers 3 and 4 run the target project's tests and attack
-  probes. Probes replace dangerous calls with recorders, so no payload really runs, but the
-  project's own tests do. Run `fix` only on code you trust, and inside a container with no network.
-- Live checks are off unless you pass both `--url` and `--i-own-this`. They send a few ordinary
-  requests and never attack anything. Scanning sites you do not own needs written permission.
-- Detected secrets are reported by location and type, never by value.
+## What leaves your machine
+
+- **To OSV.dev:** the names and versions of your dependencies. No source code.
+- **From EPSS and CISA:** two public data files, downloaded by `fixladder fetch`.
+- **With `--url` and `--i-own-this` only:** a few ordinary requests to that site. Nothing is ever
+  sent to a site you did not name.
+
+Nothing else. No telemetry, no account, no AI service.
+
+## Measured, and how to check it yourself
+
+| Claim | Reproduce with | Limits |
+|---|---|---|
+| The demo app: **18 packages, 316 advisories, 17 upgrades; 11 of 11 planted code flaws and 1 of 1 planted secret found** | `fixladder scan examples/vulnerable-app` | A made-up project. Dependency counts move as OSV publishes new advisories; these are from 2 to 6 December 2026 |
+| **100% of planted flaws found, 0 false alarms** on the source-rule corpus | `python scripts/eval_phase4.py` | A small corpus we wrote. A floor, not the rate on real code |
+| **647 tests** pass, and deliberate breakages of the code are caught | `python scripts/verify.py`, `python scripts/mutation_check.py` | The suite takes about 6 minutes; the mutation check about 45 |
+
+Every eval, and what it can and cannot prove, is in `IMPLEMENTATION-PLAN.md` and `evals/`.
 
 ## What it does not do
 
 - It does not replace a security review or a penetration test.
-- It does not fix dependencies itself. It tells you which upgrade to make and why.
-- Source rules cover Python and JavaScript only, and a fix can be auto-proven only for flaw classes
-  that have a hand-written attack probe.
+- It does not change your code or your dependencies. It tells you which upgrade to make and why.
+- A finding means the flawed code or package is present. Whether an attacker can reach it is not
+  worked out; fixladder leaves that blank rather than guess.
+- Source rules cover Python and JavaScript only, and eleven flaw classes.
+
+## Coming in v0.2: fix, and prove the fix
+
+The code for this is already in the repository, behind `fixladder run`, and is not yet supported. A
+model proposes a patch for a source-code flaw; the patch then has to climb a five-layer ladder: it
+builds, the warning is gone, your tests still pass, **a stored attack no longer works**, and a
+second opinion finds no problem. A person approves the result. The model may propose and may
+reject; it can never report a flaw or approve a change, and that is enforced in code.
+
+| Measured so far | Reproduce with | Limits |
+|---|---|---|
+| **10 of 10** deliberately wrong fixes rejected, **10 of 10** correct fixes accepted; **9 of the 10** wrong fixes caught only by replaying the attack | `python scripts/eval_phase7.py` | A hand-built trap suite. No model needed |
+| **92% (±5%)** of 20 planted flaws fixed *and proven* | `python scripts/remeasure_single_agent.py` | Mean of 3 runs on `gpt-oss:20b`; small standalone files |
+
+The fix path runs the target project's tests, so it is not safe to point at code you do not trust
+until v0.2 adds a sandbox.
+
+## Develop
+
+```bash
+git clone https://github.com/OWNER/fixladder && cd fixladder
+python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -e ".[dev,sast]"
+python scripts/verify.py                         # lint, format and every test
+```
+
+See `CONTRIBUTING.md`. To report a security flaw in fixladder itself, see `SECURITY.md`.
 
 ## Licence
 
-Apache-2.0. See `LICENSE`.
+Apache-2.0. See `LICENSE`. `tests/fixtures/sarif-schema-2.1.0.json` is OASIS's, under their terms;
+see `tests/fixtures/README.md`.
