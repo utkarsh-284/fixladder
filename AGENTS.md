@@ -100,6 +100,7 @@ python -m fixladder.run --project <path> --feed osv.json --inventory scan.json -
 fixladder --help                                                       # every command
 fixladder scan <path>                                                  # THE scan: report.md, scan.json, scan.sarif
 fixladder scan <path> --fail-on high                                   # exit 1 on high or worse; 2 if a check could not run
+docker build -t fixladder . && docker run --rm -v "$PWD:/src" fixladder scan /src   # the same, in Docker
 fixladder fetch                                                        # EPSS + KEV into the cache
 fixladder fetch --status                                               # what the cache holds
 fixladder sast --project <path>                                        # source scan

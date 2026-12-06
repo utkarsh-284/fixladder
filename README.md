@@ -80,6 +80,20 @@ Inputs: `path` (default `.`), `fail-on` (`critical`, `high`, `medium` or `low`; 
 on findings), `out-dir`, `upload-sarif` (default `true`), `category` and `python-version`. The job
 always fails if a check could not run, because an incomplete scan must not look like a clean one.
 
+## Run it in Docker
+
+Nothing to install but Docker. From a clone:
+
+```bash
+docker build -t fixladder .
+docker run --rm -v "$PWD:/src" fixladder scan /src
+```
+
+The report lands in `./fixladder-report`. The image downloads the risk data on each run; to keep
+it between runs, add `-v fixladder-cache:/tmp/fixladder-cache`. On Linux, add
+`--user "$(id -u):$(id -g)"` so the files it writes belong to you. The container runs as a
+non-root user, and the image is about 1.2 GB, most of it Semgrep.
+
 ## Safety
 
 - **The fix-and-prove path runs code.** Layers 3 and 4 run the target project's tests and attack

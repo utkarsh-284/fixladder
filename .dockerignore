@@ -1,0 +1,11 @@
+# An allow-list: ignore everything, then admit only what the image needs.
+# This is what keeps private files (.context/, CLAUDE.md, .git, local data) out of the
+# image, whatever new files appear in the folder later.
+*
+!pyproject.toml
+!README.md
+!LICENSE
+!fixladder/
+!docker-entrypoint.sh
+**/__pycache__
+**/*.pyc

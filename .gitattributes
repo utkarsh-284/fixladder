@@ -1,3 +1,5 @@
 * text=auto
 *.png binary
 *.gz binary
+# Shell scripts run inside Linux containers; a CRLF line ending breaks them.
+*.sh text eol=lf
