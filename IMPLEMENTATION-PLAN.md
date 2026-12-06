@@ -229,8 +229,9 @@ COHORT enforce the equivalent by prompt; we should do better.
 
 - `security_pipeline.py` — runs end to end on real code. Packages → OSV → secrets → live checks →
   EPSS/KEV scoring → ranked actions → report.
-- On a real project: 236 packages, 162 raw findings collapsed to **22 upgrades**; 127 files scanned for
-  secrets, zero hits.
+- On the demo app (`examples/vulnerable-app`, a project made up for this repo): 18 packages,
+  316 raw advisories collapsed to **17 upgrades**. Reproduce it with `fixladder scan`; the stored
+  result is `tests/fixtures/pipeline_sample.json`.
 - The backtest — 28 monthly EPSS snapshots from May 2024 replayed against history. Result: focusing
   on the top 1% is **~10× better than working blindly**. It also found and fixed a real flaw in our
   own method.
