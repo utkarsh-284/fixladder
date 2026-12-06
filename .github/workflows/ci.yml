@@ -1,0 +1,111 @@
+# Continuous integration: the same checks a person runs locally, on every push.
+#
+#   test    scripts/verify.py (lint, format, every test), oldest and newest supported Python
+#   evals   every eval that needs no model and no network, then a guard that the evals
+#           changed no source file
+#   docker  build the image and scan the demo app inside it
+#
+# Which evals run here, and why the others do not, is listed in the v0.1 spec (T9):
+#   here:        phases 1, 2, 3, 4, 7, 8, 9 (machine half), 10
+#   not here:    phase 0 (checks this workstation's own setup: .claude/settings.json and the
+#                git hook path, neither of which exists in a fresh clone; it also re-runs the
+#                full mutation check, about 45 minutes)
+#                phase 5 and remeasure_single_agent.py (need a 14B+ model)
+#                phase 8 --live (queries the real OSV API)
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        # Semgrep too: without it the tests that drive the real binary would be skipped,
+        # and a skipped test proves nothing.
+        run: python -m pip install --disable-pip-version-check -e ".[dev]" "semgrep==1.177.0"
+      - name: verify (lint, format, tests)
+        run: python scripts/verify.py
+
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install --disable-pip-version-check -e ".[dev]" "semgrep==1.177.0"
+      - name: Evals that need no model and no network
+        run: |
+          set -e
+          for n in 1 2 3 4 8 10 7; do
+            echo "::group::eval phase $n"
+            python "scripts/eval_phase$n.py"
+            echo "::endgroup::"
+          done
+      - name: Phase 9, machine half
+        # Phase 9 exits 1 by design until a person has graded the review pack, so its exit
+        # code cannot gate CI. The machine half must still pass in full.
+        run: |
+          set +e
+          python scripts/eval_phase9.py | tee phase9.log
+          set -e
+          grep -E "machine half: ([0-9]+)/\1$" phase9.log
+      - name: The evals changed no source file
+        # Evals may rewrite their own records under evals/. Anything else changing means an
+        # eval mutated code and did not put it back.
+        run: |
+          changed="$(git status --porcelain -- . ':!evals' ':!phase9.log')"
+          if [ -n "$changed" ]; then
+            echo "::error::an eval left these files changed:"
+            echo "$changed"
+            git diff -- . ':!evals'
+            exit 1
+          fi
+          echo "source tree unchanged"
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the image
+        run: docker build -t fixladder:ci .
+      - name: Scan the demo app inside the container
+        run: |
+          mkdir -p out
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -v "$PWD:/src:ro" -v "$PWD/out:/out" \
+            fixladder:ci scan /src/examples/vulnerable-app --out-dir /out
+          python3 - <<'PY'
+          import json
+          doc = json.load(open("out/scan.json"))
+          results = json.load(open("out/scan.sarif"))["runs"][0]["results"]
+          assert doc["complete"], doc["stages"]
+          assert len(doc["findings"]) >= 28, len(doc["findings"])
+          assert len(results) >= 28, len(results)
+          print(f"{len(doc['findings'])} findings, {len(results)} SARIF results, every check ran")
+          PY
