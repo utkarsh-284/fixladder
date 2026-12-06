@@ -67,6 +67,19 @@ def test_everything_copied_is_admitted_by_the_allow_list() -> None:
             assert source.rstrip("/") in admitted, f"{source} is copied but not admitted"
 
 
+def test_the_entrypoint_gives_an_unknown_user_a_writable_home() -> None:
+    """Run as `--user $(id -u)`, HOME is "/" and Semgrep crashes writing $HOME/.semgrep.
+
+    Found by the first CI run on GitHub: the scan exited 2 with "semgrep output has no results
+    field". The entrypoint must move HOME somewhere writable before running anything.
+    """
+    script = (REPO / "docker-entrypoint.sh").read_text(encoding="utf-8")
+    guard = script.find('if [ ! -w "${HOME:-/}" ]')
+    assert guard != -1, "no check that HOME is writable"
+    assert "HOME=/tmp/" in script[guard:], "HOME is not moved to a writable folder"
+    assert guard < script.find("fixladder fetch"), "HOME must be fixed before anything runs"
+
+
 def test_the_entrypoint_has_lf_line_endings() -> None:
     raw = (REPO / "docker-entrypoint.sh").read_bytes()
     assert raw.startswith(b"#!/bin/sh\n")
