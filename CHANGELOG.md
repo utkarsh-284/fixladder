@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-07)
 
 The first public release: scan and rank. No AI model is involved in anything this version reports.
 
