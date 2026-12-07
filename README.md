@@ -120,7 +120,7 @@ Nothing else. No telemetry, no account, no AI service.
 |---|---|---|
 | The demo app: **18 packages, 316 advisories, 17 upgrades; 11 of 11 planted code flaws and 1 of 1 planted secret found** | `fixladder scan examples/vulnerable-app` | A made-up project. Dependency counts move as OSV publishes new advisories; these are from 2 to 6 December 2026 |
 | **100% of planted flaws found, 0 false alarms** on the source-rule corpus | `python scripts/eval_phase4.py` | A small corpus we wrote. A floor, not the rate on real code |
-| **647 tests** pass, and deliberate breakages of the code are caught | `python scripts/verify.py`, `python scripts/mutation_check.py` | The suite takes about 6 minutes; the mutation check about 45 |
+| **652 tests** pass, and deliberate breakages of the code are caught | `python scripts/verify.py`, `python scripts/mutation_check.py` | The suite takes about 6 minutes; the mutation check about 45 |
 
 Every eval, and what it can and cannot prove, is in `IMPLEMENTATION-PLAN.md` and `evals/`.
 
