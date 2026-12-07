@@ -29,7 +29,7 @@ To see it work before pointing it at your own code, clone this repository and sc
 which is insecure on purpose:
 
 ```bash
-git clone https://github.com/OWNER/fixladder && cd fixladder
+git clone https://github.com/utkarsh-284/fixladder && cd fixladder
 fixladder scan examples/vulnerable-app
 ```
 
@@ -77,7 +77,7 @@ jobs:
       security-events: write   # to upload the results
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: OWNER/fixladder@FULL_COMMIT_HASH # v0.1.0
+      - uses: utkarsh-284/fixladder@FULL_COMMIT_HASH # v0.1.0: the hash of the tag, on the Releases page
         with:
           fail-on: high   # optional: fail the job on high or critical findings
 ```
@@ -151,7 +151,7 @@ until v0.2 adds a sandbox.
 ## Develop
 
 ```bash
-git clone https://github.com/OWNER/fixladder && cd fixladder
+git clone https://github.com/utkarsh-284/fixladder && cd fixladder
 python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -e ".[dev,sast]"
 python scripts/verify.py                         # lint, format and every test

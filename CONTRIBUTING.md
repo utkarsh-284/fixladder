@@ -6,7 +6,7 @@ that is a rule to add.
 ## Set up
 
 ```bash
-git clone https://github.com/OWNER/fixladder && cd fixladder
+git clone https://github.com/utkarsh-284/fixladder && cd fixladder
 python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -e ".[dev,sast]"
 python scripts/verify.py                         # lint, format and every test
