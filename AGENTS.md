@@ -170,6 +170,13 @@ only; `fixladder/security_pipeline.py` is lint-checked for real defects but neve
 - Never trust a mutation result without first running the tests green on the unmutated code.
   A test file that does not even import "catches" every mutation.
 
+## Private notes live outside this repository
+
+The maintainer's planning notes (build specs, public-sharing plans, the failure log, the FDE roadmap)
+are kept in his Obsidian vault, not here. Nothing in them is needed to build or test fixladder.
+`CLAUDE.md` (private, never committed) says where. When a run fails or a correction is made, log it
+in the vault's failure log, not in a file in this repository.
+
 ---
 
 ## Where we are
