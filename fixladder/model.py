@@ -106,6 +106,12 @@ Message = dict[str, str]
 # repository runs with no network and no model.
 Transport = Callable[[str, dict[str, str], dict[str, Any], float], tuple[int, str]]
 
+# Same four inputs, but the reply is handed back as an iterable of text LINES instead of one
+# string, so the caller can act on each piece as it arrives.
+StreamTransport = Callable[
+    [str, dict[str, str], dict[str, Any], float], tuple[int, Iterable[str]]
+]
+
 
 class ModelUnavailable(RuntimeError):
     """The model could not be reached, or answered with something unusable.
@@ -173,6 +179,9 @@ class ModelReply:
     completion_tokens: int = 0
     seconds: float = 0.0
     raw: dict[str, Any] = field(default_factory=dict, repr=False)
+    # Only a streamed reply knows these. None means "not measured", never zero.
+    first_reasoning_s: float | None = None
+    first_answer_s: float | None = None
 
     @property
     def total_tokens(self) -> int:
@@ -370,6 +379,104 @@ def read_stream(
     )
 
 
+def requests_stream_transport(
+    url: str, headers: dict[str, str], body: dict[str, Any], timeout_s: float
+) -> tuple[int, Iterable[str]]:
+    """The real streaming transport.
+
+    Two details that bite:
+
+    * `stream=True` makes `requests` return as soon as the response HEADERS arrive, and hand
+      over the body as it comes. Without it, `requests` waits for the whole reply and there
+      is nothing to time.
+    * An event stream often declares no character set, and then `iter_lines` hands back
+      BYTES instead of text. Setting the encoding explicitly makes it return text.
+
+    `timeout_s` limits the wait for connecting and for each next chunk of bytes, not the
+    total time of the reply.
+    """
+    import requests  # imported here so the module loads with no network stack present
+
+    resp = requests.post(url, headers=headers, json=body, timeout=timeout_s, stream=True)
+    resp.encoding = "utf-8"
+    return resp.status_code, resp.iter_lines(decode_unicode=True)
+
+
+def complete_stream(
+    messages: Sequence[Message],
+    *,
+    config: ModelConfig | None = None,
+    transport: StreamTransport = requests_stream_transport,
+    clock: Callable[[], float] = time.perf_counter,
+    stop: Sequence[str] | None = None,
+) -> ModelReply:
+    """One chat completion, read as a stream, so we learn WHEN each part arrived.
+
+    Same contract as `complete()`: every failure becomes ModelUnavailable.
+
+    Written by the owner, as a learning exercise. Pinned by
+    tests/test_model_complete_stream.py. Plan:
+
+      1. Refuse an empty message list (ModelUnavailable), as `complete()` does.
+      2. Build the url, the headers and the body like `complete()` does, but with
+         "stream": True and "stream_options": {"include_usage": True}. Without the second,
+         the server never sends the token counts.
+      3. `started = clock()` JUST BEFORE calling the transport. Connecting is part of the
+         wait the user feels, so it belongs in time-to-first-token.
+      4. Call the transport. Any exception becomes ModelUnavailable.
+      5. A status other than 200 is a failure. The lines then hold the server's error text:
+         join them and quote a `_snippet` of it in the ModelUnavailable message.
+      6. Hand the lines to `read_stream(lines, started=started, clock=clock)`.
+      7. Return a ModelReply built from the StreamResult. `seconds` is the whole time,
+         `clock() - started`, taken after the stream has been read.
+    """
+    cfg = config or ModelConfig.from_env()
+    if not messages:
+        raise ModelUnavailable("refusing to call the model with no messages")
+
+    url = f"{cfg.base_url.rstrip('/')}/chat/completions"
+    headers = {"Content-Type": "application/json"}
+    if cfg.api_key:
+        headers["Authorization"] = f"Bearer {cfg.api_key}"
+
+    body: dict[str, Any] = {
+        "model": cfg.model,
+        "messages": list(messages),
+        "temperature": cfg.temperature,
+        "max_tokens": cfg.max_tokens,
+        "seed": cfg.seed,
+        "stream": True,
+        "stream_options": {"include_usage": True}
+    }
+    if stop:
+        body["stop"] = list(stop)
+
+    started = clock()
+
+    try:
+        status, lines = transport(url, headers, body, cfg.timeout_s)
+    except Exception as exc:  # noqa: BLE001 - every transport failure is one outcome
+        raise ModelUnavailable(f"{cfg.describe()} could not be called: {exc!r}") from exc
+
+    if status != 200:
+        detail = _snippet(" ".join(lines))
+        raise ModelUnavailable(f"{cfg.describe()} returned HTTP {status}: {detail}")
+
+    result = read_stream(lines, started=started, clock=clock)
+
+    return ModelReply(
+        text=result.text,
+        reasoning=result.reasoning,
+        model=result.model,
+        finish_reason=result.finish_reason,
+        prompt_tokens=result.prompt_tokens,
+        completion_tokens=result.completion_tokens,
+        seconds=clock() - started,
+        first_reasoning_s=result.first_reasoning_s,
+        first_answer_s=result.first_answer_s
+    )
+
+   
 def probe(
     *,
     config: ModelConfig | None = None,
@@ -402,11 +509,14 @@ __all__ = [
     "ModelUnavailable",
     "BASELINE_MIN_PARAMS_B",
     "StreamResult",
+    "StreamTransport",
     "Transport",
     "complete",
+    "complete_stream",
     "is_baseline_grade",
     "parameter_count_b",
     "probe",
     "read_stream",
+    "requests_stream_transport",
     "requests_transport",
 ]
