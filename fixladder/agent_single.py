@@ -74,6 +74,9 @@ from fixladder.sast import SastUnavailable
 
 AGENT_VERSION = "1"
 
+# How the model is asked: (messages, config=..., transport=...) -> ModelReply.
+ModelCall = Callable[..., ModelReply]
+
 # Bumped whenever the wording below changes. It goes into Provenance, because a fix rate
 # measured under one prompt cannot be compared with a rate measured under another.
 PROMPT_VERSION = "phase5-single-v1"
@@ -147,6 +150,9 @@ class FixAttempt:
     blocks_seen: int = 0
     model: str = ""
     prompt_version: str = PROMPT_VERSION
+    # Only a streamed call can time these. None means "not measured", never zero.
+    first_reasoning_s: float | None = None
+    first_answer_s: float | None = None
 
     @property
     def total_tokens(self) -> int:
@@ -169,8 +175,14 @@ class FixAttempt:
             "blocks_seen": self.blocks_seen,
             "model": self.model,
             "prompt_version": self.prompt_version,
+            "first_reasoning_s": _round_or_none(self.first_reasoning_s),
+            "first_answer_s": _round_or_none(self.first_answer_s),
             "verdict": self.verdict.to_dict() if self.verdict else None,
         }
+
+
+def _round_or_none(value: float | None) -> float | None:
+    return None if value is None else round(value, 3)
 
 
 @dataclass
@@ -283,11 +295,16 @@ def attempt_fix(
     rules_dir: Path | str,
     config: ModelConfig | None = None,
     transport: Transport = requests_transport,
+    call: ModelCall = complete,
 ) -> FixAttempt:
     """Ask the model for a fix, then let deterministic code decide whether it is one.
 
     Never writes inside `root`. The proposal and both scans happen in a temporary tree
     that is removed before this returns.
+
+    `call` is how the model is asked. It defaults to the plain `complete`; the benchmark
+    passes a streaming call so that time to first token is recorded. It changes how the
+    model is asked and never who judges the answer.
     """
     cfg = config or ModelConfig.from_env()
     rel = str(finding.location.get("file") or "")
@@ -313,7 +330,7 @@ def attempt_fix(
     original = target.read_text(encoding="utf-8")
 
     try:
-        reply: ModelReply = complete(
+        reply: ModelReply = call(
             build_messages(finding, original, rel), config=cfg, transport=transport
         )
     except ModelUnavailable as exc:
@@ -327,6 +344,8 @@ def attempt_fix(
     attempt.completion_tokens = reply.completion_tokens
     attempt.reasoning_chars = len(reply.reasoning)
     attempt.seconds = reply.seconds
+    attempt.first_reasoning_s = reply.first_reasoning_s
+    attempt.first_answer_s = reply.first_answer_s
     attempt.truncated = reply.truncated
 
     proposal, blocks = extract_code(reply.text, path=rel, original=original)
@@ -369,6 +388,7 @@ def run(
     rules_dir: Path | str,
     config: ModelConfig | None = None,
     transport: Transport = requests_transport,
+    call: ModelCall = complete,
     on_attempt: Callable[[int, int, FixAttempt], None] | None = None,
 ) -> RunReport:
     """One pass over a set of findings. `on_attempt(i, total, attempt)` for progress.
@@ -381,7 +401,7 @@ def run(
     seen_server_model = False
     for index, finding in enumerate(findings, 1):
         attempt = attempt_fix(
-            finding, root=root, rules_dir=rules_dir, config=cfg, transport=transport
+            finding, root=root, rules_dir=rules_dir, config=cfg, transport=transport, call=call
         )
         report.attempts.append(attempt)
         # The server's own answer beats the name we asked for; record the first one.
