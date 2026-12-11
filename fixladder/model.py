@@ -43,7 +43,7 @@ import json
 import os
 import re
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -274,6 +274,102 @@ def complete(
     )
 
 
+@dataclass(frozen=True)
+class StreamResult:
+    """Everything one streamed reply tells us, including WHEN things arrived.
+
+    `first_reasoning_s` and `first_answer_s` are seconds since the request started, or None
+    when that kind of piece never arrived. None means "did not happen", never zero.
+    """
+
+    text: str
+    reasoning: str
+    model: str
+    finish_reason: str
+    prompt_tokens: int
+    completion_tokens: int
+    first_reasoning_s: float | None
+    first_answer_s: float | None
+
+
+def read_stream(
+    lines: Iterable[str],
+    *,
+    started: float,
+    clock: Callable[[], float],
+) -> StreamResult:
+    """Fold a stream of server-sent-event lines into one StreamResult.
+
+    `lines` are the raw text lines of the response, blank lines included. `started` is the
+    clock reading taken just before the request was sent. `clock()` is read at the moment
+    a piece arrives, so a piece's time is `clock() - started`.
+
+    The contract is pinned by tests/test_model_stream.py. Written by the owner, as a
+    learning exercise. Plan:
+
+      1. Walk the lines. Skip any that is not a `data:` line.
+      2. `data: [DONE]` ends the stream. Ignore everything after it.
+      3. Parse the JSON after `data:`. A line that is not valid JSON raises ModelUnavailable.
+      4. Each chunk's delta may carry `content` and/or `reasoning`. Append them to two
+         separate buffers. An EMPTY string is not a piece: it must not start the timer.
+      5. Remember the first time a non-empty reasoning piece and a non-empty answer piece
+         arrived.
+      6. Take `model` and `finish_reason` when they appear, and `usage` from the chunk that
+         carries it (that chunk has an empty `choices` list).
+      7. If the stream ended without `[DONE]`, it is incomplete: raise ModelUnavailable.
+    """
+    text_parts = []
+    reasoning_parts = []
+    first_reasoning_s = None
+    first_answer_s = None
+    model = ""
+    finish_reason = ""
+    prompt_tokens = 0
+    completion_tokens = 0
+    finished = False
+
+    for line in lines:
+        if not line.startswith("data: "):
+            continue
+        payload = line[len("data: "):].strip()
+        if payload == "[DONE]":
+            finished = True
+            break
+        try:
+            chunk = json.loads(payload)
+        except json.JSONDecodeError as exc:
+            raise ModelUnavailable(f"unreadable line in the model stream: {exc}") from exc
+        
+        model = chunk.get("model") or model
+        usage = chunk.get("usage") or {}
+        prompt_tokens = usage.get("prompt_tokens") or prompt_tokens
+        completion_tokens = usage.get("completion_tokens") or completion_tokens
+        for choice in chunk.get("choices", []):
+            delta = choice.get("delta", {})
+            content = delta.get("content") or ""
+            reasoning = delta.get("reasoning") or ""
+            if content and first_answer_s is None:
+                first_answer_s = clock() - started
+            if reasoning and first_reasoning_s is None:
+                first_reasoning_s = clock() - started
+            text_parts.append(content)
+            reasoning_parts.append(reasoning)
+            finish_reason = choice.get("finish_reason") or finish_reason
+    if not finished:
+        raise ModelUnavailable("the model stream ended before it said it was done")
+
+    return StreamResult(
+        text="".join(text_parts),
+        reasoning="".join(reasoning_parts),
+        model=model,
+        finish_reason=finish_reason,
+        prompt_tokens=prompt_tokens,
+        completion_tokens=completion_tokens,
+        first_reasoning_s=first_reasoning_s,
+        first_answer_s=first_answer_s,
+    )
+
+
 def probe(
     *,
     config: ModelConfig | None = None,
@@ -305,10 +401,12 @@ __all__ = [
     "ModelReply",
     "ModelUnavailable",
     "BASELINE_MIN_PARAMS_B",
+    "StreamResult",
     "Transport",
     "complete",
     "is_baseline_grade",
     "parameter_count_b",
     "probe",
+    "read_stream",
     "requests_transport",
 ]
